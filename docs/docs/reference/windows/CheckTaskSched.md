@@ -72,6 +72,7 @@ the check regardless of any `hidden` reference in the filter.
 **Jump to section:**
 
 * [Sample Commands](#check_tasksched_samples)
+* [Data sources and privileges](#check_tasksched_sources)
 * [Command-line Arguments](#check_tasksched_options)
 * [Filter keywords](#check_tasksched_filter_keys)
 
@@ -128,6 +129,19 @@ check_tasksched "filter=title = 'ScheduledDefrag'" "detail-syntax=${uri} hidden=
 OK: \Microsoft\Windows\Defrag\ScheduledDefrag hidden=0
 ```
 
+
+
+<a id="check_tasksched_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                        | Provides                                                               | Privilege        | Requires                                                                                            | Notes  |
+|----------|-------------------------------------------------------------------------------|------------------------------------------------------------------------|------------------|-----------------------------------------------------------------------------------------------------|--------|
+| Windows  | Task Scheduler 2.0 COM API (`ITaskService::Connect`, `ITaskFolder::GetTasks`) | tasks of `folder=` with their status, last/next run time and exit code | conditional      | Task Scheduler (`Schedule`) service<br>RPC reachability of the remote host when `computer=` is used | note 1 |
+| Windows  | Legacy Task Scheduler 1.0 COM API (`ITaskScheduler`)                          | tasks, when `force-old=true` or the 2.0 API class is not registered    | *not determined* |                                                                                                     |        |
+
+1. Only tasks and folders the agent's account may read are returned; LocalSystem sees them all. `computer=` connects to a remote Task Scheduler. *Without it:* "Failed to connect to task service on &lt;computer&gt;: &lt;error&gt;" or "Failed to get root folder &lt;folder&gt;: &lt;error&gt;"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
 
 
 <a id="check_tasksched_options"></a>
@@ -193,10 +207,13 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_tasksched_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | %(status): No tasks found             |
 | <a id="check_tasksched_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${folder}/${title}: ${exit_code} != 0 |
 | <a id="check_tasksched_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${title}                              |
+| <a id="check_tasksched_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                 |
 | <a id="check_tasksched_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                       |
+| <a id="check_tasksched_c"></a>[c](../common-options.md#c)                                                       |                                       |
 | <a id="check_tasksched_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                       |
 | <a id="check_tasksched_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                    |
 | <a id="check_tasksched_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                       |
+| <a id="check_tasksched_w"></a>[w](../common-options.md#w)                                                       |                                       |
 
 
 This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -215,7 +232,7 @@ This command also accepts the standard [help options](../common-options.md#stand
 | folder                | The task folder                                                                                                                                                                          |
 | has_run               | True if the task has ever executed.                                                                                                                                                      |
 | hidden                | True if the task is marked hidden (ITaskSettings Hidden flag). Always false on the legacy ITask API.                                                                                     |
-| last_run_age          | Seconds since the task last ran (-1 if it has never run). Use e.g. last_run_age > 86400 to alert on stale tasks.                                                                         |
+| last_run_age          | Seconds since the task last ran (-1 if it has never run); takes durations, e.g. last_run_age > 1d to alert on stale tasks.                                                               |
 | max_run_time          | Retrieves the maximum length of time the task can run.                                                                                                                                   |
 | most_recent_run_time  | The most recent time the task began running. Comparable to relative times, e.g. most_recent_run_time < -1d.                                                                              |
 | next_run_time         | The next time the task is scheduled to run. Rendered as 'none' (value 0) when the task has no upcoming run (disabled, on-demand, or no more triggers).                                   |
