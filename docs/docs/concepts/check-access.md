@@ -6,7 +6,7 @@ the first place*:
 
 | Check | Argument | What it reaches |
 |-------|----------|-----------------|
-| `check_logfile` | `file=` | any file the agent can open, returned through the `line` and `columnN` keywords |
+| `check_logfile`, `check_csv` | `file=` | any file the agent can open, returned through the `line` and `columnN` keywords (`check_logfile`) or the declared columns (`check_csv`) |
 | `check_wmi` | `query=` | any WMI class, including the filesystem via `CIM_DataFile` and `Win32_Directory` |
 | `check_pdh` (`check_counter`) | `counter=` | any performance object on the machine |
 | `check_files`, `check_single_file` | `path=`, `file=` | any directory tree the agent can read: every name, size and timestamp, plus a checksum of any file |
@@ -38,7 +38,7 @@ Each module has one mode setting and, where it applies, one allow list:
 
 | Check | Section | Mode setting | Allow list |
 |-------|---------|--------------|------------|
-| `check_logfile` | `[/settings/logfile]` | `file access` | `allowed files` |
+| `check_logfile`, `check_csv` | `[/settings/logfile]` | `file access` | `allowed files` |
 | `check_wmi` | `[/settings/wmi]` | `query access` | `allowed classes`, `allowed namespaces` |
 | `check_pdh` | `[/settings/system/windows]` | `counter access` | `allowed counters` |
 | `check_files`, `check_single_file`, `check_largest_files`, `check_disk_write` | `[/settings/disk]` | `file access` | `allowed files` |
@@ -83,7 +83,7 @@ It also means a predefined value is trusted as written. A predefined WMI query
 is not parsed and is not held against `allowed classes`; you configured it, so
 you have vouched for it.
 
-## check_logfile
+## check_logfile and check_csv
 
 ```ini
 [/settings/logfile]
@@ -100,6 +100,15 @@ iis = C:/inetpub/logs/LogFiles/W3SVC1/u_ex.log
 
 With the section above and `file access = predefined`, the monitoring server
 runs `check_logfile file=app` and nothing else.
+
+`check_csv` is in the same module and reads file contents the same way, so it
+goes through the same gate: whatever `check_logfile` may read, `check_csv` may
+read, and nothing else. A CSV export you want checked is allowed, or named
+under `[/settings/logfile/files]`, exactly like a log file.
+
+`check_csv` holds the whole file in memory, so `[/settings/logfile]` also takes
+`max csv size` (default `64m`): the largest file it reads, whatever `max-size=`
+a caller passes.
 
 Allow-list entries come in three shapes:
 
@@ -463,8 +472,8 @@ sometimes the entire query chosen by the caller:
 | Check | Arguments | What a caller decides |
 |-------|-----------|-----------------------|
 | `check_wmi` | `target=`, `user=`, `password=`, `namespace=` | which machine is queried over DCOM, and with which account |
-| `check_mysql` | `host=`, `port=`, `user=`, `password=`, `database=` | which MySQL/MariaDB server is connected to, and with which account |
-| `check_mssql` | the ODBC connection string | the driver, the server, the credentials and every other connection attribute |
+| `check_mysql` | `target=`, `host=`, `port=`, `user=`, `password=`, `database=` | which MySQL/MariaDB server is connected to, and with which account |
+| `check_mssql` | `target=`, `server=`, `user=`, `password=`, `database=`, `driver=`, `encrypt=`, `trust-cert=` | which SQL Server is connected to, and with which login |
 | `check_uncpath` | `path=`, `user=`, `password=` | which SMB share this host authenticates to |
 
 These are the checks' purpose — monitoring a database from the agent that sits
@@ -498,7 +507,19 @@ are the ones that decide that, rather than a mode setting of their own:
 `check_wmi` is the one of the four with a gate of its own: with `query access`
 set to anything other than `any`, `target=` must name an entry in
 `[/settings/wmi/targets]` (see above). The others have no named-target setting
-today, so for them the argument controls above are the whole answer.
+today, so for them the argument controls above are the whole answer - with one
+exception for the SQL checks: they never let a request take the *configured*
+credentials elsewhere. A request either uses the connection configured in
+`/settings/mysql` / `/settings/mssql`, or names its own with `host=`, `port=`,
+`tls=` (MySQL) or `server=`, `driver=`, `encrypt=`, `trust-cert=` (SQL Server) -
+and then has to bring its own `user=` and `password=`. For SQL Server that
+includes the default, credential-less setup: its configured connection is
+Windows integrated authentication as the agent's own account, which is never
+used for a server the caller named (and such a server is reached over TCP only,
+since a named pipe would authenticate over SMB as that account). Other servers
+the configured credentials may reach are listed under
+`[/settings/mssql/targets]` / `[/settings/mysql/targets]` and selected with
+`target=` - the same named-target shape as `check_wmi`.
 
 ## What a refusal looks like
 

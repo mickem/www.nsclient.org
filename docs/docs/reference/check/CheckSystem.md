@@ -38,38 +38,39 @@ A quick reference for all available queries (check commands) in the CheckSystem 
 
 A list of all available queries (check commands)
 
-| Command                                                 | Description                                                                                                                                                                       |
-|---------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [check_battery](#check_battery)                         | Check battery status including charge level, power source, and battery health.                                                                                                    |
-| [check_cpu](#check_cpu)                                 | Check that the load of the CPU(s) are within bounds.                                                                                                                              |
-| [check_cpu_frequency](#check_cpu_frequency)             | Check CPU clock frequency (current vs max) per processor.                                                                                                                         |
-| [check_cpu_utilization](#check_cpu_utilization)         | Check CPU utilization broken down by user/system/iowait/steal/guest.                                                                                                              |
-| [check_hardware](#check_hardware)                       | Check hardware inventory (vendor, model, serial, chassis type, memory modules) with pinned-expectation alerting: serial changed, DIMM dropped, laptop in a server fleet.          |
-| [check_hostname](#check_hostname)                       | Check host identity: hostname, FQDN, DNS domain and domain-join state, with drift detection for the name mismatches that silently break auth and monitoring.                      |
-| [check_installed_software](#check_installed_software)   | Check installed software from the registry Uninstall hives (64-bit, 32-bit and per-user views): inventory, unwanted/EOL software policy and recent-install detection.             |
-| [check_kernel_memory](#check_kernel_memory)             | Check kernel memory-manager health: paged/nonpaged pool bytes, file-cache bytes and page-fault rates — the pool-exhaustion and hard-fault-storm signals free-RAM thresholds miss. |
-| [check_kernel_stats](#check_kernel_stats)               | Check system-wide kernel activity: context-switch and system-call rates plus live process and thread counts.                                                                      |
-| [check_load](#check_load)                               | Check the system load average (1/5/15 minutes), synthesised from the processor queue length plus busy cores.                                                                      |
-| [check_memory](#check_memory)                           | Check free/used memory on the system.                                                                                                                                             |
-| [check_network](#check_network)                         | Check network interface status.                                                                                                                                                   |
-| [check_os_updates](#check_os_updates)                   | Check for available Windows updates via the Windows Update Agent (WUA) API.                                                                                                       |
-| [check_os_version](#check_os_version)                   | Check the version of the underlying OS.                                                                                                                                           |
-| [check_pagefile](#check_pagefile)                       | Check the size of the system pagefile(s).                                                                                                                                         |
-| [check_patch_age](#check_patch_age)                     | Check installed-hotfix hygiene: how long since the newest hotfix was installed and whether specific required hotfixes are present.                                                |
-| [check_pdh](#check_pdh)                                 | Check the value of a performance (PDH) counter on the local or remote system.                                                                                                     |
-| [check_pending_reboot](#check_pending_reboot)           | Check whether the system is waiting for a reboot, aggregating the servicing, Windows Update, file-rename, computer-rename and domain-join signals.                                |
-| [check_printjobs](#check_printjobs)                     | Check individual Windows print jobs: document, owner, size, pages, age and spooler status of every queued job.                                                                    |
-| [check_printqueue](#check_printqueue)                   | Check Windows print queues: queue depth, oldest-job age, offline and error states plus the driver, port and sharing of each printer.                                              |
-| [check_process](#check_process)                         | Check state/metrics of one or more of the processes running on the computer.                                                                                                      |
-| [check_process_history](#check_process_history)         | Check the history of processes that have been running since NSClient++ started. Useful for verifying if certain applications have been executed.                                  |
-| [check_process_history_new](#check_process_history_new) | Check for new processes that appeared within a specified time window. Useful for detecting unexpected or unauthorized applications.                                               |
-| [check_registry_key](#check_registry_key)               | Check existence, last-write time, and child counts of one or more Windows registry keys.                                                                                          |
-| [check_registry_value](#check_registry_value)           | Check the type, content, and size of one or more Windows registry values.                                                                                                         |
-| [check_service](#check_service)                         | Check the state of one or more of the computer services.                                                                                                                          |
-| [check_swap_io](#check_swap_io)                         | Check system paging (swap) I/O rates: pages/bytes paged in and out per second.                                                                                                    |
-| [check_temperature](#check_temperature)                 | Check ACPI thermal zone temperatures.                                                                                                                                             |
-| [check_uptime](#check_uptime)                           | Check time since last server re-boot.                                                                                                                                             |
-| [check_w32time](#check_w32time)                         | Check the Windows Time service: whether the machine is following a time source at all, which one, the computed clock offset and the configured peers.                             |
+| Command                                                        | Description                                                                                                                                                                       |
+|----------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [check_battery](#check_battery)                                | Check battery status including charge level, power source, and battery health.                                                                                                    |
+| [check_cpu](#check_cpu)                                        | Check that the load of the CPU(s) are within bounds.                                                                                                                              |
+| [check_cpu_frequency](#check_cpu_frequency)                    | Check CPU clock frequency (current vs max) per processor.                                                                                                                         |
+| [check_cpu_utilization](#check_cpu_utilization)                | Check CPU utilization broken down by user/system/iowait/steal/guest.                                                                                                              |
+| [check_gpu](#check_gpu) *(experimental)*                       | Check GPU load and GPU memory per adapter (busiest engine, dedicated and shared memory, processes) from the vendor-neutral Windows GPU performance counters.                      |
+| [check_hardware](#check_hardware) *(experimental)*             | Check hardware inventory (vendor, model, serial, chassis type, memory modules) with pinned-expectation alerting: serial changed, DIMM dropped, laptop in a server fleet.          |
+| [check_hostname](#check_hostname)                              | Check host identity: hostname, FQDN, DNS domain and domain-join state, with drift detection for the name mismatches that silently break auth and monitoring.                      |
+| [check_installed_software](#check_installed_software)          | Check installed software from the registry Uninstall hives (64-bit, 32-bit and per-user views): inventory, unwanted/EOL software policy and recent-install detection.             |
+| [check_kernel_memory](#check_kernel_memory)                    | Check kernel memory-manager health: paged/nonpaged pool bytes, file-cache bytes and page-fault rates — the pool-exhaustion and hard-fault-storm signals free-RAM thresholds miss. |
+| [check_kernel_stats](#check_kernel_stats)                      | Check system-wide kernel activity: context-switch and system-call rates plus live process and thread counts.                                                                      |
+| [check_load](#check_load)                                      | Check the system load average (1/5/15 minutes), synthesised from the processor queue length plus busy cores.                                                                      |
+| [check_memory](#check_memory)                                  | Check free/used memory on the system.                                                                                                                                             |
+| [check_network](#check_network)                                | Check network interface status.                                                                                                                                                   |
+| [check_os_updates](#check_os_updates)                          | Check for available Windows updates via the Windows Update Agent (WUA) API.                                                                                                       |
+| [check_os_version](#check_os_version)                          | Check the version of the underlying OS.                                                                                                                                           |
+| [check_pagefile](#check_pagefile)                              | Check the size of the system pagefile(s).                                                                                                                                         |
+| [check_patch_age](#check_patch_age)                            | Check installed-hotfix hygiene: how long since the newest hotfix was installed and whether specific required hotfixes are present.                                                |
+| [check_pdh](#check_pdh)                                        | Check the value of a performance (PDH) counter on the local or remote system.                                                                                                     |
+| [check_pending_reboot](#check_pending_reboot) *(experimental)* | Check whether the system is waiting for a reboot, aggregating the servicing, Windows Update, file-rename, computer-rename and domain-join signals.                                |
+| [check_printjobs](#check_printjobs)                            | Check individual Windows print jobs: document, owner, size, pages, age and spooler status of every queued job.                                                                    |
+| [check_printqueue](#check_printqueue)                          | Check Windows print queues: queue depth, oldest-job age, offline and error states plus the driver, port and sharing of each printer.                                              |
+| [check_process](#check_process)                                | Check state/metrics of one or more of the processes running on the computer.                                                                                                      |
+| [check_process_history](#check_process_history)                | Check the history of processes that have been running since NSClient++ started. Useful for verifying if certain applications have been executed.                                  |
+| [check_process_history_new](#check_process_history_new)        | Check for new processes that appeared within a specified time window. Useful for detecting unexpected or unauthorized applications.                                               |
+| [check_registry_key](#check_registry_key)                      | Check existence, last-write time, and child counts of one or more Windows registry keys.                                                                                          |
+| [check_registry_value](#check_registry_value)                  | Check the type, content, and size of one or more Windows registry values.                                                                                                         |
+| [check_service](#check_service)                                | Check the state of one or more of the computer services.                                                                                                                          |
+| [check_swap_io](#check_swap_io)                                | Check system paging (swap) I/O rates: pages/bytes paged in and out per second.                                                                                                    |
+| [check_temperature](#check_temperature)                        | Check ACPI thermal zone temperatures.                                                                                                                                             |
+| [check_uptime](#check_uptime)                                  | Check time since last server re-boot.                                                                                                                                             |
+| [check_w32time](#check_w32time)                                | Check the Windows Time service: whether the machine is following a time source at all, which one, the computed clock offset and the configured peers.                             |
 
 **List of command aliases:**
 
@@ -228,6 +229,7 @@ A list of all short hand aliases for queries (check commands)
 **Jump to section:**
 
 * [Sample Commands](#check_battery_samples)
+* [Data sources and privileges](#check_battery_sources)
 * [Command-line Arguments](#check_battery_options)
 * [Filter keywords](#check_battery_filter_keys)
 
@@ -301,8 +303,52 @@ OK: BAT0 rem=48120 full=55300 design=60000 rate=0
 
 
 
+<a id="check_battery_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                             | Provides                                                                                | Privilege        | Requires                                                                                                                 | Notes  |
+|----------|------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|------------------|--------------------------------------------------------------------------------------------------------------------------|--------|
+| Windows  | `GetSystemPowerStatus`                                                             | power_source, battery_status, battery_present, charge, time_remaining                   | none             |                                                                                                                          | note 1 |
+| Windows  | WMI `root\WMI`: `BatteryStatus`, `BatteryStaticData`, `BatteryFullChargedCapacity` | charge_rate, discharge_rate, remaining_capacity, design_capacity, full_capacity, health | *not determined* | Windows Management Instrumentation service (`Winmgmt`)<br>a battery driver that publishes the `root\WMI` battery classes | note 2 |
+| Linux    | `/sys/class/power_supply/*` (`type`, `online` and the battery attributes)          | every keyword; a `Mains` entry sets power_source                                        | none             | a kernel ACPI or platform power-supply driver that populates sysfs                                                       | note 3 |
+| macOS    | IOKit power sources (`IOPSCopyPowerSourcesInfo`)                                   | charge, power_source, battery_status, time_remaining, battery_present                   | none             |                                                                                                                          | note 4 |
+| macOS    | IOKit registry entry `AppleSmartBattery`                                           | design_capacity, full_capacity, remaining_capacity, charge_rate, discharge_rate         | none             |                                                                                                                          | note 5 |
+
+1. Sampled by the CheckSystem auxiliary collector about every 12 seconds, not when the check runs. Reports a single battery named `system`. *Without it:* If the call fails the battery collector logs "Failed to fetch battery status, disabling: ..." and stops collecting until the module is reloaded
+2. Applied to the first battery only. Each class is read best-effort and WMI errors are ignored. *Without it:* The capacity and rate keywords stay unset; the charge and power-source keywords still work
+3. *Without it:* No battery entry gives zero records and the empty state (WARNING "No battery found" by default)
+4. Internal batteries and UPS power sources are reported.
+5. *Without it:* A Mac without a battery (desktop, VM) gives zero records and the empty state (WARNING "No battery found" by default)
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_battery_options"></a>
 #### Command-line Arguments
+
+        
+        
+| Option                | Default Value | Description                                                                                          |
+|-----------------------|---------------|------------------------------------------------------------------------------------------------------|
+| [w](#check_battery_w) | 20            | Short form of warning: -w N is the same as warning="charge < N" and replaces the default warning.    |
+| [c](#check_battery_c) | 10            | Short form of critical: -c N is the same as critical="charge < N" and replaces the default critical. |
+
+
+
+<h5 id="check_battery_w">w:</h5>
+
+Short form of warning: -w N is the same as warning="charge < N" and replaces the default warning.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+*Default Value:* `20`
+
+<h5 id="check_battery_c">c:</h5>
+
+Short form of critical: -c N is the same as critical="charge < N" and replaces the default critical.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+*Default Value:* `10`
+
 
 **Common options:**
 
@@ -328,6 +374,7 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_battery_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | No battery found                                         |
 | <a id="check_battery_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name}: ${charge}% (${power_source}, ${battery_status}) |
 | <a id="check_battery_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                                                  |
+| <a id="check_battery_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                    |
 | <a id="check_battery_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                          |
 | <a id="check_battery_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                          |
 | <a id="check_battery_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                       |
@@ -654,6 +701,7 @@ This command also accepts the standard [help options](../common-options.md#stand
 **Jump to section:**
 
 * [Sample Commands](#check_cpu_samples)
+* [Data sources and privileges](#check_cpu_sources)
 * [Command-line Arguments](#check_cpu_options)
 * [Filter keywords](#check_cpu_filter_keys)
 
@@ -722,6 +770,26 @@ CPU Load ok
 
 
 
+<a id="check_cpu_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                   | Provides                                    | Privilege        | Notes  |
+|----------|----------------------------------------------------------------------------------------------------------|---------------------------------------------|------------------|--------|
+| Windows  | `GetSystemTimes`                                                                                         | the `total` rows                            | none             | note 1 |
+| Windows  | `NtQuerySystemInformation(SystemProcessorPerformanceInformation)`                                        | the `core N` rows                           | *not determined* | note 2 |
+| Windows  | PDH `\Processor Information(*)\% Processor Utility` and `\Processor Information(*)\% Privileged Utility` | every row, instead of the two sources above | *not determined* | note 3 |
+| Linux    | `/proc/stat` (`cpu` and `cpuN` lines)                                                                    |                                             | none             | note 4 |
+| macOS    | `host_processor_info(PROCESSOR_CPU_LOAD_INFO)`                                                           |                                             | *not determined* | note 5 |
+
+1. Sampled once a second by the CheckSystem collector into a ring buffer (`default buffer length`, 1h); the check averages the buffer over each `time=` window. *Without it:* With `disable = cpu` the check returns UNKNOWN "CPU load sampling is disabled ..." rather than frozen values
+2. Only read when `fetch core loads` is enabled (the default).
+3. Only with `use pdh for cpu = true` in `/settings/system/windows`. `warmup-state` is refused in this mode.
+4. Sampled once a second by the background collector; the check averages its buffer. *Without it:* A collector that cannot read `/proc/stat` makes the check UNKNOWN (collector failed to sample)
+5. Sampled once a second by the background collector; the check averages its buffer.
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_cpu_options"></a>
 #### Command-line Arguments
 
@@ -732,11 +800,15 @@ CPU Load ok
 
 
 
+
+
     | Option                                  | Default Value | Description                                                                                                                                                             |
     |-----------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | [warmup-state](#check_cpu_warmup-state) | unknown       | Return status to use while the background collector has not produced its first sample yet (shortly after the agent or module starts): ok, warning, critical or unknown. |
     | time                                    |               | The time to check                                                                                                                                                       |
     | [cores](#check_cpu_cores)               | false         | This will remove the filter to  include the cores, if you use filter dont use this as well.                                                                             |
+    | [w](#check_cpu_w)                       | 80            | Short form of warning: -w N is the same as warning="load > N" and replaces the default warning.                                                                         |
+    | [c](#check_cpu_c)                       | 90            | Short form of critical: -c N is the same as critical="load > N" and replaces the default critical.                                                                      |
 
 
 
@@ -753,6 +825,20 @@ CPU Load ok
 
     *Default Value:* `false`
 
+    <h5 id="check_cpu_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="load > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `80`
+
+    <h5 id="check_cpu_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="load > N" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `90`
+
 
     **Common options:**
 
@@ -778,6 +864,7 @@ CPU Load ok
     | <a id="check_cpu_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                            |
     | <a id="check_cpu_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${time}: ${load}%          |
     | <a id="check_cpu_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${core} ${time}            |
+    | <a id="check_cpu_show-query"></a>[show-query](../common-options.md#show-query)                            | false                      |
     | <a id="check_cpu_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                            |
     | <a id="check_cpu_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                            |
     | <a id="check_cpu_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                         |
@@ -793,11 +880,15 @@ CPU Load ok
 
 
 
+
+
     | Option                                  | Default Value | Description                                                                                                                                                             |
     |-----------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | [warmup-state](#check_cpu_warmup-state) | unknown       | Return status to use while the background collector has not produced its first sample yet (shortly after the agent or module starts): ok, warning, critical or unknown. |
     | time                                    |               | The time to check                                                                                                                                                       |
     | [cores](#check_cpu_cores)               | false         | This will remove the filter to include the cores, if you use filter don't use this as well.                                                                             |
+    | [w](#check_cpu_w)                       | 80            | Short form of warning: -w N is the same as warning="load > N" and replaces the default warning.                                                                         |
+    | [c](#check_cpu_c)                       | 90            | Short form of critical: -c N is the same as critical="load > N" and replaces the default critical.                                                                      |
 
 
 
@@ -814,6 +905,20 @@ CPU Load ok
 
     *Default Value:* `false`
 
+    <h5 id="check_cpu_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="load > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `80`
+
+    <h5 id="check_cpu_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="load > N" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `90`
+
 
     **Common options:**
 
@@ -839,6 +944,7 @@ CPU Load ok
     | <a id="check_cpu_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                            |
     | <a id="check_cpu_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${time}: ${load}%          |
     | <a id="check_cpu_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${core} ${time}            |
+    | <a id="check_cpu_show-query"></a>[show-query](../common-options.md#show-query)                            | false                      |
     | <a id="check_cpu_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                            |
     | <a id="check_cpu_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                            |
     | <a id="check_cpu_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                         |
@@ -934,6 +1040,7 @@ CPU Load ok
 **Jump to section:**
 
 * [Sample Commands](#check_cpu_frequency_samples)
+* [Data sources and privileges](#check_cpu_frequency_sources)
 * [Command-line Arguments](#check_cpu_frequency_options)
 * [Filter keywords](#check_cpu_frequency_filter_keys)
 
@@ -977,6 +1084,20 @@ OK: Intel(R) Core(TM) Ultra 7 265H: 2200/2200 MHz (100%)
 
 
 
+<a id="check_cpu_frequency_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                        | Provides                                                                              | Privilege        | Requires                                               | Notes  |
+|----------|-------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|------------------|--------------------------------------------------------|--------|
+| Windows  | WMI `root\CIMV2` `Win32_Processor`                                                                                            | one record per socket - frequency, max frequency, load_pct, architecture, cache sizes | *not determined* | Windows Management Instrumentation service (`Winmgmt`) | note 1 |
+| Linux    | `/sys/devices/system/cpu/cpuN/cpufreq/` (`scaling_cur_freq`, else `cpuinfo_cur_freq`; `cpuinfo_max_freq`, `cpuinfo_min_freq`) |                                                                                       | conditional      | kernel cpufreq support (often absent in VMs)           | note 2 |
+
+1. Sampled by the CheckSystem auxiliary collector about every 12 seconds, not when the check runs. `load_pct` reads `no load sample` on a cycle where WMI has no load figure. *Without it:* If the class is missing the collector logs "Failed to fetch CPU frequency metrics (WMI class not available), disabling..."; with no data the check is UNKNOWN "No CPU frequency data available"
+2. None where `scaling_cur_freq` exists, which is world-readable. Root only where the kernel exposes just the fallback `cpuinfo_cur_freq`, which is root-only on some kernels. A core with no readable current frequency is skipped. *Without it:* No readable core gives UNKNOWN "No CPU frequency data available (no cpufreq support?)"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_cpu_frequency_options"></a>
 #### Command-line Arguments
 
@@ -1004,10 +1125,13 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_cpu_frequency_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                            |
 | <a id="check_cpu_frequency_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name}: ${current_mhz}/${max_mhz} MHz (${frequency_pct}%) |
 | <a id="check_cpu_frequency_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                                                    |
+| <a id="check_cpu_frequency_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                      |
 | <a id="check_cpu_frequency_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                            |
+| <a id="check_cpu_frequency_c"></a>[c](../common-options.md#c)                                                       |                                                            |
 | <a id="check_cpu_frequency_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                            |
 | <a id="check_cpu_frequency_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                         |
 | <a id="check_cpu_frequency_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                            |
+| <a id="check_cpu_frequency_w"></a>[w](../common-options.md#w)                                                       |                                                            |
 
 
 This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -1066,6 +1190,7 @@ zero.
 **Jump to section:**
 
 * [Sample Commands](#check_cpu_utilization_samples)
+* [Data sources and privileges](#check_cpu_utilization_sources)
 * [Command-line Arguments](#check_cpu_utilization_options)
 * [Filter keywords](#check_cpu_utilization_filter_keys)
 
@@ -1104,8 +1229,46 @@ OK: user: 1.4% system: 1.5% iowait: 0% steal: 0% idle: 95.7%
 
 
 
+<a id="check_cpu_utilization_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                         | Provides                                                                 | Privilege        | Notes  |
+|----------|------------------------------------------------|--------------------------------------------------------------------------|------------------|--------|
+| Linux    | `/proc/stat` (aggregate `cpu` line)            | user, nice, system, iowait, irq, softirq, steal, guest, idle percentages | none             | note 1 |
+| macOS    | `host_processor_info(PROCESSOR_CPU_LOAD_INFO)` | user, nice, system, idle; the Linux-only buckets stay 0                  | *not determined* | note 2 |
+
+1. Read twice, one second apart, when the check runs; no background collector involved. *Without it:* UNKNOWN "Failed to read /proc/stat"
+2. Read twice, one second apart, when the check runs. *Without it:* UNKNOWN "Failed to read CPU times (host_processor_info)"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_cpu_utilization_options"></a>
 #### Command-line Arguments
+
+        
+        
+| Option                        | Default Value | Description                                                                                         |
+|-------------------------------|---------------|-----------------------------------------------------------------------------------------------------|
+| [w](#check_cpu_utilization_w) | 90            | Short form of warning: -w N is the same as warning="usage > N" and replaces the default warning.    |
+| [c](#check_cpu_utilization_c) | 95            | Short form of critical: -c N is the same as critical="usage > N" and replaces the default critical. |
+
+
+
+<h5 id="check_cpu_utilization_w">w:</h5>
+
+Short form of warning: -w N is the same as warning="usage > N" and replaces the default warning.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+*Default Value:* `90`
+
+<h5 id="check_cpu_utilization_c">c:</h5>
+
+Short form of critical: -c N is the same as critical="usage > N" and replaces the default critical.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+*Default Value:* `95`
+
 
 **Common options:**
 
@@ -1131,6 +1294,7 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_cpu_utilization_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                                                      |
 | <a id="check_cpu_utilization_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | user: ${user}% system: ${system}% iowait: ${iowait}% steal: ${steal}% idle: ${idle}% |
 | <a id="check_cpu_utilization_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | cpu                                                                                  |
+| <a id="check_cpu_utilization_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                                |
 | <a id="check_cpu_utilization_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                                      |
 | <a id="check_cpu_utilization_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                                      |
 | <a id="check_cpu_utilization_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                                   |
@@ -1158,48 +1322,534 @@ This command also accepts the standard [help options](../common-options.md#stand
 
 This command also supports the [common filter keywords](../common-options.md#common-filter-keywords): count, total, ok_count, warn_count, crit_count, problem_count, list, ok_list, warn_list, crit_list, problem_list, detail_list, sep, status.
 
-### check_hardware
+### check_gpu
 
 *Available on Windows only.*
 
-Check hardware inventory (vendor, model, serial, chassis type, memory modules) with pinned-expectation alerting: serial changed, DIMM dropped, laptop in a server fleet.
+!!! warning "Experimental"
 
-#### About `check_hardware`
+    This check command is experimental: it works, but its options, filter keywords
+    and output may change in a future release. Please try it and report
+    anything that does not behave the way you expect.
 
-`check_hardware` reports BIOS/chassis/memory hardware inventory from WMI
-(`root\CIMV2`): `Win32_ComputerSystemProduct` (vendor, model, UUID, serial),
-`Win32_SystemEnclosure` (chassis type, enclosure serial, asset tag),
-`Win32_PhysicalMemory` (per-DIMM inventory) and `Win32_PhysicalMemoryArray`
-(total sockets). It complements `check_os_version` — that check answers "what
-OS am I running" (and carries the BIOS serial/version for back-compat), this
-one answers "what box am I".
+Check GPU load and GPU memory per adapter (busiest engine, dedicated and shared memory, processes) from the vendor-neutral Windows GPU performance counters.
 
-The useful alerts are **pinned expectations and changes**, not thresholds on a
-moving value:
+#### About `check_gpu`
 
-- **"Did the hardware change?"** — `crit=serial != 'ABC1234'` catches a
-  re-imaged, replaced or cloned box.
-- **"Did a DIMM drop?"** — `warn=modules < 8` / `crit=memory < 64G` catch a
-  failed module long before the OS-level memory checks look abnormal.
-- **"Is this the right kind of machine?"** — `crit=chassis like 'Laptop'` in a
-  server fleet, or `warn=modules < slots`-style capacity planning via the
-  `slots` count.
+`check_gpu` reports GPU load and GPU memory, one record per adapter. It reads
+the performance counter sets Windows itself maintains for every WDDM adapter —
+the numbers behind Task Manager's GPU graphs — so it needs no vendor tool or
+driver SDK and reads an NVIDIA, AMD or Intel adapter the same way.
 
-There are no default thresholds (a bare call is an inventory line); `memory`
-and `modules` are always emitted as perf data (`hardware_memory`,
-`hardware_modules`). Per-item keywords such as `module_list` belong in
-`detail-syntax` (the default `top-syntax` embeds them via `${list}`).
+| Counter set                | Used for                                             |
+|----------------------------|------------------------------------------------------|
+| `GPU Engine`               | `utilization` and the per-engine-type load keywords  |
+| `GPU Adapter Memory`       | `dedicated_used`, `shared_used`, `committed`         |
+| `GPU Local Adapter Memory` | `local_used`                                         |
+| `GPU Process Memory`       | `processes`                                          |
 
-**Caveats:** VMs and OEM boards frequently report blank or placeholder values —
-serials like `To be filled by O.E.M.`, chassis `Other`, `slots` 0 — so baseline
-a host before pinning expectations on it. Each WMI class is read best-effort: a
-class that is missing (stripped-down VMs) leaves its fields empty rather than
-failing the check, and the check only errors when *no* class answers (WMI
-down). `ConfiguredClockSpeed` falls back to the raw `Speed` on older Windows.
+The counter sets exist on **Windows 10 1709 / Windows Server 2019 and later**.
+On anything older the check returns
+`UNKNOWN: GPU performance counters are not available ...`.
+
+##### What `utilization` means
+
+A GPU is not one resource: it has several engines (3D, copy, video decode,
+video encode, compute, ...) that run side by side. `utilization` is the load of
+the **busiest engine**, which is the figure Task Manager shows for the adapter;
+`busiest_engine` names it. The per-type keywords (`utilization_3d`,
+`utilization_video_decode`, `utilization_compute`, ...) let a check watch one
+kind of work, for example the encoder on a session host.
+
+Drivers name their engines freely, so an engine counts toward a per-type
+keyword by what its type contains (case, spaces, underscores and a trailing
+engine number ignored):
+
+| Engine type contains | Counts toward                                             | Examples                                     |
+|----------------------|-----------------------------------------------------------|----------------------------------------------|
+| `3D`                 | `utilization_3d`                                          | `3D`, `High Priority 3D`                     |
+| `Copy`               | `utilization_copy`                                        | `Copy`                                       |
+| `VideoDecode`        | `utilization_video_decode`                                | `VideoDecode`, `Video Decode`                |
+| `VideoEncode`        | `utilization_video_encode`                                | `VideoEncode`                                |
+| `VideoCodec`         | `utilization_video_decode` and `utilization_video_encode` | `Video Codec 0` (one engine does both)       |
+| `Compute` or `Cuda`  | `utilization_compute`                                     | `Compute_0`, `High Priority Compute`, `Cuda` |
+
+Any other engine — `VideoProcessing` (scaling, deinterlacing and colour
+conversion, which is neither decoding nor encoding), `Security`,
+`LegacyOverlay`, ... — counts toward none of them, but still toward
+`utilization` and `busiest_engine`. So `utilization` can be high while every
+per-type keyword is low; `busiest_engine` says which engine it is.
+
+The load is sampled over **one second**, so the check takes a second to run and
+the figure is a snapshot. A GPU pinned at 100% is also the normal state of a
+render or training machine. For both reasons the default thresholds leave the
+load alone and watch memory instead: `dedicated_pct > 85` warns and
+`dedicated_pct > 95` is critical. Running out of dedicated memory is what
+pushes work to shared memory (system RAM) and makes a session host stutter.
+When you do threshold `utilization`, let the monitoring server confirm it over
+several check attempts rather than alerting on a single sample.
+
+##### Names and memory sizes
+
+The counters carry usage only. The adapter's name and its memory sizes
+(`dedicated_total`, `shared_total`, and with them `dedicated_pct` and
+`shared_pct`) are looked up through DXGI and matched on the adapter's `luid`.
+An adapter that cannot be identified that way is still reported: under its
+`luid`, with `adapter_type = 'unknown'`, totals of `0` and percentages of `0`.
+Threshold on the byte keywords (`dedicated_used > 6G`) where that matters.
+
+If DXGI itself fails (it cannot be loaded, or listing or describing an adapter
+fails), the check does not guess: no adapter could be told apart from the
+software rasteriser and no percentage could be computed, so it returns
+`UNKNOWN: GPU adapters could not be identified through DXGI, so their names,
+types and memory sizes are unknown (...)` with the failing call and its error
+code in the brackets. `empty-state=ok` does not turn that into an OK.
+
+The **32-bit (x86) agent** gets memory sizes from DXGI as 32-bit numbers, which
+cannot describe a card with 4 GB or more. There it takes the size of such a
+card from the driver's `HardwareInformation.qwMemorySize` registry value when
+exactly one size is recorded for that PCI device; failing that, a size at or
+above 3.75 GB is treated as unknown — `dedicated_total` (or `shared_total`) is
+`0` and so is its percentage, so the default thresholds do not fire for that
+adapter. Use the 64-bit agent, or threshold on `dedicated_used`, on such hosts.
+
+Two adapters never share a `name`: when several would — two cards of the same
+model, or the physical adapters of a linked adapter — each gets ` #0`, ` #1`,
+... appended, in DXGI enumeration order (which follows the PCI slots and
+survives a reboot) and then by `phys`. A card whose name nothing else shares is
+reported without a suffix. The suffix keeps perfdata labels (`perf-syntax` is
+`${name}`) apart and lets `filter=name = 'NVIDIA A16 #1'` pick one card.
+
+The `luid` is assigned when the driver starts and **changes on reboot**; select
+an adapter by `name`, not by `luid`.
+
+##### Hosts without a GPU
+
+Every Windows host carries the *Microsoft Basic Render Driver*, a software
+rasteriser. It is reported with `adapter_type = 'software'` and the default
+filter (`adapter_type != 'software'`) drops it, so a host without a real GPU —
+most virtual machines — ends up with nothing to report and returns
+**`UNKNOWN: No GPU adapters found`**. Use `empty-state=ok` when the same check
+definition is deployed to hosts with and without a GPU, and `filter=none` to
+see every adapter Windows knows about.
+
+##### What it does not cover
+
+There is no per-process view: `processes` counts the processes holding memory
+on an adapter but does not name them. Temperature, fan speed and power draw are
+not in the Windows counter sets and still need the vendor's own tool.
+
+**Jump to section:**
+
+* [Sample Commands](#check_gpu_samples)
+* [Data sources and privileges](#check_gpu_sources)
+* [Command-line Arguments](#check_gpu_options)
+* [Filter keywords](#check_gpu_filter_keys)
+
+
+<a id="check_gpu_samples"></a>
+#### Sample Commands
+
+**Default check (dedicated memory above 85% warns, above 95% is critical):**
+
+```
+check_gpu
+OK: NVIDIA RTX A4000: 37% busy, 6.012GB dedicated memory used (38%)
+```
+
+**A host without a GPU:**
+
+Only the software rasteriser is present and the default filter drops it, so the
+check reports its empty state. `empty-state=ok` turns that into an OK for a
+check definition that is deployed fleet-wide.
+
+```
+check_gpu
+UNKNOWN: No GPU adapters found
+```
+
+```
+check_gpu empty-state=ok
+OK: No GPU adapters found
+```
+
+**Alert on sustained load as well as memory:**
+
+The load is a one-second sample; let the monitoring server confirm it over
+several attempts before notifying.
+
+```
+check_gpu "warn=utilization > 90 or dedicated_pct > 85" "crit=dedicated_pct > 95"
+WARNING: NVIDIA RTX A4000: 97% busy, 6.012GB dedicated memory used (38%)
+```
+
+**Watch the video encoder on a session host:**
+
+```
+check_gpu "warn=utilization_video_encode > 70" "crit=utilization_video_encode > 90" "detail-syntax=${name}: encode ${utilization_video_encode}%, decode ${utilization_video_decode}%, 3D ${utilization_3d}%"
+OK: NVIDIA A16-2B: encode 41%, decode 12%, 3D 23%
+```
+
+**Absolute memory thresholds (work without knowing the adapter's size):**
+
+```
+check_gpu "warn=dedicated_used > 12G" "crit=dedicated_used > 15G"
+OK: NVIDIA RTX A4000: 37% busy, 6.012GB dedicated memory used (38%)
+```
+
+**Show which engine is busy and how many processes use the adapter:**
+
+```
+check_gpu "detail-syntax=${name}: ${utilization}% (${busiest_engine}), ${processes} processes, ${dedicated_used} of ${dedicated_total}, shared ${shared_used}"
+OK: NVIDIA RTX A4000: 37% (3D), 14 processes, 6.012GB of 15.992GB, shared 412.301MB
+```
+
+**One adapter of several, by name:**
+
+```
+check_gpu "filter=name like 'NVIDIA'"
+OK: NVIDIA RTX A4000: 37% busy, 6.012GB dedicated memory used (38%)
+```
+
+**Every adapter Windows knows about, the software rasteriser included:**
+
+```
+check_gpu filter=none "detail-syntax=${name} [${adapter_type}]"
+OK: NVIDIA RTX A4000 [hardware], Microsoft Basic Render Driver [software]
+```
+
+**Over NRPE against a remote host:**
+
+```
+check_nrpe --host 192.168.56.103 --command check_gpu --arguments "warn=dedicated_pct > 80" --arguments "crit=dedicated_pct > 90"
+OK: NVIDIA RTX A4000: 37% busy, 6.012GB dedicated memory used (38%)
+```
+
+
+
+<a id="check_gpu_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                          | Provides                                                                                           | Privilege        | Requires                                                                | Notes  |
+|----------|---------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|------------------|-------------------------------------------------------------------------|--------|
+| Windows  | PDH counter sets `GPU Engine` (`Utilization Percentage`) and `GPU Adapter Memory`                                               | utilization, busiest_engine, the per-engine-type keywords, dedicated_used, shared_used, committed  | *not determined* | Windows 10 1709 / Windows Server 2019 or later<br>a WDDM display driver | note 1 |
+| Windows  | PDH counter sets `GPU Local Adapter Memory` and `GPU Process Memory`                                                            | local_used, processes                                                                              | *not determined* |                                                                         | note 2 |
+| Windows  | DXGI (`CreateDXGIFactory1`, `IDXGIAdapter1::GetDesc1`)                                                                          | name, adapter_type, dedicated_total, shared_total and the percentages, matched on the adapter luid | *not determined* |                                                                         | note 3 |
+| Windows  | `HKLM\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\*` value `HardwareInformation.qwMemorySize` | memory totals of 4 GB or more                                                                      | *not determined* |                                                                         | note 4 |
+
+1. Read when the check runs; the engine load is two samples one second apart. *Without it:* UNKNOWN "GPU performance counters are not available ..." when the counter sets are missing
+2. Best-effort; a host without them still reports its adapters.
+3. *Without it:* If DXGI cannot be loaded or an adapter cannot be listed or described the check is UNKNOWN "GPU adapters could not be identified through DXGI ..."
+4. Only read by the 32-bit (x86) agent, where DXGI cannot express such a size. Best-effort.
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
+<a id="check_gpu_options"></a>
+#### Command-line Arguments
+
+**Common options:**
+
+These options are shared by all filter based commands and are described on the [common options](../common-options.md#common-options) page; the default values below are specific to this command.
+
+
+| Option                                                                                                    | Default Value                                                                              |
+|-----------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| <a id="check_gpu_filter"></a>[filter](../common-options.md#filter)                                        | adapter_type != 'software'                                                                 |
+| <a id="check_gpu_warning"></a>[warning](../common-options.md#warning)                                     | dedicated_pct > 85                                                                         |
+| <a id="check_gpu_warn"></a>[warn](../common-options.md#warn)                                              |                                                                                            |
+| <a id="check_gpu_critical"></a>[critical](../common-options.md#critical)                                  | dedicated_pct > 95                                                                         |
+| <a id="check_gpu_crit"></a>[crit](../common-options.md#crit)                                              |                                                                                            |
+| <a id="check_gpu_ok"></a>[ok](../common-options.md#ok)                                                    |                                                                                            |
+| <a id="check_gpu_debug"></a>[debug](../common-options.md#debug)                                           | false                                                                                      |
+| <a id="check_gpu_show-all"></a>[show-all](../common-options.md#show-all)                                  | false                                                                                      |
+| <a id="check_gpu_empty-state"></a>[empty-state](../common-options.md#empty-state)                         | unknown                                                                                    |
+| <a id="check_gpu_perf-config"></a>[perf-config](../common-options.md#perf-config)                         |                                                                                            |
+| <a id="check_gpu_escape-html"></a>[escape-html](../common-options.md#escape-html)                         | false                                                                                      |
+| <a id="check_gpu_list-separator"></a>[list-separator](../common-options.md#list-separator)                | ,                                                                                          |
+| <a id="check_gpu_top-syntax"></a>[top-syntax](../common-options.md#top-syntax)                            | ${status}: ${list}                                                                         |
+| <a id="check_gpu_ok-syntax"></a>[ok-syntax](../common-options.md#ok-syntax)                               |                                                                                            |
+| <a id="check_gpu_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | No GPU adapters found                                                                      |
+| <a id="check_gpu_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name}: ${utilization}% busy, ${dedicated_used} dedicated memory used (${dedicated_pct}%) |
+| <a id="check_gpu_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                                                                                    |
+| <a id="check_gpu_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                                      |
+| <a id="check_gpu_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                                            |
+| <a id="check_gpu_c"></a>[c](../common-options.md#c)                                                       |                                                                                            |
+| <a id="check_gpu_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                                            |
+| <a id="check_gpu_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                                         |
+| <a id="check_gpu_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                                                            |
+| <a id="check_gpu_w"></a>[w](../common-options.md#w)                                                       |                                                                                            |
+
+
+This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
+
+
+<a id="check_gpu_filter_keys"></a>
+#### Filter keywords
+
+| Option                   | Description                                                                                                                                                                                          |
+|--------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| adapter_type             | hardware, software (the Microsoft Basic Render Driver) or unknown (the adapter could not be identified)                                                                                              |
+| busiest_engine           | Type of the engine behind the utilization keyword (3D, Copy, VideoDecode, Compute_0, ...); empty when the adapter is idle                                                                            |
+| committed                | GPU memory committed on the adapter, in bytes (counter 'Total Committed')                                                                                                                            |
+| dedicated_pct            | Dedicated GPU memory in use, in percent of dedicated_total; 0 when the total is unknown                                                                                                              |
+| dedicated_total          | Dedicated GPU memory the adapter has, in bytes; 0 when unknown (the adapter could not be identified, or the 32-bit agent cannot tell the size of a card with 4 GB or more)                           |
+| dedicated_used           | Dedicated (on-board) GPU memory in use, in bytes (supports size units, e.g. 'dedicated_used > 6G'); renders human-readable                                                                           |
+| local_used               | Memory in use in the adapter's local segments, in bytes (counter set 'GPU Local Adapter Memory', all partitions)                                                                                     |
+| luid                     | Locally unique id of the adapter, as it appears in the counter instance names (0xHHHHHHHH_0xLLLLLLLL). Changes on reboot                                                                             |
+| name                     | Adapter name as the driver reports it (e.g. 'NVIDIA RTX A4000'); the luid when the adapter could not be identified. Adapters that would share a name get ' #0', ' #1', ... in DXGI enumeration order |
+| phys                     | Physical adapter index; above 0 only for linked adapters that share one luid                                                                                                                         |
+| processes                | Number of processes holding dedicated or shared memory on the adapter                                                                                                                                |
+| shared_pct               | Shared GPU memory in use, in percent of shared_total; 0 when the total is unknown                                                                                                                    |
+| shared_total             | System RAM the adapter may borrow as shared GPU memory, in bytes; 0 when unknown (as for dedicated_total)                                                                                            |
+| shared_used              | Shared GPU memory (system RAM the adapter borrows) in use, in bytes                                                                                                                                  |
+| utilization              | Load of the busiest engine of the adapter in percent, sampled over one second (what Task Manager shows for the GPU)                                                                                  |
+| utilization_3d           | Load of the busiest 3D engine (3D, High Priority 3D, ...) in percent                                                                                                                                 |
+| utilization_compute      | Load of the busiest compute engine (Compute_n, High Priority Compute, Cuda) in percent                                                                                                               |
+| utilization_copy         | Load of the busiest copy engine in percent                                                                                                                                                           |
+| utilization_video_decode | Load of the busiest video decode engine (VideoDecode, or a combined Video Codec engine) in percent                                                                                                   |
+| utilization_video_encode | Load of the busiest video encode engine (VideoEncode, or a combined Video Codec engine) in percent                                                                                                   |
+
+This command also supports the [common filter keywords](../common-options.md#common-filter-keywords): count, total, ok_count, warn_count, crit_count, problem_count, list, ok_list, warn_list, crit_list, problem_list, detail_list, sep, status.
+
+### check_hardware
+
+!!! warning "Experimental"
+
+    This check command is experimental: it works, but its options, filter keywords
+    and output may change in a future release. Please try it and report
+    anything that does not behave the way you expect.
+
+=== "Windows"
+
+    Check hardware inventory (vendor, model, serial, chassis type, memory modules) with pinned-expectation alerting: serial changed, DIMM dropped, laptop in a server fleet.
+
+    #### About `check_hardware`
+
+    `check_hardware` reports system/chassis/memory hardware inventory: vendor,
+    model, UUID, serial, chassis type, enclosure serial, asset tag and the memory
+    modules. It complements `check_os_version` — that check answers "what OS am I
+    running", this one answers "what box am I". The keywords (`vendor`, `model`,
+    `uuid`, `serial`, `chassis_type`, `chassis`, `chassis_serial`, `asset_tag`,
+    `slots`, `modules`, `memory`, `memory_speed`, `module_list`, `gather_errors`)
+    carry the same meaning on Windows and Linux, so a policy written for one ports
+    to the other.
+
+    The useful alerts are **pinned expectations and changes**, not thresholds on a
+    moving value:
+
+    - **"Did the hardware change?"** — `crit=serial != 'ABC1234'` catches a
+      re-imaged, replaced or cloned box.
+    - **"Did a DIMM drop?"** — `warn=modules < 8` / `crit=memory < 64G` catch a
+      failed module long before the OS-level memory checks look abnormal.
+    - **"Is this the right kind of machine?"** — `crit=chassis like 'Laptop'` in a
+      server fleet, or `warn=modules < slots`-style capacity planning via the
+      `slots` count.
+
+    There are no default thresholds (a bare call is an inventory line); `memory`
+    and `modules` are always emitted as perf data (`hardware_memory`,
+    `hardware_modules`). Per-item keywords such as `module_list` belong in
+    `detail-syntax` (the default `top-syntax` embeds them via `${list}`).
+
+    **Caveats:** VMs and OEM boards frequently report blank or placeholder values —
+    serials like `To be filled by O.E.M.`, chassis `Other`, `slots` 0 — so baseline
+    a host before pinning expectations on it.
+
+    ##### Windows
+
+    Reads WMI (`root\CIMV2`): `Win32_ComputerSystemProduct` (vendor, model, UUID,
+    serial), `Win32_SystemEnclosure` (chassis type, enclosure serial, asset tag),
+    `Win32_PhysicalMemory` (per-DIMM inventory) and `Win32_PhysicalMemoryArray`
+    (total sockets). Each WMI class is read best-effort: a class that is missing
+    (stripped-down VMs) leaves its fields empty rather than failing the check, and
+    the check only errors when *no* class answers (WMI down). The classes that
+    failed, and why, are in the `gather_errors` keyword.
+    `ConfiguredClockSpeed` falls back to the raw `Speed` on older Windows.
+
+    ##### Linux
+
+    The identity comes from `/sys/class/dmi/id` (the kernel's copy of the SMBIOS
+    system and chassis records: `sys_vendor`, `product_name`, `product_uuid`,
+    `product_serial`, `chassis_type`, `chassis_serial`, `chassis_asset_tag`). The
+    memory inventory comes from the raw SMBIOS table,
+    `/sys/firmware/dmi/tables/DMI`, parsed directly (memory arrays and memory
+    devices, types 16 and 17) — no `dmidecode` is needed. `memory_speed` is the
+    configured clock, falling back to the rated speed; `slots` counts the sockets
+    of the arrays used for system memory only (not video or flash arrays), and a
+    memory device that belongs to a video, flash, non-volatile or cache array (a
+    system ROM described as a flash device, for instance) is not counted as a
+    module. Devices of an array the firmware labels Other or Unknown are counted. The UUID is rendered
+    upper case, as Windows and `dmidecode` print it.
+
+    **What an unprivileged agent sees.** The kernel makes `product_uuid`,
+    `product_serial`, `chassis_serial` and the SMBIOS table readable by root only.
+    Without root:
+
+    - `uuid`, `serial` and `chassis_serial` are empty strings (not an error);
+    - `modules`, `slots` and `memory_speed` are `unknown` and `module_list` is
+      empty. An `unknown` value compares false against every number, so
+      `warn=modules < 8` never fires on an agent that simply may not read the
+      table; test for the case with `modules = 'unknown'`;
+    - `memory` falls back to the memory the kernel manages, counted in hotplug
+      memory blocks (`/sys/devices/system/memory`). It is close to, but not exactly,
+      the installed total; `memory_source` says which one you got (`smbios`,
+      `sysfs` or `none`).
+
+    None of this changes the default output, but the reason is available: the
+    `gather_errors` keyword lists every source that could not be read and why, for
+    example `DMI: product_uuid, product_serial, chassis_serial: permission denied
+    (root only); SMBIOS table: permission denied (root only)`, and the agent logs
+    the same text at debug level. It is empty when everything was readable. Put it in
+    `detail-syntax` next to a pinned value, so an empty serial explains itself:
+
+    ```
+    check_hardware "crit=serial != 'ABC1234'" "detail-syntax=serial=${serial} (${gather_errors})"
+    CRITICAL: serial= (DMI: product_uuid, product_serial, chassis_serial: permission denied (root only); SMBIOS table: permission denied (root only))
+    ```
+
+    or alert on it directly (`warn=gather_errors like 'permission denied'`).
+
+    **No DMI at all.** Containers, microVMs (Firecracker) and boards without
+    SMBIOS expose neither `/sys/class/dmi/id` nor the table. The check then returns
+    UNKNOWN with `No hardware inventory available: this host exposes no DMI/SMBIOS
+    data ...` rather than an inventory line of empty strings. A hypervisor that
+    publishes the system record but no memory devices (some QEMU/KVM
+    configurations) gives a normal inventory line with `modules` `unknown`.
+
+    The SMBIOS table is firmware-supplied data and is parsed defensively: every
+    structure, string and field offset is bounds-checked, and strings are reduced
+    to printable ASCII. The memory inventory is all or nothing. A table that
+    lists sockets but no populated module, or one whose walk stopped before the
+    end of the table (a malformed or truncated structure, or an entry point that
+    announces fewer structures than the table holds), gives the same result as an
+    unreadable one: `modules`, `slots` and `memory_speed` are
+    `unknown`, `module_list` is empty and `memory` falls back to the kernel's
+    total, rather than a partial count that a threshold such as `modules < 8`
+    would act on. Likewise `memory` is the sum of the modules only when every
+    module reports its size; otherwise it is the kernel's total (`memory_source`
+    `sysfs`). The identity fields read before the damage are kept.
+
+    ##### macOS
+
+    Not supported yet: the check returns `UNKNOWN`.
+
+=== "Linux"
+
+    Check hardware inventory (vendor, model, serial, chassis type, memory modules) from DMI/SMBIOS with pinned-expectation alerting: serial changed, DIMM dropped, laptop in a server fleet.
+
+    #### About `check_hardware`
+
+    `check_hardware` reports system/chassis/memory hardware inventory: vendor,
+    model, UUID, serial, chassis type, enclosure serial, asset tag and the memory
+    modules. It complements `check_os_version` — that check answers "what OS am I
+    running", this one answers "what box am I". The keywords (`vendor`, `model`,
+    `uuid`, `serial`, `chassis_type`, `chassis`, `chassis_serial`, `asset_tag`,
+    `slots`, `modules`, `memory`, `memory_speed`, `module_list`, `gather_errors`)
+    carry the same meaning on Windows and Linux, so a policy written for one ports
+    to the other.
+
+    The useful alerts are **pinned expectations and changes**, not thresholds on a
+    moving value:
+
+    - **"Did the hardware change?"** — `crit=serial != 'ABC1234'` catches a
+      re-imaged, replaced or cloned box.
+    - **"Did a DIMM drop?"** — `warn=modules < 8` / `crit=memory < 64G` catch a
+      failed module long before the OS-level memory checks look abnormal.
+    - **"Is this the right kind of machine?"** — `crit=chassis like 'Laptop'` in a
+      server fleet, or `warn=modules < slots`-style capacity planning via the
+      `slots` count.
+
+    There are no default thresholds (a bare call is an inventory line); `memory`
+    and `modules` are always emitted as perf data (`hardware_memory`,
+    `hardware_modules`). Per-item keywords such as `module_list` belong in
+    `detail-syntax` (the default `top-syntax` embeds them via `${list}`).
+
+    **Caveats:** VMs and OEM boards frequently report blank or placeholder values —
+    serials like `To be filled by O.E.M.`, chassis `Other`, `slots` 0 — so baseline
+    a host before pinning expectations on it.
+
+    ##### Windows
+
+    Reads WMI (`root\CIMV2`): `Win32_ComputerSystemProduct` (vendor, model, UUID,
+    serial), `Win32_SystemEnclosure` (chassis type, enclosure serial, asset tag),
+    `Win32_PhysicalMemory` (per-DIMM inventory) and `Win32_PhysicalMemoryArray`
+    (total sockets). Each WMI class is read best-effort: a class that is missing
+    (stripped-down VMs) leaves its fields empty rather than failing the check, and
+    the check only errors when *no* class answers (WMI down). The classes that
+    failed, and why, are in the `gather_errors` keyword.
+    `ConfiguredClockSpeed` falls back to the raw `Speed` on older Windows.
+
+    ##### Linux
+
+    The identity comes from `/sys/class/dmi/id` (the kernel's copy of the SMBIOS
+    system and chassis records: `sys_vendor`, `product_name`, `product_uuid`,
+    `product_serial`, `chassis_type`, `chassis_serial`, `chassis_asset_tag`). The
+    memory inventory comes from the raw SMBIOS table,
+    `/sys/firmware/dmi/tables/DMI`, parsed directly (memory arrays and memory
+    devices, types 16 and 17) — no `dmidecode` is needed. `memory_speed` is the
+    configured clock, falling back to the rated speed; `slots` counts the sockets
+    of the arrays used for system memory only (not video or flash arrays), and a
+    memory device that belongs to a video, flash, non-volatile or cache array (a
+    system ROM described as a flash device, for instance) is not counted as a
+    module. Devices of an array the firmware labels Other or Unknown are counted. The UUID is rendered
+    upper case, as Windows and `dmidecode` print it.
+
+    **What an unprivileged agent sees.** The kernel makes `product_uuid`,
+    `product_serial`, `chassis_serial` and the SMBIOS table readable by root only.
+    Without root:
+
+    - `uuid`, `serial` and `chassis_serial` are empty strings (not an error);
+    - `modules`, `slots` and `memory_speed` are `unknown` and `module_list` is
+      empty. An `unknown` value compares false against every number, so
+      `warn=modules < 8` never fires on an agent that simply may not read the
+      table; test for the case with `modules = 'unknown'`;
+    - `memory` falls back to the memory the kernel manages, counted in hotplug
+      memory blocks (`/sys/devices/system/memory`). It is close to, but not exactly,
+      the installed total; `memory_source` says which one you got (`smbios`,
+      `sysfs` or `none`).
+
+    None of this changes the default output, but the reason is available: the
+    `gather_errors` keyword lists every source that could not be read and why, for
+    example `DMI: product_uuid, product_serial, chassis_serial: permission denied
+    (root only); SMBIOS table: permission denied (root only)`, and the agent logs
+    the same text at debug level. It is empty when everything was readable. Put it in
+    `detail-syntax` next to a pinned value, so an empty serial explains itself:
+
+    ```
+    check_hardware "crit=serial != 'ABC1234'" "detail-syntax=serial=${serial} (${gather_errors})"
+    CRITICAL: serial= (DMI: product_uuid, product_serial, chassis_serial: permission denied (root only); SMBIOS table: permission denied (root only))
+    ```
+
+    or alert on it directly (`warn=gather_errors like 'permission denied'`).
+
+    **No DMI at all.** Containers, microVMs (Firecracker) and boards without
+    SMBIOS expose neither `/sys/class/dmi/id` nor the table. The check then returns
+    UNKNOWN with `No hardware inventory available: this host exposes no DMI/SMBIOS
+    data ...` rather than an inventory line of empty strings. A hypervisor that
+    publishes the system record but no memory devices (some QEMU/KVM
+    configurations) gives a normal inventory line with `modules` `unknown`.
+
+    The SMBIOS table is firmware-supplied data and is parsed defensively: every
+    structure, string and field offset is bounds-checked, and strings are reduced
+    to printable ASCII. The memory inventory is all or nothing. A table that
+    lists sockets but no populated module, or one whose walk stopped before the
+    end of the table (a malformed or truncated structure, or an entry point that
+    announces fewer structures than the table holds), gives the same result as an
+    unreadable one: `modules`, `slots` and `memory_speed` are
+    `unknown`, `module_list` is empty and `memory` falls back to the kernel's
+    total, rather than a partial count that a threshold such as `modules < 8`
+    would act on. Likewise `memory` is the sum of the modules only when every
+    module reports its size; otherwise it is the kernel's total (`memory_source`
+    `sysfs`). The identity fields read before the damage are kept.
+
+    ##### macOS
+
+    Not supported yet: the check returns `UNKNOWN`.
 
 **Jump to section:**
 
 * [Sample Commands](#check_hardware_samples)
+* [Data sources and privileges](#check_hardware_sources)
 * [Command-line Arguments](#check_hardware_options)
 * [Filter keywords](#check_hardware_filter_keys)
 
@@ -1252,6 +1902,59 @@ check_nscp_client --host 192.168.56.103 --command check_hardware --argument "cri
 OK: Dell Inc. Dell Pro Max 16 MC16250 (Notebook), serial=ABC1234, 2 memory module(s), 32GB
 ```
 
+**Linux, agent running as root (the SMBIOS table gives the per-DIMM inventory):**
+
+```
+check_hardware
+OK: Dell Inc. PowerEdge R760 (Rack Mount Chassis), serial=ABC1234, 8 memory module(s), 256GB|'hardware_memory'=274877906944 'hardware_modules'=8
+
+check_hardware "detail-syntax=${module_list} (slots=${slots}, speed=${memory_speed}MHz, chassis=${chassis})"
+OK: A1: 32GB@4400MHz; A2: 32GB@4400MHz; A3: 32GB@4400MHz; A4: 32GB@4400MHz; B1: 32GB@4400MHz; B2: 32GB@4400MHz; B3: 32GB@4400MHz; B4: 32GB@4400MHz (slots=16, speed=4400MHz, chassis=Rack Mount Chassis)
+
+check_hardware "detail-syntax=${vendor} ${model} uuid=${uuid} asset=${asset_tag} memory=${memory} (${memory_source})"
+OK: Dell Inc. PowerEdge R760 uuid=4C4C4544-0042-3510-8051-B4C04F4B4E32 asset=ASSET-42 memory=256GB (smbios)
+```
+
+**Linux, unprivileged agent (serials, UUID and the module inventory need root):**
+
+The module count is `unknown`, so `warn=modules < 8` stays quiet instead of
+firing, and `memory` is the kernel's memory-block total.
+
+```
+check_hardware "warn=modules < 8"
+OK: Dell Inc. PowerEdge R760 (Rack Mount Chassis), serial=, unknown memory module(s), 16GB|'hardware_memory'=17179869184
+
+check_hardware "detail-syntax=${vendor} ${model} serial=${serial} uuid=${uuid} modules=${modules} memory=${memory} (${memory_source})"
+OK: Dell Inc. PowerEdge R760 serial= uuid= modules=unknown memory=16GB (sysfs)
+```
+
+**Linux container or microVM without DMI (the documented no-data result, status UNKNOWN):**
+
+```
+check_hardware
+No hardware inventory available: this host exposes no DMI/SMBIOS data (no /sys/class/dmi/id and no SMBIOS table; typical of containers and microVMs)
+```
+
+
+
+<a id="check_hardware_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                        | Provides                                                                                                                            | Privilege        | Requires                                                                              | Notes  |
+|----------|-------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------------------------------------------------------------------------|--------|
+| Windows  | WMI `root\CIMV2`: `Win32_ComputerSystemProduct`, `Win32_SystemEnclosure`, `Win32_PhysicalMemory`, `Win32_PhysicalMemoryArray` | vendor, model, UUID and serial; chassis type and asset tag; memory modules; memory slots                                            | *not determined* | Windows Management Instrumentation service (`Winmgmt`)                                | note 1 |
+| Linux    | `/sys/class/dmi/id/`: `sys_vendor`, `product_name`, `chassis_type`, `chassis_asset_tag`                                       | vendor, model, chassis_type, chassis, asset_tag                                                                                     | none             | firmware that publishes SMBIOS/DMI data (containers and microVMs usually expose none) | note 2 |
+| Linux    | `/sys/class/dmi/id/`: `product_uuid`, `product_serial`, `chassis_serial`                                                      | uuid, serial, chassis_serial                                                                                                        | elevated         |                                                                                       | note 3 |
+| Linux    | `/sys/firmware/dmi/tables/DMI` and `/sys/firmware/dmi/tables/smbios_entry_point`                                              | modules, slots, memory_speed, module_list, memory (memory_source = smbios); any identity keyword the `dmi/id` attributes left empty | elevated         |                                                                                       | note 4 |
+| Linux    | `/sys/devices/system/memory/block_size_bytes` and `memory*/online`                                                            | memory (memory_source = sysfs), counted in online memory blocks                                                                     | none             |                                                                                       | note 5 |
+
+1. Read when the check runs. Each class is read best-effort. *Without it:* A class that fails leaves its keywords empty and is named, with the error, in the `gather_errors` keyword; only when no class answers is the check UNKNOWN "Failed to read hardware inventory from WMI: ..."
+2. The kernel's world-readable copies of the SMBIOS system and chassis records. Read when the check runs. *Without it:* With neither `/sys/class/dmi/id` nor the SMBIOS table the check is UNKNOWN "No hardware inventory available: this host exposes no DMI/SMBIOS data ..."; with only the table, it fills these keywords
+3. The kernel makes these attributes readable by root only (mode 0400). *Without it:* uuid, serial and chassis_serial are empty strings; the check still runs and does not fail on them. The `gather_errors` keyword names the denied attributes (`DMI: product_uuid, product_serial, chassis_serial: permission denied (root only)`), and the agent logs the same text at debug level
+4. The raw SMBIOS table (types 1, 3, 16 and 17), root-only (mode 0400), parsed in-process; `dmidecode` is not run. *Without it:* modules, slots and memory_speed are `unknown` and module_list is empty; memory falls back to the kernel memory blocks. The `gather_errors` keyword says why (`SMBIOS table: permission denied (root only)`, `not present`, `empty`, `malformed or truncated after N structure(s)`, `memory inventory incomplete (...)` or `no populated system memory module reported`)
+5. Only read when the SMBIOS table gave no memory devices (unreadable, missing, or a hypervisor that publishes none). *Without it:* memory is `unknown` and memory_source is `none`
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
 
 
 <a id="check_hardware_options"></a>
@@ -1281,10 +1984,13 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_hardware_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                                                           |
 | <a id="check_hardware_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${vendor} ${model} (${chassis}), serial=${serial}, ${modules} memory module(s), ${memory} |
 | <a id="check_hardware_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | hardware                                                                                  |
+| <a id="check_hardware_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                                     |
 | <a id="check_hardware_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                                           |
+| <a id="check_hardware_c"></a>[c](../common-options.md#c)                                                       |                                                                                           |
 | <a id="check_hardware_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                                           |
 | <a id="check_hardware_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                                        |
 | <a id="check_hardware_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                                                           |
+| <a id="check_hardware_w"></a>[w](../common-options.md#w)                                                       |                                                                                           |
 
 
 This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -1293,21 +1999,22 @@ This command also accepts the standard [help options](../common-options.md#stand
 <a id="check_hardware_filter_keys"></a>
 #### Filter keywords
 
-| Option         | Description                                                                               |
-|----------------|-------------------------------------------------------------------------------------------|
-| asset_tag      | SMBIOS asset tag                                                                          |
-| chassis        | Chassis type name (Desktop, Laptop, Rack Mount Chassis, ...)                              |
-| chassis_serial | Enclosure serial number                                                                   |
-| chassis_type   | Raw SMBIOS chassis type number (0 when unknown)                                           |
-| memory         | Total installed memory (supports size units, e.g. 'memory < 64G'); renders human-readable |
-| memory_speed   | Slowest populated module's configured clock in MHz (0 when unknown)                       |
-| model          | System model / product name                                                               |
-| module_list    | Semicolon-separated per-DIMM inventory (slot: size@speed, e.g. 'DIMM_A1: 32GB@4800MHz')   |
-| modules        | Number of populated memory modules                                                        |
-| serial         | System serial number (often blank or placeholder on VMs and OEM boards)                   |
-| slots          | Total memory sockets on the board (0 when not reported)                                   |
-| uuid           | SMBIOS system UUID                                                                        |
-| vendor         | System vendor/manufacturer                                                                |
+| Option         | Description                                                                                                                                                                                           |
+|----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| asset_tag      | SMBIOS asset tag                                                                                                                                                                                      |
+| chassis        | Chassis type name (Desktop, Laptop, Rack Mount Chassis, ...)                                                                                                                                          |
+| chassis_serial | Enclosure serial number                                                                                                                                                                               |
+| chassis_type   | Raw SMBIOS chassis type number (0 when unknown)                                                                                                                                                       |
+| gather_errors  | Why a source could not be read, '; '-separated (on Windows: the WMI classes that failed and the error); empty when everything was readable. Explains keywords left empty by a partially available WMI |
+| memory         | Total installed memory (supports size units, e.g. 'memory < 64G'); renders human-readable                                                                                                             |
+| memory_speed   | Slowest populated module's configured clock in MHz (0 when unknown)                                                                                                                                   |
+| model          | System model / product name                                                                                                                                                                           |
+| module_list    | Semicolon-separated per-DIMM inventory (slot: size@speed, e.g. 'DIMM_A1: 32GB@4800MHz')                                                                                                               |
+| modules        | Number of populated memory modules                                                                                                                                                                    |
+| serial         | System serial number (often blank or placeholder on VMs and OEM boards)                                                                                                                               |
+| slots          | Total memory sockets on the board (0 when not reported)                                                                                                                                               |
+| uuid           | SMBIOS system UUID                                                                                                                                                                                    |
+| vendor         | System vendor/manufacturer                                                                                                                                                                            |
 
 This command also supports the [common filter keywords](../common-options.md#common-filter-keywords): count, total, ok_count, warn_count, crit_count, problem_count, list, ok_list, warn_list, crit_list, problem_list, detail_list, sep, status.
 
@@ -1446,6 +2153,7 @@ This command also supports the [common filter keywords](../common-options.md#com
 **Jump to section:**
 
 * [Sample Commands](#check_hostname_samples)
+* [Data sources and privileges](#check_hostname_sources)
 * [Command-line Arguments](#check_hostname_options)
 * [Filter keywords](#check_hostname_filter_keys)
 
@@ -1528,6 +2236,24 @@ OK: web01 (web01.corp.example.com), domain=corp.example.com
 
 
 
+<a id="check_hostname_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                    | Provides                                                                   | Privilege | Requires                                                              | Notes  |
+|----------|---------------------------------------------------------------------------|----------------------------------------------------------------------------|-----------|-----------------------------------------------------------------------|--------|
+| Windows  | `GetComputerNameExW` (NetBIOS, DNS hostname, DNS domain, fully qualified) | hostname, dns_hostname, domain, fqdn, fqdn_consistent, netbios_matches_dns | none      |                                                                       |        |
+| Windows  | `NetGetJoinInformation`                                                   | join, join_name                                                            | none      |                                                                       |        |
+| Linux    | `gethostname()`                                                           | hostname                                                                   | none      |                                                                       | note 1 |
+| Linux    | `getaddrinfo(AI_CANONNAME)`                                               | fqdn, domain, fqdn_consistent                                              | none      | a resolver that knows this host (DNS or `/etc/hosts`) for a real FQDN | note 2 |
+| macOS    | `gethostname()`                                                           | hostname                                                                   | none      |                                                                       | note 1 |
+| macOS    | `getaddrinfo(AI_CANONNAME)`                                               | fqdn, domain, fqdn_consistent                                              | none      |                                                                       | note 2 |
+
+1. *Without it:* UNKNOWN "Failed to read hostname (gethostname failed)"
+2. *Without it:* An unresolvable host gets its bare hostname as the FQDN, treated as consistent
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_hostname_options"></a>
 #### Command-line Arguments
 
@@ -1557,10 +2283,13 @@ OK: web01 (web01.corp.example.com), domain=corp.example.com
     | <a id="check_hostname_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                             |
     | <a id="check_hostname_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${hostname} (${fqdn}), ${join}=${join_name} |
     | <a id="check_hostname_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | hostname                                    |
+    | <a id="check_hostname_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                       |
     | <a id="check_hostname_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                             |
+    | <a id="check_hostname_c"></a>[c](../common-options.md#c)                                                       |                                             |
     | <a id="check_hostname_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                             |
     | <a id="check_hostname_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                          |
     | <a id="check_hostname_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                             |
+    | <a id="check_hostname_w"></a>[w](../common-options.md#w)                                                       |                                             |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -1591,10 +2320,13 @@ OK: web01 (web01.corp.example.com), domain=corp.example.com
     | <a id="check_hostname_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                         |
     | <a id="check_hostname_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${hostname} (${fqdn}), domain=${domain} |
     | <a id="check_hostname_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | hostname                                |
+    | <a id="check_hostname_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                   |
     | <a id="check_hostname_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                         |
+    | <a id="check_hostname_c"></a>[c](../common-options.md#c)                                                       |                                         |
     | <a id="check_hostname_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                         |
     | <a id="check_hostname_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                      |
     | <a id="check_hostname_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                         |
+    | <a id="check_hostname_w"></a>[w](../common-options.md#w)                                                       |                                         |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -1788,6 +2520,7 @@ OK: web01 (web01.corp.example.com), domain=corp.example.com
 **Jump to section:**
 
 * [Sample Commands](#check_installed_software_samples)
+* [Data sources and privileges](#check_installed_software_sources)
 * [Command-line Arguments](#check_installed_software_options)
 * [Filter keywords](#check_installed_software_filter_keys)
 
@@ -1888,6 +2621,26 @@ OK: bash 5.2.21-2 via dpkg|'count'=1;0;0
 
 
 
+<a id="check_installed_software_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                               | Provides                                     | Privilege        | Requires                                                          | Notes  |
+|----------|--------------------------------------------------------------------------------------|----------------------------------------------|------------------|-------------------------------------------------------------------|--------|
+| Windows  | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall` (64-bit and 32-bit views) | machine-wide installs (`hive` = machine)     | *not determined* |                                                                   | note 1 |
+| Windows  | `HKEY_USERS\<SID>\Software\Microsoft\Windows\CurrentVersion\Uninstall`               | per-user installs (`hive` = user)            | *not determined* |                                                                   | note 2 |
+| Linux    | `dpkg-query -W`, `rpm -qa` or `pacman -Q`, the first one found                       | every keyword; `manager` names the tool used | *not determined* | `dpkg-query`, `rpm` or `pacman` in `/usr/bin` or `/usr/local/bin` | note 3 |
+| macOS    | Installer receipts in `/var/db/receipts`                                             | `manager` = pkgutil                          | *not determined* |                                                                   | note 4 |
+| macOS    | Application bundles in `/Applications` and `/Applications/Utilities`                 | `manager` = bundle                           | *not determined* |                                                                   |        |
+| macOS    | Homebrew `Cellar` and `Caskroom` under `/opt/homebrew` and `/usr/local`              | `manager` = homebrew                         | *not determined* |                                                                   |        |
+
+1. Read when the check runs. A 32-bit Windows has only the one view.
+2. Only the user hives that are loaded when the check runs (logged-on users and running service accounts) are under `HKEY_USERS`.
+3. Run through the shell when the check runs. pacman gives only name and version; dpkg has no install time (the file-list modification time is used). *Without it:* No tool: UNKNOWN "No supported package manager found ..."; a failed query: UNKNOWN "Failed to query installed software from &lt;manager&gt; ..."
+4. Read from disk; nothing is run. *Without it:* No readable receipt at all makes the check UNKNOWN "Failed to query installed software from ..." instead of an empty inventory
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_installed_software_options"></a>
 #### Command-line Arguments
 
@@ -1917,10 +2670,13 @@ OK: bash 5.2.21-2 via dpkg|'count'=1;0;0
     | <a id="check_installed_software_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | %(status): No installed software found           |
     | <a id="check_installed_software_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name} ${version} (${publisher})                |
     | <a id="check_installed_software_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                                          |
+    | <a id="check_installed_software_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                            |
     | <a id="check_installed_software_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                  |
+    | <a id="check_installed_software_c"></a>[c](../common-options.md#c)                                                       |                                                  |
     | <a id="check_installed_software_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                  |
     | <a id="check_installed_software_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                               |
     | <a id="check_installed_software_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                  |
+    | <a id="check_installed_software_w"></a>[w](../common-options.md#w)                                                       |                                                  |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -1951,10 +2707,13 @@ OK: bash 5.2.21-2 via dpkg|'count'=1;0;0
     | <a id="check_installed_software_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | %(status): No installed software found           |
     | <a id="check_installed_software_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name} ${version} (${publisher})                |
     | <a id="check_installed_software_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                                          |
+    | <a id="check_installed_software_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                            |
     | <a id="check_installed_software_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                  |
+    | <a id="check_installed_software_c"></a>[c](../common-options.md#c)                                                       |                                                  |
     | <a id="check_installed_software_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                  |
     | <a id="check_installed_software_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                               |
     | <a id="check_installed_software_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                  |
+    | <a id="check_installed_software_w"></a>[w](../common-options.md#w)                                                       |                                                  |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -2113,6 +2872,7 @@ OK: bash 5.2.21-2 via dpkg|'count'=1;0;0
 **Jump to section:**
 
 * [Sample Commands](#check_kernel_memory_samples)
+* [Data sources and privileges](#check_kernel_memory_sources)
 * [Command-line Arguments](#check_kernel_memory_options)
 * [Filter keywords](#check_kernel_memory_filter_keys)
 
@@ -2206,6 +2966,23 @@ OK: slab 512MB (128MB unreclaimable), cache 4GB, 2 major faults/s
 
 
 
+<a id="check_kernel_memory_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                                                                     | Provides                                                                      | Privilege        | Notes  |
+|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|------------------|--------|
+| Windows  | PDH `\Memory\Pool Paged Bytes`, `\Memory\Pool Nonpaged Bytes`, `\Memory\Cache Bytes`, `\Memory\Page Faults/sec`, `\Memory\Transition Faults/sec`, `\Memory\Page Reads/sec` |                                                                               | *not determined* | note 1 |
+| Linux    | `/proc/meminfo`                                                                                                                                                            | slab, slab_reclaimable, slab_unreclaimable, cache                             | none             |        |
+| Linux    | `/proc/vmstat` (`pgfault`, `pgmajfault`)                                                                                                                                   | page_faults_per_sec, major_faults_per_sec                                     | none             | note 2 |
+| macOS    | `host_statistics64(HOST_VM_INFO64)`                                                                                                                                        | wired, compressed, cache, page_faults_per_sec, major_faults_per_sec (pageins) | *not determined* | note 3 |
+
+1. Read when the check runs, as a one-off PDH query. *Without it:* UNKNOWN "Failed to sample kernel memory counters: ..."
+2. Read twice, about one second apart, when the check runs. *Without it:* UNKNOWN "Failed to read /proc/vmstat ..."
+3. Read twice, about one second apart. There is no slab allocator, so the slab keywords are unknown. *Without it:* UNKNOWN "Failed to read VM statistics: ..."
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_kernel_memory_options"></a>
 #### Command-line Arguments
 
@@ -2235,10 +3012,13 @@ OK: slab 512MB (128MB unreclaimable), cache 4GB, 2 major faults/s
     | <a id="check_kernel_memory_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                                                                                |
     | <a id="check_kernel_memory_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | paged pool ${pool_paged}, nonpaged pool ${pool_nonpaged}, cache ${cache}, ${hard_faults_per_sec} hard faults/s |
     | <a id="check_kernel_memory_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | kernel                                                                                                         |
+    | <a id="check_kernel_memory_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                                                          |
     | <a id="check_kernel_memory_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                                                                |
+    | <a id="check_kernel_memory_c"></a>[c](../common-options.md#c)                                                       |                                                                                                                |
     | <a id="check_kernel_memory_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                                                                |
     | <a id="check_kernel_memory_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                                                             |
     | <a id="check_kernel_memory_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                                                                                |
+    | <a id="check_kernel_memory_w"></a>[w](../common-options.md#w)                                                       |                                                                                                                |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -2269,10 +3049,13 @@ OK: slab 512MB (128MB unreclaimable), cache 4GB, 2 major faults/s
     | <a id="check_kernel_memory_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                                                                            |
     | <a id="check_kernel_memory_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | slab ${slab} (${slab_unreclaimable} unreclaimable), cache ${cache}, ${major_faults_per_sec} major faults/s |
     | <a id="check_kernel_memory_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | kernel                                                                                                     |
+    | <a id="check_kernel_memory_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                                                      |
     | <a id="check_kernel_memory_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                                                            |
+    | <a id="check_kernel_memory_c"></a>[c](../common-options.md#c)                                                       |                                                                                                            |
     | <a id="check_kernel_memory_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                                                            |
     | <a id="check_kernel_memory_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                                                         |
     | <a id="check_kernel_memory_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                                                                            |
+    | <a id="check_kernel_memory_w"></a>[w](../common-options.md#w)                                                       |                                                                                                            |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -2442,6 +3225,7 @@ OK: slab 512MB (128MB unreclaimable), cache 4GB, 2 major faults/s
 **Jump to section:**
 
 * [Sample Commands](#check_kernel_stats_samples)
+* [Data sources and privileges](#check_kernel_stats_sources)
 * [Command-line Arguments](#check_kernel_stats_options)
 * [Filter keywords](#check_kernel_stats_filter_keys)
 
@@ -2508,6 +3292,24 @@ OK - Context Switches 57111.0/s, Process Creations 317.0/s
 
 
 
+<a id="check_kernel_stats_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                 | Provides                                       | Privilege        | Notes  |
+|----------|--------------------------------------------------------------------------------------------------------|------------------------------------------------|------------------|--------|
+| Windows  | PDH `\System\Context Switches/sec`, `\System\System Calls/sec`, `\System\Processes`, `\System\Threads` | the ctxt, syscalls, processes and threads rows | *not determined* | note 1 |
+| Linux    | `/proc/stat` (`ctxt`, `processes`)                                                                     | the ctxt and processes (fork rate) rows        | none             | note 2 |
+| Linux    | `/proc/<pid>/task/` directories                                                                        | the threads row                                | *not determined* | note 3 |
+| macOS    | `processor_set_statistics(PROCESSOR_SET_LOAD_INFO)`                                                    | the threads row only                           | *not determined* | note 4 |
+
+1. Read when the check runs, as a one-off PDH query. *Without it:* UNKNOWN "Failed to sample kernel activity counters: ..."
+2. Read twice, one second apart, when the check runs. *Without it:* UNKNOWN "Failed to read /proc/stat"
+3. Counts the task entries of every process listed in `/proc`.
+4. No context-switch or fork counter is read, so the ctxt and processes rows do not exist. *Without it:* UNKNOWN "Failed to read the thread count: ..."
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_kernel_stats_options"></a>
 #### Command-line Arguments
 
@@ -2547,10 +3349,13 @@ OK - Context Switches 57111.0/s, Process Creations 317.0/s
     | <a id="check_kernel_stats_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                      |
     | <a id="check_kernel_stats_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${label} ${human}                    |
     | <a id="check_kernel_stats_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                              |
+    | <a id="check_kernel_stats_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                |
     | <a id="check_kernel_stats_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                      |
+    | <a id="check_kernel_stats_c"></a>[c](../common-options.md#c)                                                       |                                      |
     | <a id="check_kernel_stats_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                      |
     | <a id="check_kernel_stats_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                   |
     | <a id="check_kernel_stats_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                      |
+    | <a id="check_kernel_stats_w"></a>[w](../common-options.md#w)                                                       |                                      |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -2591,10 +3396,13 @@ OK - Context Switches 57111.0/s, Process Creations 317.0/s
     | <a id="check_kernel_stats_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                      |
     | <a id="check_kernel_stats_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${label} ${human}                    |
     | <a id="check_kernel_stats_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                              |
+    | <a id="check_kernel_stats_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                |
     | <a id="check_kernel_stats_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                      |
+    | <a id="check_kernel_stats_c"></a>[c](../common-options.md#c)                                                       |                                      |
     | <a id="check_kernel_stats_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                      |
     | <a id="check_kernel_stats_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                   |
     | <a id="check_kernel_stats_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                      |
+    | <a id="check_kernel_stats_w"></a>[w](../common-options.md#w)                                                       |                                      |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -2764,6 +3572,7 @@ OK - Context Switches 57111.0/s, Process Creations 317.0/s
 **Jump to section:**
 
 * [Sample Commands](#check_load_samples)
+* [Data sources and privileges](#check_load_sources)
 * [Command-line Arguments](#check_load_options)
 * [Filter keywords](#check_load_filter_keys)
 
@@ -2835,6 +3644,26 @@ OK: total load average: 2.33528, 1.84625, 1.74261
 
 
 
+<a id="check_load_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                    | Provides                                                | Privilege        | Notes  |
+|----------|---------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|------------------|--------|
+| Windows  | PDH `\System\Processor Queue Length`                                                                                      | queue, and the queue part of load1/load5/load15         | *not determined* | note 1 |
+| Windows  | The collector's CPU sample (`GetSystemTimes`, per core `NtQuerySystemInformation(SystemProcessorPerformanceInformation)`) | the busy-cores part of the load                         | *not determined* | note 2 |
+| Windows  | `NtQuerySystemInformation(SystemProcessInformation)`                                                                      | procs_total (thread count)                              | *not determined* |        |
+| Linux    | `/proc/loadavg`                                                                                                           | load1, load5, load15, procs_running, procs_total        | none             | note 3 |
+| macOS    | `getloadavg(3)`                                                                                                           | load1, load5, load15                                    | *not determined* | note 4 |
+| macOS    | `processor_set_statistics(PROCESSOR_SET_LOAD_INFO)`                                                                       | procs_total (thread count); procs_running stays unknown | *not determined* |        |
+
+1. Sampled once a second by the CheckSystem collector and folded into three moving averages with the busy-core count. *Without it:* If the counter is unavailable a message is logged and the load degrades to the CPU-utilization part
+2. *Without it:* With `disable = load` the check is UNKNOWN "Load average sampling is disabled ..."
+3. Read when the check runs.
+4. Read when the check runs. *Without it:* UNKNOWN "Failed to read the load average (getloadavg)"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_load_options"></a>
 #### Command-line Arguments
 
@@ -2842,10 +3671,14 @@ OK: total load average: 2.33528, 1.84625, 1.74261
 
 
 
+
+
     | Option                                   | Default Value | Description                                                                                                                                                             |
     |------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | [warmup-state](#check_load_warmup-state) | unknown       | Return status to use while the background collector has not produced its first sample yet (shortly after the agent or module starts): ok, warning, critical or unknown. |
     | [percpu](#check_load_percpu)             | false         | Divide the load averages by the number of CPUs (reports the 'scaled' per-core load)                                                                                     |
+    | [w](#check_load_w)                       |               | Short form of warning: -w LOAD1,LOAD5,LOAD15 is the same as warning="load1 > LOAD1 or load5 > LOAD5 or load15 > LOAD15" and replaces the default warning.               |
+    | [c](#check_load_c)                       |               | Short form of critical: -c LOAD1,LOAD5,LOAD15 is the same as critical="load1 > LOAD1 or load5 > LOAD5 or load15 > LOAD15" and replaces the default critical.            |
 
 
 
@@ -2862,6 +3695,20 @@ OK: total load average: 2.33528, 1.84625, 1.74261
 
     *Default Value:* `false`
 
+    <h5 id="check_load_w">w:</h5>
+
+    Short form of warning: -w LOAD1,LOAD5,LOAD15 is the same as warning="load1 > LOAD1 or load5 > LOAD5 or load15 > LOAD15" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    Takes one value per keyword, separated by commas; one that is left out keeps its default.
+
+
+    <h5 id="check_load_c">c:</h5>
+
+    Short form of critical: -c LOAD1,LOAD5,LOAD15 is the same as critical="load1 > LOAD1 or load5 > LOAD5 or load15 > LOAD15" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    Takes one value per keyword, separated by commas; one that is left out keeps its default.
+
+
 
     **Common options:**
 
@@ -2887,6 +3734,7 @@ OK: total load average: 2.33528, 1.84625, 1.74261
     | <a id="check_load_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                     |
     | <a id="check_load_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${type} load average: ${load1}, ${load5}, ${load15} |
     | <a id="check_load_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${type}                                             |
+    | <a id="check_load_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                               |
     | <a id="check_load_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                     |
     | <a id="check_load_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                     |
     | <a id="check_load_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                  |
@@ -2898,9 +3746,13 @@ OK: total load average: 2.33528, 1.84625, 1.74261
 === "Linux"
 
 
-    | Option                       | Default Value | Description                                                                         |
-    |------------------------------|---------------|-------------------------------------------------------------------------------------|
-    | [percpu](#check_load_percpu) | false         | Divide the load averages by the number of CPUs (reports the 'scaled' per-core load) |
+
+
+    | Option                       | Default Value | Description                                                                                                                                                  |
+    |------------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | [percpu](#check_load_percpu) | false         | Divide the load averages by the number of CPUs (reports the 'scaled' per-core load)                                                                          |
+    | [w](#check_load_w)           |               | Short form of warning: -w LOAD1,LOAD5,LOAD15 is the same as warning="load1 > LOAD1 or load5 > LOAD5 or load15 > LOAD15" and replaces the default warning.    |
+    | [c](#check_load_c)           |               | Short form of critical: -c LOAD1,LOAD5,LOAD15 is the same as critical="load1 > LOAD1 or load5 > LOAD5 or load15 > LOAD15" and replaces the default critical. |
 
 
 
@@ -2909,6 +3761,20 @@ OK: total load average: 2.33528, 1.84625, 1.74261
     Divide the load averages by the number of CPUs (reports the 'scaled' per-core load)
 
     *Default Value:* `false`
+
+    <h5 id="check_load_w">w:</h5>
+
+    Short form of warning: -w LOAD1,LOAD5,LOAD15 is the same as warning="load1 > LOAD1 or load5 > LOAD5 or load15 > LOAD15" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    Takes one value per keyword, separated by commas; one that is left out keeps its default.
+
+
+    <h5 id="check_load_c">c:</h5>
+
+    Short form of critical: -c LOAD1,LOAD5,LOAD15 is the same as critical="load1 > LOAD1 or load5 > LOAD5 or load15 > LOAD15" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    Takes one value per keyword, separated by commas; one that is left out keeps its default.
+
 
 
     **Common options:**
@@ -2935,6 +3801,7 @@ OK: total load average: 2.33528, 1.84625, 1.74261
     | <a id="check_load_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                     |
     | <a id="check_load_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${type} load average: ${load1}, ${load5}, ${load15} |
     | <a id="check_load_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${type}                                             |
+    | <a id="check_load_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                               |
     | <a id="check_load_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                     |
     | <a id="check_load_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                     |
     | <a id="check_load_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                  |
@@ -3035,6 +3902,7 @@ warm-up, so the option is not accepted there. See
 **Jump to section:**
 
 * [Sample Commands](#check_memory_samples)
+* [Data sources and privileges](#check_memory_sources)
 * [Command-line Arguments](#check_memory_options)
 * [Filter keywords](#check_memory_filter_keys)
 
@@ -3086,6 +3954,23 @@ page = 8.05G, physical = 7.85G
 
 
 
+<a id="check_memory_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                | Provides                                    | Privilege        | Notes  |
+|----------|---------------------------------------------------------------------------------------|---------------------------------------------|------------------|--------|
+| Windows  | `GlobalMemoryStatusEx`                                                                | the physical, committed and virtual records | none             | note 1 |
+| Linux    | `/proc/meminfo` (`MemTotal`, `MemFree`, `Buffers`, `Cached`, `SwapTotal`, `SwapFree`) | the physical, cached and swap records       | none             | note 2 |
+| macOS    | `host_statistics64(HOST_VM_INFO64)` and `sysctl hw.memsize`                           | the physical and cached records             | *not determined* | note 3 |
+| macOS    | `sysctl vm.swapusage`                                                                 | the swap record                             | *not determined* |        |
+
+1. Read when the check runs; falls back to `GlobalMemoryStatus` where the Ex call is not exported. No warm-up. *Without it:* UNKNOWN with the failing call, e.g. "GlobalMemoryStatusEx failed: ..."
+2. Sampled once a second by the background collector; the check reads its latest sample. *Without it:* A collector that cannot read `/proc/meminfo` makes the check UNKNOWN "No memory data available: the collector failed to sample it: ..."
+3. Sampled once a second by the background collector. Cached counts file-backed and purgeable pages as free. *Without it:* The collector fails to sample and the check is UNKNOWN "No memory data available: the collector failed to sample it: ..."
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_memory_options"></a>
 #### Command-line Arguments
 
@@ -3094,11 +3979,31 @@ page = 8.05G, physical = 7.85G
     <a id="check_memory_type"></a>
 
 
-    | Option | Default Value | Description                                                                                        |
-    |--------|---------------|----------------------------------------------------------------------------------------------------|
-    | type   |               | The type of memory to check (physical = Physical memory (RAM), committed = total memory (RAM+PAGE) |
 
 
+    | Option               | Default Value | Description                                                                                         |
+    |----------------------|---------------|-----------------------------------------------------------------------------------------------------|
+    | type                 |               | The type of memory to check (physical = Physical memory (RAM), committed = total memory (RAM+PAGE)  |
+    | [w](#check_memory_w) | 20            | Short form of warning: -w N is the same as warning="free < N%" and replaces the default warning.    |
+    | [c](#check_memory_c) | 10            | Short form of critical: -c N is the same as critical="free < N%" and replaces the default critical. |
+
+
+
+    <h5 id="check_memory_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="free < N%" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    A number without a unit is a percentage; a size (10G) is used as written.
+
+    *Default Value:* `20`
+
+    <h5 id="check_memory_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="free < N%" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    A number without a unit is a percentage; a size (10G) is used as written.
+
+    *Default Value:* `10`
 
 
     **Common options:**
@@ -3125,6 +4030,7 @@ page = 8.05G, physical = 7.85G
     | <a id="check_memory_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                          |
     | <a id="check_memory_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${type}: ${used}/${size} |
     | <a id="check_memory_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${type}                  |
+    | <a id="check_memory_show-query"></a>[show-query](../common-options.md#show-query)                            | false                    |
     | <a id="check_memory_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                          |
     | <a id="check_memory_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                          |
     | <a id="check_memory_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                       |
@@ -3139,10 +4045,14 @@ page = 8.05G, physical = 7.85G
 
 
 
+
+
     | Option                                     | Default Value | Description                                                                                                                                                             |
     |--------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | [warmup-state](#check_memory_warmup-state) | unknown       | Return status to use while the background collector has not produced its first sample yet (shortly after the agent or module starts): ok, warning, critical or unknown. |
     | type                                       |               | The type of memory to check (physical = Physical memory (RAM), committed = total memory (RAM+PAGE)                                                                      |
+    | [w](#check_memory_w)                       | 20            | Short form of warning: -w N is the same as warning="free < N%" and replaces the default warning.                                                                        |
+    | [c](#check_memory_c)                       | 10            | Short form of critical: -c N is the same as critical="free < N%" and replaces the default critical.                                                                     |
 
 
 
@@ -3152,6 +4062,22 @@ page = 8.05G, physical = 7.85G
     The message still says that the collector is initializing, so a warm-up result is never mistaken for a reading. A collector that has tried to sample and failed is not warming up: that is always UNKNOWN.
 
     *Default Value:* `unknown`
+
+    <h5 id="check_memory_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="free < N%" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    A number without a unit is a percentage; a size (10G) is used as written.
+
+    *Default Value:* `20`
+
+    <h5 id="check_memory_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="free < N%" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    A number without a unit is a percentage; a size (10G) is used as written.
+
+    *Default Value:* `10`
 
 
     **Common options:**
@@ -3178,6 +4104,7 @@ page = 8.05G, physical = 7.85G
     | <a id="check_memory_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                    |
     | <a id="check_memory_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${type} = ${used}  |
     | <a id="check_memory_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${type}            |
+    | <a id="check_memory_show-query"></a>[show-query](../common-options.md#show-query)                            | false              |
     | <a id="check_memory_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                    |
     | <a id="check_memory_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                    |
     | <a id="check_memory_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                 |
@@ -3537,6 +4464,7 @@ page = 8.05G, physical = 7.85G
 **Jump to section:**
 
 * [Sample Commands](#check_network_samples)
+* [Data sources and privileges](#check_network_sources)
 * [Command-line Arguments](#check_network_options)
 * [Filter keywords](#check_network_filter_keys)
 
@@ -3635,15 +4563,42 @@ OK: eth0 >659B/s <659B/s, lo >0B/s <0B/s
 
 
 
+<a id="check_network_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                                      | Provides                                                                      | Privilege        | Requires                                                                                                                                                | Notes  |
+|----------|---------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
+| Windows  | WMI `root\CIMV2` `Win32_PerfRawData_Tcpip_NetworkInterface` (`mode=interface`) or `Win32_PerfRawData_Tcpip_NetworkAdapter` (`mode=adapter`) | received, sent, throughput, packet, error and discard rates                   | *not determined* | Windows Management Instrumentation service (`Winmgmt`)<br>WMI Performance Adapter service (`wmiApSrv`), which maintains the `Win32_PerfRawData` classes | note 1 |
+| Windows  | WMI `root\CIMV2` `Win32_NetworkAdapter` (`PhysicalAdapter=True`)                                                                            | MAC, speed, speed_bps, enabled, net_connection_id and the usage_* percentages | *not determined* |                                                                                                                                                         | note 2 |
+| Windows  | WMI `root\StandardCimv2` `MSFT_NetLbfoTeamMember`                                                                                           | team, team_status                                                             | *not determined* |                                                                                                                                                         | note 3 |
+| Linux    | `/proc/net/dev`                                                                                                                             | byte, packet and error counters and the rates derived from them               | none             |                                                                                                                                                         | note 4 |
+| Linux    | `/sys/class/net/<name>/` (`operstate`, `address`, `speed`)                                                                                  | status, MAC, speed                                                            | none             |                                                                                                                                                         | note 5 |
+| macOS    | `sysctl` `NET_RT_IFLIST2` (64-bit interface counters)                                                                                       | byte, packet and error counters, MAC, link speed                              | *not determined* |                                                                                                                                                         | note 6 |
+| macOS    | `ioctl(SIOCGIFMEDIA)` per interface, else the `IFF_UP` / `IFF_RUNNING` flags                                                                | status                                                                        | *not determined* |                                                                                                                                                         |        |
+
+1. Sampled by the CheckSystem auxiliary collector about every 12 seconds; rates are computed from the cumulative raw counters. *Without it:* If the class is missing the collector logs "Failed to fetch network metrics, disabling..." and stops collecting
+2. Team aggregates have no row here, so these keywords are empty for them.
+3. Best-effort; disables itself when the LBFO provider is absent (client SKUs, older Windows).
+4. Sampled once a second by the background collector.
+5. Best-effort; virtual interfaces often report no speed.
+6. Sampled once a second by the background collector. *Without it:* The collector fails to sample with "sysctl NET_RT_IFLIST2 failed: ..."
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_network_options"></a>
 #### Command-line Arguments
 
 === "Windows"
 
 
+
+
     | Option                      | Default Value | Description                                                                                                                                                                                                                                                         |
     |-----------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | [mode](#check_network_mode) | interface     | Which WMI source to report from: 'interface' (default; Win32_PerfRawData_Tcpip_NetworkInterface, physical adapters only), 'adapter' (Win32_PerfRawData_Tcpip_NetworkAdapter, includes NIC team aggregates), or 'both' (every interface reported under both sources) |
+    | [w](#check_network_w)       | 10000         | Short form of warning: -w N is the same as warning="throughput > N" and replaces the default warning.                                                                                                                                                               |
+    | [c](#check_network_c)       | 100000        | Short form of critical: -c N is the same as critical="throughput > N" and replaces the default critical.                                                                                                                                                            |
 
 
 
@@ -3652,6 +4607,20 @@ OK: eth0 >659B/s <659B/s, lo >0B/s <0B/s
     Which WMI source to report from: 'interface' (default; Win32_PerfRawData_Tcpip_NetworkInterface, physical adapters only), 'adapter' (Win32_PerfRawData_Tcpip_NetworkAdapter, includes NIC team aggregates), or 'both' (every interface reported under both sources)
 
     *Default Value:* `interface`
+
+    <h5 id="check_network_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="throughput > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `10000`
+
+    <h5 id="check_network_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="throughput > N" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `100000`
 
 
     **Common options:**
@@ -3678,6 +4647,7 @@ OK: eth0 >659B/s <659B/s, lo >0B/s <0B/s
     | <a id="check_network_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                               |
     | <a id="check_network_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name} >${sent_human}/s <${received_human}/s |
     | <a id="check_network_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                                       |
+    | <a id="check_network_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                         |
     | <a id="check_network_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                               |
     | <a id="check_network_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                               |
     | <a id="check_network_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                            |
@@ -3689,9 +4659,13 @@ OK: eth0 >659B/s <659B/s, lo >0B/s <0B/s
 === "Linux"
 
 
+
+
     | Option                                      | Default Value | Description                                                                                                                                                             |
     |---------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | [warmup-state](#check_network_warmup-state) | unknown       | Return status to use while the background collector has not produced its first sample yet (shortly after the agent or module starts): ok, warning, critical or unknown. |
+    | [w](#check_network_w)                       | 10000         | Short form of warning: -w N is the same as warning="throughput > N" and replaces the default warning.                                                                   |
+    | [c](#check_network_c)                       | 100000        | Short form of critical: -c N is the same as critical="throughput > N" and replaces the default critical.                                                                |
 
 
 
@@ -3701,6 +4675,20 @@ OK: eth0 >659B/s <659B/s, lo >0B/s <0B/s
     The message still says that the collector is initializing, so a warm-up result is never mistaken for a reading. A collector that has tried to sample and failed is not warming up: that is always UNKNOWN.
 
     *Default Value:* `unknown`
+
+    <h5 id="check_network_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="throughput > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `10000`
+
+    <h5 id="check_network_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="throughput > N" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `100000`
 
 
     **Common options:**
@@ -3727,6 +4715,7 @@ OK: eth0 >659B/s <659B/s, lo >0B/s <0B/s
     | <a id="check_network_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                               |
     | <a id="check_network_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name} >${sent_human}/s <${received_human}/s |
     | <a id="check_network_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                                       |
+    | <a id="check_network_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                         |
     | <a id="check_network_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                               |
     | <a id="check_network_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                               |
     | <a id="check_network_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                            |
@@ -4061,6 +5050,7 @@ OK: eth0 >659B/s <659B/s, lo >0B/s <0B/s
 **Jump to section:**
 
 * [Sample Commands](#check_os_updates_samples)
+* [Data sources and privileges](#check_os_updates_sources)
 * [Command-line Arguments](#check_os_updates_options)
 * [Filter keywords](#check_os_updates_filter_keys)
 
@@ -4159,6 +5149,26 @@ OK: 0 updates available (0 security)
 
 
 
+<a id="check_os_updates_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                            | Provides                                                                           | Privilege        | Requires                                                                                            | Notes  |
+|----------|-----------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|------------------|-----------------------------------------------------------------------------------------------------|--------|
+| Windows  | Windows Update Agent API (`IUpdateSearcher::Search`, criteria `IsInstalled=0 and Type='Software' and IsHidden=0`)                 | updates, security, critical, important, defender, rollups, reboot_required, titles | *not determined* | Windows Update service (`wuauserv`)<br>reachability of Windows Update or the configured WSUS server | note 1 |
+| Windows  | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired` (existence)                             | reboot_pending                                                                     | *not determined* |                                                                                                     | note 2 |
+| Linux    | `apt list --upgradable`, `dnf -q check-update`, `yum -q check-update`, `zypper -q --non-interactive list-updates` or `pacman -Qu` | every keyword; `manager` names the tool used                                       | *not determined* | one of apt-get, dnf, yum, zypper or pacman                                                          | note 3 |
+| macOS    | `/Library/Preferences/com.apple.SoftwareUpdate.plist`                                                                             | every keyword, last_checked                                                        | *not determined* |                                                                                                     | note 4 |
+| macOS    | `/usr/sbin/softwareupdate --list`                                                                                                 | every keyword                                                                      | *not determined* | network access to Apple's software update server                                                    | note 5 |
+
+1. Run by the CheckSystem auxiliary collector on its own thread, at most once an hour; the search can take minutes and the check answers from the last result. Driver updates are excluded by the criteria. *Without it:* Before the first search completes the record reads "update status pending"; a failed search reads "update query failed: &lt;error&gt;" with update_status = error
+2. Read when the check runs.
+3. Run through the shell when the check runs; the first manager found in `/usr/bin` or `/usr/local/bin` is used (apt, dnf, yum, zypper, pacman). The result reflects the manager's repository metadata, which the check does not refresh itself for apt and pacman. *Without it:* No manager found: UNKNOWN "No supported package manager found (apt-get/dnf/yum/zypper/pacman)"
+4. The default; the list macOS caches at its background check. Instant and offline. *Without it:* No cached list: UNKNOWN "No cached update list in /Library/Preferences/com.apple.SoftwareUpdate.plist (use live=true to ask the update server)"
+5. Only with `live=true`; takes 10 to 60 seconds. *Without it:* UNKNOWN "softwareupdate --list did not finish within 60 seconds" on timeout, or "... failed with exit code N"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_os_updates_options"></a>
 #### Command-line Arguments
 
@@ -4167,10 +5177,27 @@ OK: 0 updates available (0 security)
     <a id="check_os_updates_update-filter"></a>
 
 
-    | Option        | Default Value | Description                                                                                                                                 |
-    |---------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------|
-    | update-filter |               | Only count updates whose title contains this (case-insensitive) substring. The counters and titles are recomputed over the matching subset. |
 
+
+    | Option                   | Default Value | Description                                                                                                                                                               |
+    |--------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | update-filter            |               | Only count updates whose title contains this (case-insensitive) substring. The counters and titles are recomputed over the matching subset.                               |
+    | [w](#check_os_updates_w) | 0             | Short form of warning: -w N is the same as warning="updates > N" and replaces the default warning.                                                                        |
+    | [c](#check_os_updates_c) |               | Short form of critical: -c N is the same as critical="updates > N or security > 0 or critical > 0": the default critical with its bound moved, the other conditions stay. |
+
+
+
+    <h5 id="check_os_updates_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="updates > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `0`
+
+    <h5 id="check_os_updates_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="updates > N or security > 0 or critical > 0": the default critical with its bound moved, the other conditions stay.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
 
 
 
@@ -4198,6 +5225,7 @@ OK: 0 updates available (0 security)
     | <a id="check_os_updates_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                                           |
     | <a id="check_os_updates_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${updates} updates available (${security} security, ${critical} critical) |
     | <a id="check_os_updates_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | updates                                                                   |
+    | <a id="check_os_updates_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                     |
     | <a id="check_os_updates_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                           |
     | <a id="check_os_updates_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                           |
     | <a id="check_os_updates_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                        |
@@ -4209,9 +5237,13 @@ OK: 0 updates available (0 security)
 === "Linux"
 
 
+
+
     | Option                         | Default Value | Description                                                                                                                                                                                                                                  |
     |--------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | [live](#check_os_updates_live) | false         | macOS: ask Apple's update server with `softwareupdate --list` (10 to 60 seconds, needs network access) instead of reading the list macOS cached at its last background check. Ignored on Linux, where the package manager is always queried. |
+    | [w](#check_os_updates_w)       | 0             | Short form of warning: -w N is the same as warning="updates > N" and replaces the default warning.                                                                                                                                           |
+    | [c](#check_os_updates_c)       |               | Short form of critical: -c N is the same as critical="updates > N or security > 0": the default critical with its bound moved, the other conditions stay.                                                                                    |
 
 
 
@@ -4220,6 +5252,19 @@ OK: 0 updates available (0 security)
     macOS: ask Apple's update server with `softwareupdate --list` (10 to 60 seconds, needs network access) instead of reading the list macOS cached at its last background check. Ignored on Linux, where the package manager is always queried.
 
     *Default Value:* `false`
+
+    <h5 id="check_os_updates_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="updates > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `0`
+
+    <h5 id="check_os_updates_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="updates > N or security > 0": the default critical with its bound moved, the other conditions stay.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
 
 
     **Common options:**
@@ -4246,6 +5291,7 @@ OK: 0 updates available (0 security)
     | <a id="check_os_updates_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                                    |
     | <a id="check_os_updates_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${updates} updates available (${security} security) via ${manager} |
     | <a id="check_os_updates_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | updates                                                            |
+    | <a id="check_os_updates_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                              |
     | <a id="check_os_updates_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                    |
     | <a id="check_os_updates_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                    |
     | <a id="check_os_updates_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                 |
@@ -4316,6 +5362,7 @@ version, as `uname` reports them.
 **Jump to section:**
 
 * [Sample Commands](#check_os_version_samples)
+* [Data sources and privileges](#check_os_version_sources)
 * [Command-line Arguments](#check_os_version_options)
 * [Filter keywords](#check_os_version_filter_keys)
 
@@ -4373,6 +5420,28 @@ OK: 5CG1234ABC / American Megatrends Inc. BIOS 1.7.0 / 10.0.22631.3810 x64|'vers
 
 
 
+<a id="check_os_version_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                        | Provides                                                                           | Privilege        | Requires                                               | Notes  |
+|----------|-------------------------------------------------------------------------------|------------------------------------------------------------------------------------|------------------|--------------------------------------------------------|--------|
+| Windows  | `RtlGetVersion`                                                               | version, major, minor, build                                                       | *not determined* |                                                        | note 1 |
+| Windows  | `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion` value `UBR` (64-bit view) | ubr, kernel_version                                                                | *not determined* |                                                        | note 2 |
+| Windows  | `GetNativeSystemInfo`                                                         | arch                                                                               | none             |                                                        |        |
+| Windows  | WMI `root\CIMV2` `Win32_BIOS`                                                 | serial, bios_version, manufacturer (inventory only)                                | *not determined* | Windows Management Instrumentation service (`Winmgmt`) | note 3 |
+| Linux    | `uname(2)`                                                                    | kernel_name, nodename, kernel_release, kernel_version, machine, processor          | none             |                                                        | note 4 |
+| Linux    | `/etc/os-release`, else `/usr/lib/os-release`                                 | os, distribution, family, distribution_name, version                               | none             |                                                        |        |
+| macOS    | `uname(2)`                                                                    | kernel_name (Darwin), nodename, kernel_release, kernel_version, machine, processor | none             |                                                        |        |
+| macOS    | `sysctl kern.osproductversion` and `kern.osversion`                           | os, version and the build shown in os                                              | *not determined* |                                                        |        |
+
+1. Read once and cached for the life of the agent.
+2. Absent before Windows 10, where ubr is 0.
+3. Best-effort. *Without it:* The three inventory keywords are empty; the check itself does not fail
+4. *Without it:* UNKNOWN "Cannot get system name"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_os_version_options"></a>
 #### Command-line Arguments
 
@@ -4402,10 +5471,13 @@ OK: 5CG1234ABC / American Megatrends Inc. BIOS 1.7.0 / 10.0.22631.3810 x64|'vers
     | <a id="check_os_version_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                        |
     | <a id="check_os_version_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${version} (${kernel_version}) ${arch} |
     | <a id="check_os_version_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | version                                |
+    | <a id="check_os_version_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                  |
     | <a id="check_os_version_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                        |
+    | <a id="check_os_version_c"></a>[c](../common-options.md#c)                                                       |                                        |
     | <a id="check_os_version_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                        |
     | <a id="check_os_version_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                     |
     | <a id="check_os_version_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                        |
+    | <a id="check_os_version_w"></a>[w](../common-options.md#w)                                                       |                                        |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -4436,10 +5508,13 @@ OK: 5CG1234ABC / American Megatrends Inc. BIOS 1.7.0 / 10.0.22631.3810 x64|'vers
     | <a id="check_os_version_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                  |
     | <a id="check_os_version_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${os} (kernel ${kernel_release}) |
     | <a id="check_os_version_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | kernel_release                   |
+    | <a id="check_os_version_show-query"></a>[show-query](../common-options.md#show-query)                            | false                            |
     | <a id="check_os_version_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                  |
+    | <a id="check_os_version_c"></a>[c](../common-options.md#c)                                                       |                                  |
     | <a id="check_os_version_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                  |
     | <a id="check_os_version_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                               |
     | <a id="check_os_version_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                  |
+    | <a id="check_os_version_w"></a>[w](../common-options.md#w)                                                       |                                  |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -4556,6 +5631,7 @@ warm-up, so the option is not accepted there. See
 **Jump to section:**
 
 * [Sample Commands](#check_pagefile_samples)
+* [Data sources and privileges](#check_pagefile_sources)
 * [Command-line Arguments](#check_pagefile_options)
 * [Filter keywords](#check_pagefile_filter_keys)
 
@@ -4618,10 +5694,52 @@ check_pagefile help
 
 
 
+<a id="check_pagefile_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                | Provides                                                                   | Privilege        | Notes  |
+|----------|-------------------------------------------------------|----------------------------------------------------------------------------|------------------|--------|
+| Windows  | `NtQuerySystemInformation(SystemPageFileInformation)` | one record per paging file (size, used, peak_used) plus the `total` record | *not determined* | note 1 |
+| Linux    | `/proc/meminfo` (`SwapTotal`, `SwapFree`)             | the single `total` record                                                  | none             | note 2 |
+| macOS    | `sysctl vm.swapusage`                                 | the single `total` record                                                  | *not determined* | note 3 |
+
+1. Read when the check runs; no warm-up.
+2. Sampled once a second by the background collector. Only the aggregate is read, so there is no per-device record. *Without it:* A collector that cannot read `/proc/meminfo` makes the check UNKNOWN "No pagefile/swap data available: the collector failed to sample it: ..."
+3. Sampled once a second by the background collector. Swap files are created on demand, so the size is 0 until macOS has needed swap.
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_pagefile_options"></a>
 #### Command-line Arguments
 
 === "Windows"
+
+
+
+    | Option                 | Default Value | Description                                                                                         |
+    |------------------------|---------------|-----------------------------------------------------------------------------------------------------|
+    | [w](#check_pagefile_w) | 40            | Short form of warning: -w N is the same as warning="free < N%" and replaces the default warning.    |
+    | [c](#check_pagefile_c) | 20            | Short form of critical: -c N is the same as critical="free < N%" and replaces the default critical. |
+
+
+
+    <h5 id="check_pagefile_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="free < N%" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    A number without a unit is a percentage; a size (10G) is used as written.
+
+    *Default Value:* `40`
+
+    <h5 id="check_pagefile_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="free < N%" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    A number without a unit is a percentage; a size (10G) is used as written.
+
+    *Default Value:* `20`
+
 
     **Common options:**
 
@@ -4647,6 +5765,7 @@ check_pagefile help
     | <a id="check_pagefile_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                           |
     | <a id="check_pagefile_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name} ${used} (${size}) |
     | <a id="check_pagefile_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                   |
+    | <a id="check_pagefile_show-query"></a>[show-query](../common-options.md#show-query)                            | false                     |
     | <a id="check_pagefile_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                           |
     | <a id="check_pagefile_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                           |
     | <a id="check_pagefile_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                        |
@@ -4658,9 +5777,13 @@ check_pagefile help
 === "Linux"
 
 
+
+
     | Option                                       | Default Value | Description                                                                                                                                                             |
     |----------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | [warmup-state](#check_pagefile_warmup-state) | unknown       | Return status to use while the background collector has not produced its first sample yet (shortly after the agent or module starts): ok, warning, critical or unknown. |
+    | [w](#check_pagefile_w)                       | 40            | Short form of warning: -w N is the same as warning="free < N%" and replaces the default warning.                                                                        |
+    | [c](#check_pagefile_c)                       | 20            | Short form of critical: -c N is the same as critical="free < N%" and replaces the default critical.                                                                     |
 
 
 
@@ -4670,6 +5793,22 @@ check_pagefile help
     The message still says that the collector is initializing, so a warm-up result is never mistaken for a reading. A collector that has tried to sample and failed is not warming up: that is always UNKNOWN.
 
     *Default Value:* `unknown`
+
+    <h5 id="check_pagefile_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="free < N%" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    A number without a unit is a percentage; a size (10G) is used as written.
+
+    *Default Value:* `40`
+
+    <h5 id="check_pagefile_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="free < N%" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+    A number without a unit is a percentage; a size (10G) is used as written.
+
+    *Default Value:* `20`
 
 
     **Common options:**
@@ -4696,6 +5835,7 @@ check_pagefile help
     | <a id="check_pagefile_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                           |
     | <a id="check_pagefile_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name} ${used} (${size}) |
     | <a id="check_pagefile_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                   |
+    | <a id="check_pagefile_show-query"></a>[show-query](../common-options.md#show-query)                            | false                     |
     | <a id="check_pagefile_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                           |
     | <a id="check_pagefile_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                           |
     | <a id="check_pagefile_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                        |
@@ -4776,6 +5916,7 @@ check_patch_age "warn=age > 40" "crit=age > 90 or age_known = 0"
 **Jump to section:**
 
 * [Sample Commands](#check_patch_age_samples)
+* [Data sources and privileges](#check_patch_age_sources)
 * [Command-line Arguments](#check_patch_age_options)
 * [Filter keywords](#check_patch_age_filter_keys)
 
@@ -4841,16 +5982,46 @@ OK: 42 hotfixes installed, newest KB5034441 on 3/12/2024 (18d ago)
 
 
 
+<a id="check_patch_age_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                  | Provides                                     | Privilege        | Requires                                               | Notes  |
+|----------|-----------------------------------------------------------------------------------------|----------------------------------------------|------------------|--------------------------------------------------------|--------|
+| Windows  | WMI `root\CIMV2` `Win32_QuickFixEngineering` (`HotFixID`, `InstalledOn`, `Description`) | every keyword, and the hotfix= presence test | *not determined* | Windows Management Instrumentation service (`Winmgmt`) | note 1 |
+
+1. Read when the check runs. `InstalledOn` is parsed from the class's date string. *Without it:* UNKNOWN "Failed to enumerate installed hotfixes: ..."
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_patch_age_options"></a>
 #### Command-line Arguments
 
 <a id="check_patch_age_hotfix"></a>
 
         
-| Option | Default Value | Description                                                                                                                                                                                   |
-|--------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| hotfix |               | A required HotFixID (repeatable). The check is CRITICAL when a requested hotfix is not installed. A bare number is matched with an implicit 'KB' prefix (hotfix=5034441 == hotfix=KB5034441). |
+        
+        
+| Option                  | Default Value | Description                                                                                                                                                                                   |
+|-------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| hotfix                  |               | A required HotFixID (repeatable). The check is CRITICAL when a requested hotfix is not installed. A bare number is matched with an implicit 'KB' prefix (hotfix=5034441 == hotfix=KB5034441). |
+| [w](#check_patch_age_w) |               | Short form of warning: -w N is the same as warning="age > N" and replaces the default warning.                                                                                                |
+| [c](#check_patch_age_c) |               | Short form of critical: -c N is the same as critical="age > N or missing > 0": the default critical with its bound moved, the other conditions stay.                                          |
 
+
+
+<h5 id="check_patch_age_w">w:</h5>
+
+Short form of warning: -w N is the same as warning="age > N" and replaces the default warning.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+A number without a unit is in days; d and w are accepted as units (14d, 2w).
+
+
+<h5 id="check_patch_age_c">c:</h5>
+
+Short form of critical: -c N is the same as critical="age > N or missing > 0": the default critical with its bound moved, the other conditions stay.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+A number without a unit is in days; d and w are accepted as units (14d, 2w).
 
 
 
@@ -4878,6 +6049,7 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_patch_age_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                    |
 | <a id="check_patch_age_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${message}         |
 | <a id="check_patch_age_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | patch              |
+| <a id="check_patch_age_show-query"></a>[show-query](../common-options.md#show-query)                            | false              |
 | <a id="check_patch_age_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                    |
 | <a id="check_patch_age_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                    |
 | <a id="check_patch_age_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                 |
@@ -4986,6 +6158,7 @@ access-denied errors is usually a permissions problem, not a missing counter.
 **Jump to section:**
 
 * [Sample Commands](#check_pdh_samples)
+* [Data sources and privileges](#check_pdh_sources)
 * [Command-line Arguments](#check_pdh_options)
 * [Filter keywords](#check_pdh_filter_keys)
 
@@ -5069,12 +6242,26 @@ every backslash, as in the examples further up.
 
 
 
+<a id="check_pdh_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                     | Provides                                                    | Privilege   | Notes  |
+|----------|------------------------------------------------------------|-------------------------------------------------------------|-------------|--------|
+| Windows  | PDH (Performance Data Helper) counters named by `counter=` | one record per counter, or per instance with instances=true | conditional | note 1 |
+
+1. The module and the check_pdh reference state that reading performance counters needs membership of the Performance Log Users group (or equivalent rights). A path is read with a one-off query when the check runs (two samples one second apart with averages=true); a name configured under `/settings/system/windows/counters` is answered from the collector's buffer. Which counters a caller may name is limited by the `counter access` / `allowed counters` settings. *Without it:* An access-denied counter fails the check ("Failed to add counter: ..." / "Failed to get value: ..."), or reads 0 with ignore-errors=true
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_pdh_options"></a>
 #### Command-line Arguments
 
 <a id="check_pdh_time"></a>
 <a id="check_pdh_flags"></a>
 
+        
+        
         
         
         
@@ -5097,6 +6284,8 @@ every backslash, as in the examples further up.
 | flags                                     |               | Extra flags to configure the counter (nocap100, 1000, noscale)                                                                                                                                                                                                                              |
 | [type](#check_pdh_type)                   | large         | Format of value (double, long, large)                                                                                                                                                                                                                                                       |
 | [ignore-errors](#check_pdh_ignore-errors) | false         | If we should ignore errors when checking counters, for instance missing counters or invalid counters will return 0 instead of errors                                                                                                                                                        |
+| [w](#check_pdh_w)                         |               | Short form of warning: -w N is the same as warning="value > N" and replaces the default warning.                                                                                                                                                                                            |
+| [c](#check_pdh_c)                         |               | Short form of critical: -c N is the same as critical="value > N" and replaces the default critical.                                                                                                                                                                                         |
 
 
 
@@ -5148,6 +6337,18 @@ If we should ignore errors when checking counters, for instance missing counters
 
 *Default Value:* `false`
 
+<h5 id="check_pdh_w">w:</h5>
+
+Short form of warning: -w N is the same as warning="value > N" and replaces the default warning.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+
+<h5 id="check_pdh_c">c:</h5>
+
+Short form of critical: -c N is the same as critical="value > N" and replaces the default critical.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+
 
 **Common options:**
 
@@ -5173,6 +6374,7 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_pdh_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                     |
 | <a id="check_pdh_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${alias} = ${value} |
 | <a id="check_pdh_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${alias}            |
+| <a id="check_pdh_show-query"></a>[show-query](../common-options.md#show-query)                            | false               |
 | <a id="check_pdh_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                     |
 | <a id="check_pdh_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                     |
 | <a id="check_pdh_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                  |
@@ -5206,52 +6408,286 @@ This command also supports the [common filter keywords](../common-options.md#com
 
 ### check_pending_reboot
 
-*Available on Windows only.*
+!!! warning "Experimental"
 
-Check whether the system is waiting for a reboot, aggregating the servicing, Windows Update, file-rename, computer-rename and domain-join signals.
+    This check command is experimental: it works, but its options, filter keywords
+    and output may change in a future release. Please try it and report
+    anything that does not behave the way you expect.
 
-#### About `check_pending_reboot`
+=== "Windows"
 
-`check_pending_reboot` answers a question no single Windows API does: **is this
-machine waiting for a reboot, and why?** A pending reboot is signalled
-independently by several subsystems, so the check reads each one and reports the
-union. This is the reliable way to catch servers that have applied updates but
-will not finish patching until they restart.
+    Check whether the system is waiting for a reboot, aggregating the servicing, Windows Update, file-rename, computer-rename and domain-join signals.
 
-All signals are read from the 64-bit registry view, so a 32-bit agent under
-WOW64 still reads the native keys.
+    #### About `check_pending_reboot`
 
-The default threshold is `warn=pending = 1` (WARNING whenever a reboot is
-pending, no critical). Override it to escalate, to alert only on specific causes
-(e.g. `crit=servicing = 1`), or to suppress the default with `warn=none`. The
-check always returns a single aggregate row, so there is no empty state.
+    `check_pending_reboot` answers a question no single OS API does: **is this
+    machine waiting for a reboot, and why?** A pending reboot is signalled
+    independently by several subsystems, so the check reads each one and reports the
+    union. This is the reliable way to catch servers that have applied updates but
+    will not finish patching until they restart.
 
-##### How long has the reboot been pending?
+    The aggregate keywords — `pending`, `signals`, `written`, `written_s`, `age`,
+    `reasons` and `message` — mean the same on Windows and Linux, so
+    `crit=pending = 1 and age > 7d` ports across platforms. The per-cause keywords
+    are each platform's own, because the causes are (see below).
 
-A reboot queued minutes ago by an update is expected; one still queued days
-later is usually the actionable case. The `age` and `written` keywords expose
-how long the reboot has been pending, e.g.
-`crit=pending = 1 and age > 7d`. The time comes from the last-write time of the
-Component Based Servicing / Windows Update registry key (each exists only while
-its reboot is queued); when both are set the oldest one wins. Three caveats:
+    The default threshold is `warn=pending = 1` (WARNING whenever a reboot is
+    pending, no critical). Override it to escalate, to alert only on specific causes
+    (e.g. `crit=servicing = 1` on Windows, `crit=kernel = 1` on Linux), or to
+    suppress the default with `warn=none`. The check always returns a single
+    aggregate row, so there is no empty state.
 
-- Only those two signals carry a timestamp. A reboot signalled solely by a
-  pending file rename, computer rename or domain join reports
-  `age`/`written` as `unknown`, which never trips a numeric threshold
-  (test for it explicitly with `written = 'unknown'`).
-- Threshold staleness with a duration on `age` (`age > 7d`) or a *relative*
-  date on `written` (`written < -7d` — the signal appeared more than seven
-  days ago). A quoted date string (`written < '2026-08-01 00:00:00'`) is
-  **not** parsed as a date: it is compared as text against the raw timestamp
-  and will not order correctly. The only quoted comparison with a defined
-  meaning is the `written = 'unknown'` probe.
-- The registry records the key's *last* write, not its creation: if servicing
-  re-touches the key while the reboot is still queued, `age` restarts. Treat it
-  as "pending at least this long since the last signal update".
+    ##### How long has the reboot been pending?
+
+    A reboot queued minutes ago by an update is expected; one still queued days
+    later is usually the actionable case. The `age` and `written` keywords expose
+    how long the reboot has been pending, e.g.
+    `crit=pending = 1 and age > 7d`. On Windows the time comes from the last-write
+    time of the Component Based Servicing / Windows Update registry key (each exists
+    only while its reboot is queued). On Linux it is the modification time of the
+    marker file and the time the first kernel newer than the running one was
+    written to disk (its image's ctime; the mtime is the package's build time). When several signals are set the
+    oldest one wins. Three caveats:
+
+    - On Windows only those two signals carry a timestamp. A reboot signalled
+      solely by a pending file rename, computer rename or domain join reports
+      `age`/`written` as `unknown`, which never trips a numeric threshold
+      (test for it explicitly with `written = 'unknown'`).
+    - Threshold staleness with a duration on `age` (`age > 7d`) or a *relative*
+      date on `written` (`written < -7d` — the signal appeared more than seven
+      days ago). A quoted date string (`written < '2026-08-01 00:00:00'`) is
+      **not** parsed as a date: it is compared as text against the raw timestamp
+      and will not order correctly. The only quoted comparison with a defined
+      meaning is the `written = 'unknown'` probe.
+    - The registry records the key's *last* write, not its creation: if servicing
+      re-touches the key while the reboot is still queued, `age` restarts. The same
+      holds for the Linux marker, which every package hook that asks for a reboot
+      touches again. Treat it as "pending at least this long since the last signal
+      update".
+
+    ##### Windows
+
+    Signals: `servicing` (Component Based Servicing), `windows_update`,
+    `file_rename` (`PendingFileRenameOperations`), `computer_rename` and
+    `domain_join`. All are read from the 64-bit registry view, so a 32-bit agent
+    under WOW64 still reads the native keys.
+
+    ##### Linux
+
+    Two signals, each a cheap file-system read (no package-manager or helper
+    process is run):
+
+    - `marker` — the distribution's reboot marker is present:
+      `/run/reboot-required` on Debian and Ubuntu (written by the package hooks of
+      the kernel, libc, dbus and friends; the packages that asked are listed in
+      `/run/reboot-required.pkgs` and exposed as `packages`), or
+      `/run/reboot-needed` on SUSE (written by zypper; what
+      `zypper needs-rebooting` tests).
+    - `kernel` — the next boot changes kernel: a newer kernel *of the running
+      kernel's product line* is installed, or the running kernel has been removed
+      (pacman deletes its modules on every Arch upgrade; the reason then reads
+      `running kernel ... is no longer installed`). This covers the RHEL family,
+      which has no marker file. `running_kernel` and `newest_kernel` show what was
+      compared.
+
+    **What counts as an installed kernel.** Only a release with both a modules
+    directory (`/lib/modules/<release>` or `/usr/lib/modules/<release>`) and an
+    image — `/lib/modules/<release>/vmlinuz` (RHEL 8+, Fedora, Arch) or
+    `/boot/vmlinuz-<release>` (every distribution). A stray copy in `/boot`
+    (`vmlinuz-<release>.orig`, `.old`, a rescue image) has no modules directory, and
+    a DKMS leftover directory has no image, so neither is a kernel. A kernel
+    installed with an image in `/boot` but no modules directory at all is not
+    seen; distribution kernels always ship one.
+
+    **Product lines.** Releases are compared as versions, not as text (`6.1.0-18`
+    is newer than `6.1.0-9`; `5.14.0-427.13.1.el9_4` newer than `5.14.0-427.el9`),
+    and only within the running kernel's product line, so a deliberately installed
+    second line does not warn forever while successive builds of one line do:
+
+    | Distribution | Separate lines |
+    |---|---|
+    | RHEL family, Fedora, Amazon Linux | stock, Oracle UEK (`.el9uek`), real-time (`.rt…` on EL8, `+rt` on EL9), ELRepo (`.elrepo`), `+debug`, `+64k`, each architecture. Minor-release dist tags (`el9` / `el9_5`, `fc40` / `fc41`) are one line |
+    | Debian, Ubuntu, SUSE, Raspberry Pi OS | the flavour after the ABI number: `-amd64` / `-cloud-amd64` / `-rt-amd64`, `-generic` / `-lowlatency` / `-generic-64k`, `-default` |
+    | Arch | `linux`, `linux-lts`, `linux-zen`, `linux-hardened` |
+
+    A release that cannot be placed in a line raises no kernel signal: a missed
+    update is preferred to a warning that never clears.
+
+    **Containers.** A container shares the host's kernel and does not own it.
+    When this root is a container's — `/run/systemd/container`,
+    `/run/.containerenv`, `/.dockerenv`, OpenVZ's `/proc/vz`, `container=` in PID
+    1's environment, or an overlay root filesystem — `kernel` is never set, even if
+    the image happens to carry a kernel package. A container reports "No reboot
+    pending" unless its image carries a marker file.
+
+    **What could not be read is not "clear".** When a modules directory exists but
+    cannot be listed, or a kernel image that would decide the answer cannot be
+    looked up (a `/boot` the agent may not read, or a `/boot` that is not mounted so
+    even the running kernel's image is missing), `kernel` is `unknown` and the
+    message says why. A `marker` that cannot be looked up is `unknown` the same way.
+    An `unknown` value never matches a numeric threshold; test for it with
+    `kernel = 'unknown'`. If no other signal says a reboot is pending, the check
+    then returns **UNKNOWN** ("Cannot tell whether a reboot is pending: ...")
+    instead of "No reboot pending"; pass `allow-unreadable` to report the readable
+    signals anyway. A signal that did fire is always reported. On the RHEL family,
+    Fedora and Arch the images are in the world-readable modules directories, so
+    an unprivileged agent never needs `/boot`; on Debian and Ubuntu, where the
+    image is only in `/boot`, `/boot` is world-readable by default.
+
+    **When it became pending.** For the kernel signal `written` is the install time
+    of the *first* kernel newer than the running one (the ctime of its image), so a
+    host that keeps installing updates without rebooting does not restart its
+    `age`.
+
+    Not covered on purpose: `needs-restarting -r` (dnf/yum) and `needrestart` are
+    slow Python/Perl helpers that may not be installed; the kernel signal covers the
+    case that matters most without them. Libraries that were upgraded while still
+    mapped by running processes are a service-restart question, not a reboot one,
+    and too noisy to alert on.
+
+    ##### macOS
+
+    Not supported yet: the check returns `UNKNOWN`.
+
+=== "Linux"
+
+    Check whether the system is waiting for a reboot: the distribution's reboot marker (/run/reboot-required, /run/reboot-needed) and a newer installed kernel than the running one.
+
+    #### About `check_pending_reboot`
+
+    `check_pending_reboot` answers a question no single OS API does: **is this
+    machine waiting for a reboot, and why?** A pending reboot is signalled
+    independently by several subsystems, so the check reads each one and reports the
+    union. This is the reliable way to catch servers that have applied updates but
+    will not finish patching until they restart.
+
+    The aggregate keywords — `pending`, `signals`, `written`, `written_s`, `age`,
+    `reasons` and `message` — mean the same on Windows and Linux, so
+    `crit=pending = 1 and age > 7d` ports across platforms. The per-cause keywords
+    are each platform's own, because the causes are (see below).
+
+    The default threshold is `warn=pending = 1` (WARNING whenever a reboot is
+    pending, no critical). Override it to escalate, to alert only on specific causes
+    (e.g. `crit=servicing = 1` on Windows, `crit=kernel = 1` on Linux), or to
+    suppress the default with `warn=none`. The check always returns a single
+    aggregate row, so there is no empty state.
+
+    ##### How long has the reboot been pending?
+
+    A reboot queued minutes ago by an update is expected; one still queued days
+    later is usually the actionable case. The `age` and `written` keywords expose
+    how long the reboot has been pending, e.g.
+    `crit=pending = 1 and age > 7d`. On Windows the time comes from the last-write
+    time of the Component Based Servicing / Windows Update registry key (each exists
+    only while its reboot is queued). On Linux it is the modification time of the
+    marker file and the time the first kernel newer than the running one was
+    written to disk (its image's ctime; the mtime is the package's build time). When several signals are set the
+    oldest one wins. Three caveats:
+
+    - On Windows only those two signals carry a timestamp. A reboot signalled
+      solely by a pending file rename, computer rename or domain join reports
+      `age`/`written` as `unknown`, which never trips a numeric threshold
+      (test for it explicitly with `written = 'unknown'`).
+    - Threshold staleness with a duration on `age` (`age > 7d`) or a *relative*
+      date on `written` (`written < -7d` — the signal appeared more than seven
+      days ago). A quoted date string (`written < '2026-08-01 00:00:00'`) is
+      **not** parsed as a date: it is compared as text against the raw timestamp
+      and will not order correctly. The only quoted comparison with a defined
+      meaning is the `written = 'unknown'` probe.
+    - The registry records the key's *last* write, not its creation: if servicing
+      re-touches the key while the reboot is still queued, `age` restarts. The same
+      holds for the Linux marker, which every package hook that asks for a reboot
+      touches again. Treat it as "pending at least this long since the last signal
+      update".
+
+    ##### Windows
+
+    Signals: `servicing` (Component Based Servicing), `windows_update`,
+    `file_rename` (`PendingFileRenameOperations`), `computer_rename` and
+    `domain_join`. All are read from the 64-bit registry view, so a 32-bit agent
+    under WOW64 still reads the native keys.
+
+    ##### Linux
+
+    Two signals, each a cheap file-system read (no package-manager or helper
+    process is run):
+
+    - `marker` — the distribution's reboot marker is present:
+      `/run/reboot-required` on Debian and Ubuntu (written by the package hooks of
+      the kernel, libc, dbus and friends; the packages that asked are listed in
+      `/run/reboot-required.pkgs` and exposed as `packages`), or
+      `/run/reboot-needed` on SUSE (written by zypper; what
+      `zypper needs-rebooting` tests).
+    - `kernel` — the next boot changes kernel: a newer kernel *of the running
+      kernel's product line* is installed, or the running kernel has been removed
+      (pacman deletes its modules on every Arch upgrade; the reason then reads
+      `running kernel ... is no longer installed`). This covers the RHEL family,
+      which has no marker file. `running_kernel` and `newest_kernel` show what was
+      compared.
+
+    **What counts as an installed kernel.** Only a release with both a modules
+    directory (`/lib/modules/<release>` or `/usr/lib/modules/<release>`) and an
+    image — `/lib/modules/<release>/vmlinuz` (RHEL 8+, Fedora, Arch) or
+    `/boot/vmlinuz-<release>` (every distribution). A stray copy in `/boot`
+    (`vmlinuz-<release>.orig`, `.old`, a rescue image) has no modules directory, and
+    a DKMS leftover directory has no image, so neither is a kernel. A kernel
+    installed with an image in `/boot` but no modules directory at all is not
+    seen; distribution kernels always ship one.
+
+    **Product lines.** Releases are compared as versions, not as text (`6.1.0-18`
+    is newer than `6.1.0-9`; `5.14.0-427.13.1.el9_4` newer than `5.14.0-427.el9`),
+    and only within the running kernel's product line, so a deliberately installed
+    second line does not warn forever while successive builds of one line do:
+
+    | Distribution | Separate lines |
+    |---|---|
+    | RHEL family, Fedora, Amazon Linux | stock, Oracle UEK (`.el9uek`), real-time (`.rt…` on EL8, `+rt` on EL9), ELRepo (`.elrepo`), `+debug`, `+64k`, each architecture. Minor-release dist tags (`el9` / `el9_5`, `fc40` / `fc41`) are one line |
+    | Debian, Ubuntu, SUSE, Raspberry Pi OS | the flavour after the ABI number: `-amd64` / `-cloud-amd64` / `-rt-amd64`, `-generic` / `-lowlatency` / `-generic-64k`, `-default` |
+    | Arch | `linux`, `linux-lts`, `linux-zen`, `linux-hardened` |
+
+    A release that cannot be placed in a line raises no kernel signal: a missed
+    update is preferred to a warning that never clears.
+
+    **Containers.** A container shares the host's kernel and does not own it.
+    When this root is a container's — `/run/systemd/container`,
+    `/run/.containerenv`, `/.dockerenv`, OpenVZ's `/proc/vz`, `container=` in PID
+    1's environment, or an overlay root filesystem — `kernel` is never set, even if
+    the image happens to carry a kernel package. A container reports "No reboot
+    pending" unless its image carries a marker file.
+
+    **What could not be read is not "clear".** When a modules directory exists but
+    cannot be listed, or a kernel image that would decide the answer cannot be
+    looked up (a `/boot` the agent may not read, or a `/boot` that is not mounted so
+    even the running kernel's image is missing), `kernel` is `unknown` and the
+    message says why. A `marker` that cannot be looked up is `unknown` the same way.
+    An `unknown` value never matches a numeric threshold; test for it with
+    `kernel = 'unknown'`. If no other signal says a reboot is pending, the check
+    then returns **UNKNOWN** ("Cannot tell whether a reboot is pending: ...")
+    instead of "No reboot pending"; pass `allow-unreadable` to report the readable
+    signals anyway. A signal that did fire is always reported. On the RHEL family,
+    Fedora and Arch the images are in the world-readable modules directories, so
+    an unprivileged agent never needs `/boot`; on Debian and Ubuntu, where the
+    image is only in `/boot`, `/boot` is world-readable by default.
+
+    **When it became pending.** For the kernel signal `written` is the install time
+    of the *first* kernel newer than the running one (the ctime of its image), so a
+    host that keeps installing updates without rebooting does not restart its
+    `age`.
+
+    Not covered on purpose: `needs-restarting -r` (dnf/yum) and `needrestart` are
+    slow Python/Perl helpers that may not be installed; the kernel signal covers the
+    case that matters most without them. Libraries that were upgraded while still
+    mapped by running processes are a service-restart question, not a reboot one,
+    and too noisy to alert on.
+
+    ##### macOS
+
+    Not supported yet: the check returns `UNKNOWN`.
 
 **Jump to section:**
 
 * [Sample Commands](#check_pending_reboot_samples)
+* [Data sources and privileges](#check_pending_reboot_sources)
 * [Command-line Arguments](#check_pending_reboot_options)
 * [Filter keywords](#check_pending_reboot_filter_keys)
 
@@ -5314,63 +6750,265 @@ check_nscp_client --host 192.168.56.103 --command check_pending_reboot
 OK: No reboot pending
 ```
 
+**Linux: a kernel update and the Debian/Ubuntu marker (default `warn=pending = 1`):**
+
+The `vmlinuz-<release>.orig` copy that was also left in `/boot` here is not
+taken for a kernel (it has no modules directory).
+
+```
+check_pending_reboot
+WARNING: Reboot required: reboot-required marker (linux-image-6.18.52-fc-v819, libc6, libssl3t64), newer kernel installed (6.18.52-fc-v819, running 6.18.44-fc-v819) (pending since 2026-11-15 17:52:33)|'reboot_pending'=1;1 'reboot_signals'=2
+```
+
+**Linux: escalate after a week, the same expression as on Windows:**
+
+```
+check_pending_reboot "warn=pending = 1" "crit=pending = 1 and age > 7d"
+CRITICAL: Reboot required: reboot-required marker (linux-image-6.18.52-fc-v819, libc6, libssl3t64), newer kernel installed (6.18.52-fc-v819, running 6.18.44-fc-v819) (pending since 2026-11-15 17:52:33)|'reboot_age'=777600s;;604800 'reboot_pending'=1;1;1 'reboot_signals'=2
+```
+
+**Linux: only a kernel change is critical (the marker alone stays quiet):**
+
+```
+check_pending_reboot "warn=none" "crit=kernel = 1"
+CRITICAL: Reboot required: reboot-required marker (linux-image-6.18.52-fc-v819, libc6, libssl3t64), newer kernel installed (6.18.52-fc-v819, running 6.18.44-fc-v819) (pending since 2026-11-15 17:52:59)|'reboot_kernel'=1;;1 'reboot_pending'=1 'reboot_signals'=2
+```
+
+**Linux: what was compared, and which packages asked for the reboot:**
+
+```
+check_pending_reboot "detail-syntax=${signals} signal(s): ${reasons}; running=${running_kernel} newest=${newest_kernel} since=${written_s}"
+WARNING: 2 signal(s): reboot-required marker (linux-image-6.18.52-fc-v819, libc6, libssl3t64), newer kernel installed (6.18.52-fc-v819, running 6.18.44-fc-v819); running=6.18.44-fc-v819 newest=6.18.52-fc-v819 since=2026-11-15 17:52:33
+
+check_pending_reboot "detail-syntax=${packages}"
+WARNING: linux-image-6.18.52-fc-v819, libc6, libssl3t64
+```
+
+**Linux, Arch layout: the upgrade removed the running kernel:**
+
+```
+check_pending_reboot
+WARNING: Reboot required: running kernel 6.18.44-fc-v819 is no longer installed (newest installed: 6.18.52-fc-v819) (pending since 2026-11-24 17:52:33)|'reboot_pending'=1;1 'reboot_signals'=1
+```
+
+**Linux, unprivileged agent and a `/boot` it may not read (Debian layout):**
+
+Nothing else is pending, so the check cannot claim "No reboot pending" and is
+UNKNOWN; `allow-unreadable` reports the rest with `kernel` as `unknown`. A
+marker that is present is still reported.
+
+```
+check_pending_reboot
+Cannot tell whether a reboot is pending: the kernel inventory could not be read (cannot read /boot/vmlinuz-6.18.52-fc-v819: Permission denied); run the agent with read access to it or pass allow-unreadable
+
+check_pending_reboot allow-unreadable=true
+OK: No reboot signal is set, but the kernel inventory could not be read (cannot read /boot/vmlinuz-6.18.52-fc-v819: Permission denied)|'reboot_pending'=0;1 'reboot_signals'=0
+
+check_pending_reboot allow-unreadable=true "detail-syntax=kernel=${kernel} marker=${marker} newest=${newest_kernel}"
+OK: kernel=unknown marker=0 newest=|'reboot_pending'=0;1 'reboot_signals'=0
+
+check_pending_reboot
+WARNING: Reboot required: reboot-required marker (pending since 2026-11-24 17:52:33); the kernel inventory could not be read (cannot read /boot/vmlinuz-6.18.52-fc-v819: Permission denied)|'reboot_pending'=1;1 'reboot_signals'=1
+```
+
+**Linux container (detected as one; no marker):**
+
+```
+check_pending_reboot "detail-syntax=${signals} signal(s): ${reasons}; kernel=${kernel} marker=${marker} running=${running_kernel} newest=${newest_kernel}"
+OK: 0 signal(s): none; kernel=0 marker=0 running=6.18.44-fc-v819 newest=
+```
+
+
+
+<a id="check_pending_reboot_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                                               | Provides                                                | Privilege        | Notes  |
+|----------|------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|------------------|--------|
+| Windows  | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending` (existence, last-write time)                                | servicing, written, age                                 | *not determined* | note 1 |
+| Windows  | `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired` (existence, last-write time)                               | windows_update, written, age                            | *not determined* |        |
+| Windows  | `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager` value `PendingFileRenameOperations`                                                          | file_rename                                             | *not determined* |        |
+| Windows  | `HKLM\SYSTEM\CurrentControlSet\Control\ComputerName\ActiveComputerName` vs `ComputerName\ComputerName`                                               | computer_rename                                         | *not determined* |        |
+| Windows  | `HKLM\SYSTEM\CurrentControlSet\Services\Netlogon` values `JoinDomain`, `AvoidSpnSet`                                                                 | domain_join                                             | *not determined* |        |
+| Linux    | `/run/reboot-required` (and `/var/run`), `/run/reboot-required.pkgs`, `/run/reboot-needed`                                                           | marker, packages, written, age                          | *not determined* | note 2 |
+| Linux    | `uname(2)` release vs `/lib/modules/*`, `/usr/lib/modules/*` and their kernel images (`/lib/modules/<release>/vmlinuz` or `/boot/vmlinuz-<release>`) | kernel, running_kernel, newest_kernel, written, age     | conditional      | note 3 |
+| Linux    | `/run/systemd/container`, `/run/.containerenv`, `/.dockerenv`, `/proc/vz`, `/proc/1/environ`, `/proc/self/mountinfo`                                 | container detection, which suppresses the kernel signal | *not determined* |        |
+
+1. All registry reads use the 64-bit view.
+2. Plain file-system reads; no package manager or helper is run. *Without it:* A marker that cannot be looked up is `unknown`
+3. Only where a modules directory or `/boot` is not readable by the agent's account. The images are in the world-readable modules directories on the RHEL family, Fedora and Arch, and `/boot` is world-readable by default on Debian and Ubuntu. *Without it:* kernel = unknown, and unless another signal fired the check is UNKNOWN "Cannot tell whether a reboot is pending: ...; run the agent with read access to it or pass allow-unreadable"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
 
 
 <a id="check_pending_reboot_options"></a>
 #### Command-line Arguments
 
-**Common options:**
-
-These options are shared by all filter based commands and are described on the [common options](../common-options.md#common-options) page; the default values below are specific to this command.
+=== "Windows"
 
 
-| Option                                                                                                               | Default Value                |
-|----------------------------------------------------------------------------------------------------------------------|------------------------------|
-| <a id="check_pending_reboot_filter"></a>[filter](../common-options.md#filter)                                        |                              |
-| <a id="check_pending_reboot_warning"></a>[warning](../common-options.md#warning)                                     | pending = 1                  |
-| <a id="check_pending_reboot_warn"></a>[warn](../common-options.md#warn)                                              |                              |
-| <a id="check_pending_reboot_critical"></a>[critical](../common-options.md#critical)                                  |                              |
-| <a id="check_pending_reboot_crit"></a>[crit](../common-options.md#crit)                                              |                              |
-| <a id="check_pending_reboot_ok"></a>[ok](../common-options.md#ok)                                                    |                              |
-| <a id="check_pending_reboot_debug"></a>[debug](../common-options.md#debug)                                           | false                        |
-| <a id="check_pending_reboot_show-all"></a>[show-all](../common-options.md#show-all)                                  | false                        |
-| <a id="check_pending_reboot_empty-state"></a>[empty-state](../common-options.md#empty-state)                         | ignored                      |
-| <a id="check_pending_reboot_perf-config"></a>[perf-config](../common-options.md#perf-config)                         |                              |
-| <a id="check_pending_reboot_escape-html"></a>[escape-html](../common-options.md#escape-html)                         | false                        |
-| <a id="check_pending_reboot_list-separator"></a>[list-separator](../common-options.md#list-separator)                | ,                            |
-| <a id="check_pending_reboot_top-syntax"></a>[top-syntax](../common-options.md#top-syntax)                            | ${status}: ${list}           |
-| <a id="check_pending_reboot_ok-syntax"></a>[ok-syntax](../common-options.md#ok-syntax)                               | %(status): No reboot pending |
-| <a id="check_pending_reboot_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                              |
-| <a id="check_pending_reboot_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${message}                   |
-| <a id="check_pending_reboot_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | reboot                       |
-| <a id="check_pending_reboot_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                              |
-| <a id="check_pending_reboot_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                              |
-| <a id="check_pending_reboot_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                           |
-| <a id="check_pending_reboot_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                              |
+
+    | Option                       | Default Value | Description                                                                                           |
+    |------------------------------|---------------|-------------------------------------------------------------------------------------------------------|
+    | [w](#check_pending_reboot_w) | 0             | Short form of warning: -w N is the same as warning="pending > N" and replaces the default warning.    |
+    | [c](#check_pending_reboot_c) |               | Short form of critical: -c N is the same as critical="pending > N" and replaces the default critical. |
 
 
-This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
+
+    <h5 id="check_pending_reboot_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="pending > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `0`
+
+    <h5 id="check_pending_reboot_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="pending > N" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+
+
+    **Common options:**
+
+    These options are shared by all filter based commands and are described on the [common options](../common-options.md#common-options) page; the default values below are specific to this command.
+
+
+    | Option                                                                                                               | Default Value                |
+    |----------------------------------------------------------------------------------------------------------------------|------------------------------|
+    | <a id="check_pending_reboot_filter"></a>[filter](../common-options.md#filter)                                        |                              |
+    | <a id="check_pending_reboot_warning"></a>[warning](../common-options.md#warning)                                     | pending = 1                  |
+    | <a id="check_pending_reboot_warn"></a>[warn](../common-options.md#warn)                                              |                              |
+    | <a id="check_pending_reboot_critical"></a>[critical](../common-options.md#critical)                                  |                              |
+    | <a id="check_pending_reboot_crit"></a>[crit](../common-options.md#crit)                                              |                              |
+    | <a id="check_pending_reboot_ok"></a>[ok](../common-options.md#ok)                                                    |                              |
+    | <a id="check_pending_reboot_debug"></a>[debug](../common-options.md#debug)                                           | false                        |
+    | <a id="check_pending_reboot_show-all"></a>[show-all](../common-options.md#show-all)                                  | false                        |
+    | <a id="check_pending_reboot_empty-state"></a>[empty-state](../common-options.md#empty-state)                         | ignored                      |
+    | <a id="check_pending_reboot_perf-config"></a>[perf-config](../common-options.md#perf-config)                         |                              |
+    | <a id="check_pending_reboot_escape-html"></a>[escape-html](../common-options.md#escape-html)                         | false                        |
+    | <a id="check_pending_reboot_list-separator"></a>[list-separator](../common-options.md#list-separator)                | ,                            |
+    | <a id="check_pending_reboot_top-syntax"></a>[top-syntax](../common-options.md#top-syntax)                            | ${status}: ${list}           |
+    | <a id="check_pending_reboot_ok-syntax"></a>[ok-syntax](../common-options.md#ok-syntax)                               | %(status): No reboot pending |
+    | <a id="check_pending_reboot_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                              |
+    | <a id="check_pending_reboot_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${message}                   |
+    | <a id="check_pending_reboot_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | reboot                       |
+    | <a id="check_pending_reboot_show-query"></a>[show-query](../common-options.md#show-query)                            | false                        |
+    | <a id="check_pending_reboot_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                              |
+    | <a id="check_pending_reboot_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                              |
+    | <a id="check_pending_reboot_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                           |
+    | <a id="check_pending_reboot_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                              |
+
+
+    This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
+
+=== "Linux"
+
+
+
+
+    | Option                                                     | Default Value | Description                                                                                                                                                                                                                                                                                                                                                       |
+    |------------------------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | [allow-unreadable](#check_pending_reboot_allow-unreadable) | false         | Linux: report the signals that could be read when another could not (a modules directory or /boot the agent may not read, a marker it may not stat). The unreadable signal (`kernel`, `marker`) is then 'unknown' and never matches a threshold. Without it, an unreadable signal makes the check UNKNOWN unless another signal already says a reboot is pending. |
+    | [w](#check_pending_reboot_w)                               | 0             | Short form of warning: -w N is the same as warning="pending > N" and replaces the default warning.                                                                                                                                                                                                                                                                |
+    | [c](#check_pending_reboot_c)                               |               | Short form of critical: -c N is the same as critical="pending > N" and replaces the default critical.                                                                                                                                                                                                                                                             |
+
+
+
+    <h5 id="check_pending_reboot_allow-unreadable">allow-unreadable:</h5>
+
+    Linux: report the signals that could be read when another could not (a modules directory or /boot the agent may not read, a marker it may not stat). The unreadable signal (`kernel`, `marker`) is then 'unknown' and never matches a threshold. Without it, an unreadable signal makes the check UNKNOWN unless another signal already says a reboot is pending.
+
+    *Default Value:* `false`
+
+    <h5 id="check_pending_reboot_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="pending > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `0`
+
+    <h5 id="check_pending_reboot_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="pending > N" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+
+
+    **Common options:**
+
+    These options are shared by all filter based commands and are described on the [common options](../common-options.md#common-options) page; the default values below are specific to this command.
+
+
+    | Option                                                                                                               | Default Value                |
+    |----------------------------------------------------------------------------------------------------------------------|------------------------------|
+    | <a id="check_pending_reboot_filter"></a>[filter](../common-options.md#filter)                                        |                              |
+    | <a id="check_pending_reboot_warning"></a>[warning](../common-options.md#warning)                                     | pending = 1                  |
+    | <a id="check_pending_reboot_warn"></a>[warn](../common-options.md#warn)                                              |                              |
+    | <a id="check_pending_reboot_critical"></a>[critical](../common-options.md#critical)                                  |                              |
+    | <a id="check_pending_reboot_crit"></a>[crit](../common-options.md#crit)                                              |                              |
+    | <a id="check_pending_reboot_ok"></a>[ok](../common-options.md#ok)                                                    |                              |
+    | <a id="check_pending_reboot_debug"></a>[debug](../common-options.md#debug)                                           | false                        |
+    | <a id="check_pending_reboot_show-all"></a>[show-all](../common-options.md#show-all)                                  | false                        |
+    | <a id="check_pending_reboot_empty-state"></a>[empty-state](../common-options.md#empty-state)                         | ignored                      |
+    | <a id="check_pending_reboot_perf-config"></a>[perf-config](../common-options.md#perf-config)                         |                              |
+    | <a id="check_pending_reboot_escape-html"></a>[escape-html](../common-options.md#escape-html)                         | false                        |
+    | <a id="check_pending_reboot_list-separator"></a>[list-separator](../common-options.md#list-separator)                | ,                            |
+    | <a id="check_pending_reboot_top-syntax"></a>[top-syntax](../common-options.md#top-syntax)                            | ${status}: ${list}           |
+    | <a id="check_pending_reboot_ok-syntax"></a>[ok-syntax](../common-options.md#ok-syntax)                               | %(status): No reboot pending |
+    | <a id="check_pending_reboot_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                              |
+    | <a id="check_pending_reboot_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${message}                   |
+    | <a id="check_pending_reboot_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | reboot                       |
+    | <a id="check_pending_reboot_show-query"></a>[show-query](../common-options.md#show-query)                            | false                        |
+    | <a id="check_pending_reboot_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                              |
+    | <a id="check_pending_reboot_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                              |
+    | <a id="check_pending_reboot_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                           |
+    | <a id="check_pending_reboot_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                              |
+
+
+    This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
 
 
 <a id="check_pending_reboot_filter_keys"></a>
 #### Filter keywords
 
-| Option          | Description                                                                                                                                                                                                                                                                                                                                      |
-|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| age             | Seconds the reboot has been pending (since the oldest timestamped signal appeared); threshold with durations, e.g. pending = 1 and age > 7d                                                                                                                                                                                                      |
-| computer_rename | 1 if the computer has been renamed but not yet rebooted (ActiveComputerName differs from the pending ComputerName)                                                                                                                                                                                                                               |
-| domain_join     | 1 if a domain join / SPN update is pending in Netlogon (JoinDomain / AvoidSpnSet present)                                                                                                                                                                                                                                                        |
-| file_rename     | 1 if 'Session Manager\PendingFileRenameOperations' is present and non-empty (a file replacement awaits reboot)                                                                                                                                                                                                                                   |
-| message         | Full status sentence, e.g. 'Reboot required: Windows Update (pending since 2026-08-16 09:00:00)'                                                                                                                                                                                                                                                 |
-| pending         | 1 if any pending-reboot signal is set (the aggregate flag most checks threshold on)                                                                                                                                                                                                                                                              |
-| reasons         | Comma-separated human-readable list of pending-reboot causes ('none' if clear)                                                                                                                                                                                                                                                                   |
-| servicing       | 1 if Component Based Servicing (CBS) has queued a reboot (the 'Component Based Servicing\RebootPending' key exists)                                                                                                                                                                                                                              |
-| signals         | Number of distinct pending-reboot signals currently set                                                                                                                                                                                                                                                                                          |
-| windows_update  | 1 if Windows Update has queued a reboot (WindowsUpdate\Auto Update\RebootRequired)                                                                                                                                                                                                                                                               |
-| written         | When the oldest timestamped pending-reboot signal appeared (last-write time of the CBS/Windows Update key), as epoch seconds. Threshold staleness with `age` or a relative date (written < -7d); a quoted date string is compared as text, not as a date. 'unknown' when only untimestamped signals are set (`written = 'unknown'` tests for it) |
-| written_s       | Signal-appearance time as a human-readable string ('unknown' if no timestamped signal)                                                                                                                                                                                                                                                           |
+=== "Windows"
 
-This command also supports the [common filter keywords](../common-options.md#common-filter-keywords): count, total, ok_count, warn_count, crit_count, problem_count, list, ok_list, warn_list, crit_list, problem_list, detail_list, sep, status.
+    | Option          | Description                                                                                                                                                                                                                                                                                                                                      |
+    |-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | age             | Seconds the reboot has been pending (since the oldest timestamped signal appeared); threshold with durations, e.g. pending = 1 and age > 7d                                                                                                                                                                                                      |
+    | computer_rename | 1 if the computer has been renamed but not yet rebooted (ActiveComputerName differs from the pending ComputerName)                                                                                                                                                                                                                               |
+    | domain_join     | 1 if a domain join / SPN update is pending in Netlogon (JoinDomain / AvoidSpnSet present)                                                                                                                                                                                                                                                        |
+    | file_rename     | 1 if 'Session Manager\PendingFileRenameOperations' is present and non-empty (a file replacement awaits reboot)                                                                                                                                                                                                                                   |
+    | message         | Full status sentence, e.g. 'Reboot required: Windows Update (pending since 2026-08-16 09:00:00)'                                                                                                                                                                                                                                                 |
+    | pending         | 1 if any pending-reboot signal is set (the aggregate flag most checks threshold on)                                                                                                                                                                                                                                                              |
+    | reasons         | Comma-separated human-readable list of pending-reboot causes ('none' if clear)                                                                                                                                                                                                                                                                   |
+    | servicing       | 1 if Component Based Servicing (CBS) has queued a reboot (the 'Component Based Servicing\RebootPending' key exists)                                                                                                                                                                                                                              |
+    | signals         | Number of distinct pending-reboot signals currently set                                                                                                                                                                                                                                                                                          |
+    | windows_update  | 1 if Windows Update has queued a reboot (WindowsUpdate\Auto Update\RebootRequired)                                                                                                                                                                                                                                                               |
+    | written         | When the oldest timestamped pending-reboot signal appeared (last-write time of the CBS/Windows Update key), as epoch seconds. Threshold staleness with `age` or a relative date (written < -7d); a quoted date string is compared as text, not as a date. 'unknown' when only untimestamped signals are set (`written = 'unknown'` tests for it) |
+    | written_s       | Signal-appearance time as a human-readable string ('unknown' if no timestamped signal)                                                                                                                                                                                                                                                           |
+
+    This command also supports the [common filter keywords](../common-options.md#common-filter-keywords): count, total, ok_count, warn_count, crit_count, problem_count, list, ok_list, warn_list, crit_list, problem_list, detail_list, sep, status.
+
+=== "Linux"
+
+    | Option         | Description                                                                                                                                                                                                                                                                                                                                  |
+    |----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | age            | Seconds the reboot has been pending; threshold with durations, e.g. pending = 1 and age > 7d                                                                                                                                                                                                                                                 |
+    | kernel         | 1 if the next boot changes kernel: a newer kernel of the running kernel's product line is installed, or the running kernel has been removed (Arch). Never set in a container, which does not own the running kernel. 'unknown' when the kernel inventory could not be read (see allow-unreadable)                                            |
+    | marker         | 1 if the distribution's reboot marker is present: /run/reboot-required (Debian/Ubuntu package hooks) or /run/reboot-needed (SUSE zypper). 'unknown' when it could not be looked up (see allow-unreadable)                                                                                                                                    |
+    | message        | Full status sentence, e.g. 'Reboot required: newer kernel installed (6.1.0-20-amd64, running 6.1.0-18-amd64) (pending since 2026-08-16 09:00:00)'                                                                                                                                                                                            |
+    | newest_kernel  | The newest installed kernel of the running kernel's product line; empty when none was found (containers)                                                                                                                                                                                                                                     |
+    | packages       | Comma-separated packages that asked for the reboot (/run/reboot-required.pkgs, Debian/Ubuntu); empty when none are listed                                                                                                                                                                                                                    |
+    | pending        | 1 if any pending-reboot signal is set (the aggregate flag most checks threshold on)                                                                                                                                                                                                                                                          |
+    | reasons        | Comma-separated human-readable list of pending-reboot causes ('none' if clear)                                                                                                                                                                                                                                                               |
+    | running_kernel | The running kernel release (uname -r)                                                                                                                                                                                                                                                                                                        |
+    | signals        | Number of distinct pending-reboot signals currently set                                                                                                                                                                                                                                                                                      |
+    | written        | When the reboot started pending, as epoch seconds: the oldest of the marker's modification time and the install time of the first kernel newer than the running one. Threshold staleness with `age` or a relative date (written < -7d); a quoted date string is compared as text, not as a date. 'unknown' when no timestamped signal is set |
+    | written_s      | Signal-appearance time as a human-readable string ('unknown' when not known)                                                                                                                                                                                                                                                                 |
+
+    This command also supports the [common filter keywords](../common-options.md#common-filter-keywords): count, total, ok_count, warn_count, crit_count, problem_count, list, ok_list, warn_list, crit_list, problem_list, detail_list, sep, status.
 
 ### check_printjobs
 
@@ -5407,6 +7045,7 @@ That is fine for alerting; for graphing prefer the always-present `count`, or
 **Jump to section:**
 
 * [Sample Commands](#check_printjobs_samples)
+* [Data sources and privileges](#check_printjobs_sources)
 * [Command-line Arguments](#check_printjobs_options)
 * [Filter keywords](#check_printjobs_filter_keys)
 
@@ -5484,8 +7123,45 @@ OK: All 2 job(s) ok.
 
 
 
+<a id="check_printjobs_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                            | Provides                                                                                                                          | Privilege        | Requires                                                                                    | Notes  |
+|----------|-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------------------------------------------------------------------------------|--------|
+| Windows  | WMI `root\CIMV2` `Win32_PrintJob` | one record per job - printer, document, owner, id, job_status and its flags, size, pages, pages_printed, priority, submitted, age | *not determined* | Windows Management Instrumentation service (`Winmgmt`)<br>Print Spooler service (`Spooler`) | note 1 |
+
+1. Read when the check runs; properties drivers do not always populate are read best-effort. *Without it:* UNKNOWN "Failed to enumerate print jobs: ..."
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_printjobs_options"></a>
 #### Command-line Arguments
+
+        
+        
+| Option                  | Default Value | Description                                                                                                                                                                                |
+|-------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [w](#check_printjobs_w) | 600           | Short form of warning: -w N is the same as warning="age > N" and replaces the default warning.                                                                                             |
+| [c](#check_printjobs_c) |               | Short form of critical: -c N is the same as critical="age > N or error = 1 or blocked = 1 or user_intervention = 1": the default critical with its bound moved, the other conditions stay. |
+
+
+
+<h5 id="check_printjobs_w">w:</h5>
+
+Short form of warning: -w N is the same as warning="age > N" and replaces the default warning.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+A number without a unit is in seconds; ms, s, m, h, d and w are accepted as units (500ms, 5m).
+
+*Default Value:* `600`
+
+<h5 id="check_printjobs_c">c:</h5>
+
+Short form of critical: -c N is the same as critical="age > N or error = 1 or blocked = 1 or user_intervention = 1": the default critical with its bound moved, the other conditions stay.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+A number without a unit is in seconds; ms, s, m, h, d and w are accepted as units (500ms, 5m).
+
+
 
 **Common options:**
 
@@ -5511,6 +7187,7 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_printjobs_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | %(status): No print jobs queued                                |
 | <a id="check_printjobs_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${printer}: '${document}' by ${owner} (${job_status}, ${age}s) |
 | <a id="check_printjobs_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${printer}_${id}                                               |
+| <a id="check_printjobs_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                          |
 | <a id="check_printjobs_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                |
 | <a id="check_printjobs_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                |
 | <a id="check_printjobs_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                             |
@@ -5585,6 +7262,7 @@ with the `offline` keyword where it matters (e.g. a print server). empty-state i
 **Jump to section:**
 
 * [Sample Commands](#check_printqueue_samples)
+* [Data sources and privileges](#check_printqueue_sources)
 * [Command-line Arguments](#check_printqueue_options)
 * [Filter keywords](#check_printqueue_filter_keys)
 
@@ -5664,8 +7342,44 @@ OK: All 4 printer(s) ok.
 
 
 
+<a id="check_printqueue_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                    | Provides                                                                                                                                                  | Privilege        | Requires                                                                                    | Notes  |
+|----------|---------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|---------------------------------------------------------------------------------------------|--------|
+| Windows  | WMI `root\CIMV2` `Win32_Printer`                                          | one record per printer - printer_status, error_state, error, offline and the driver, port, location, share, server, default, shared and network inventory | *not determined* | Windows Management Instrumentation service (`Winmgmt`)<br>Print Spooler service (`Spooler`) | note 1 |
+| Windows  | WMI `root\CIMV2` `Win32_PrintJob` (`Name`, `TimeSubmitted`, `StatusMask`) | jobs, oldest_job_age, error_jobs                                                                                                                          | *not determined* |                                                                                             |        |
+
+1. Read when the check runs; optional properties are read best-effort. *Without it:* A failed query makes the check UNKNOWN "Failed to check print queues: ..."
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_printqueue_options"></a>
 #### Command-line Arguments
+
+        
+        
+| Option                   | Default Value | Description                                                                                                                                         |
+|--------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| [w](#check_printqueue_w) | 10            | Short form of warning: -w N is the same as warning="jobs > N" and replaces the default warning.                                                     |
+| [c](#check_printqueue_c) |               | Short form of critical: -c N is the same as critical="jobs > N or error = 1": the default critical with its bound moved, the other conditions stay. |
+
+
+
+<h5 id="check_printqueue_w">w:</h5>
+
+Short form of warning: -w N is the same as warning="jobs > N" and replaces the default warning.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+*Default Value:* `10`
+
+<h5 id="check_printqueue_c">c:</h5>
+
+Short form of critical: -c N is the same as critical="jobs > N or error = 1": the default critical with its bound moved, the other conditions stay.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+
 
 **Common options:**
 
@@ -5691,6 +7405,7 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_printqueue_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | %(status): No printers found                  |
 | <a id="check_printqueue_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${printer}: ${printer_status}, ${jobs} job(s) |
 | <a id="check_printqueue_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${printer}                                    |
+| <a id="check_printqueue_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                         |
 | <a id="check_printqueue_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                               |
 | <a id="check_printqueue_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                               |
 | <a id="check_printqueue_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                            |
@@ -5929,6 +7644,7 @@ Cumulative CPU seconds (`delta` omitted) need no collector and are unaffected.
 **Jump to section:**
 
 * [Sample Commands](#check_process_samples)
+* [Data sources and privileges](#check_process_sources)
 * [Command-line Arguments](#check_process_options)
 * [Filter keywords](#check_process_filter_keys)
 
@@ -6069,6 +7785,38 @@ bash rss=8.594MB ws=8.594MB, bash rss=9.219MB ws=9.219MB, bash rss=4.688MB ws=4.
 
 
 
+<a id="check_process_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                            | Provides                                                                                                                                                                              | Privilege        | Requires                                              | Notes   |
+|----------|-------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|-------------------------------------------------------|---------|
+| Windows  | `EnumProcesses` + `OpenProcess` per process                                                                       | exe, filename, pid, state; with scan-info (the default) the memory, handle, I/O and CPU-time keywords from `GetProcessTimes`, `GetProcessHandleCount` and `NtQueryInformationProcess` | conditional      |                                                       | note 1  |
+| Windows  | The process environment block, read with `ReadProcessMemory`                                                      | command_line                                                                                                                                                                          | conditional      |                                                       | note 2  |
+| Windows  | `EnumWindows` + `IsHungAppWindow`                                                                                 | hung state                                                                                                                                                                            | *not determined* |                                                       | note 3  |
+| Windows  | `OpenProcessToken` + `LookupAccountSidW`                                                                          | username, uid                                                                                                                                                                         | *not determined* |                                                       | note 4  |
+| Windows  | `NtQuerySystemInformation(SystemProcessInformation)` and `GetSystemTimes`, sampled once a second by the collector | kernel, user and time as a percentage with delta=true                                                                                                                                 | *not determined* | `process cpu = true` under `/settings/system/windows` | note 5  |
+| Linux    | `/proc/<pid>/stat`, `/proc/<pid>/status`, `/proc/<pid>/statm`, `/proc/<pid>/cmdline`                              | state, proc_state, ppid, uid, memory, fault and CPU-time keywords, elapsed, command_line                                                                                              | none             |                                                       |         |
+| Linux    | `readlink /proc/<pid>/exe`                                                                                        | filename, exe                                                                                                                                                                         | conditional      |                                                       | note 6  |
+| Linux    | `getpwuid_r` (NSS)                                                                                                | username                                                                                                                                                                              | *not determined* |                                                       | note 7  |
+| Linux    | `/proc/stat` CPU total                                                                                            | CPU percentages with delta=true                                                                                                                                                       | *not determined* |                                                       | note 8  |
+| macOS    | `sysctl KERN_PROC` (the kernel process table) and `proc_pidpath`                                                  | pid, ppid, uid, username, creation, elapsed, filename, exe, state                                                                                                                     | none             |                                                       |         |
+| macOS    | `proc_pidinfo(PROC_PIDTASKINFO)`                                                                                  | virtual, working_set, rss, page_faults, user, kernel, time, proc_state (running vs sleeping)                                                                                          | conditional      |                                                       | note 9  |
+| macOS    | `sysctl KERN_PROCARGS2`                                                                                           | command_line                                                                                                                                                                          | conditional      |                                                       | note 10 |
+
+1. The scan enables `SeDebugPrivilege`, which the agent holds when it runs as LocalSystem or an administrator. Without it, processes of other users and protected processes are opened with `PROCESS_QUERY_LIMITED_INFORMATION` only: the name is still read (`QueryFullProcessImageName`), but not the counters or the command line. *Without it:* A process that cannot be opened at all is `unreadable` (dropped by the default filter `state != 'unreadable'`); one opened with limited rights has only its name
+2. Needs `PROCESS_VM_READ` on the target, so the same condition as above applies. *Without it:* command_line is empty
+3. Only the top-level windows of the agent's own desktop are seen.
+4. Only with resolve-owner=true; the account lookup can block on domain accounts.
+5. *Without it:* delta=true returns UNKNOWN naming the setting to enable
+6. Reading another user's `/proc/<pid>/exe` link needs root (ptrace-level access); the agent's own processes need nothing. *Without it:* exe falls back to `/proc/<pid>/comm` (truncated to 15 characters) or the command line, and filename stays empty
+7. Only with resolve-owner=true; cached per uid.
+8. Two snapshots one second apart, taken when the check runs.
+9. macOS answers only for the caller's own processes unless it runs as root; the agent runs as the unprivileged `_nsclient` account. *Without it:* For other users' processes these keywords render unknown, never satisfy a threshold and emit no perfdata
+10. Same restriction as the task info. *Without it:* command_line is empty for other users' processes
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_process_options"></a>
 #### Command-line Arguments
 
@@ -6086,15 +7834,19 @@ bash rss=8.594MB ws=8.594MB, bash rss=9.219MB ws=9.219MB, bash rss=4.688MB ws=4.
 
 
 
-    | Option                                        | Default Value | Description                                                                                                                                              |
-    |-----------------------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-    | process                                       |               | The service to check, set this to * to check all services                                                                                                |
-    | scan-info                                     | N/A           | If all process metrics should be fetched (otherwise only status is fetched)                                                                              |
-    | scan-16bit                                    | N/A           | If 16bit processes should be included                                                                                                                    |
-    | [delta](#check_process_delta)                 | false         | Report CPU usage as a percentage of total CPU instead of cumulative seconds.                                                                             |
-    | scan-unreadable                               | N/A           | If unreadable processes should be included (will not have information)                                                                                   |
-    | [total](#check_process_total)                 | false         | Include the total of all matching files                                                                                                                  |
-    | [resolve-owner](#check_process_resolve-owner) | false         | Populate the username/uid keywords with the process owner. Off by default: resolving the owner name can block for seconds on domain / Azure-AD accounts. |
+
+
+    | Option                                        | Default Value | Description                                                                                                                                                                     |
+    |-----------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | process                                       |               | The service to check, set this to * to check all services                                                                                                                       |
+    | scan-info                                     | N/A           | If all process metrics should be fetched (otherwise only status is fetched)                                                                                                     |
+    | scan-16bit                                    | N/A           | If 16bit processes should be included                                                                                                                                           |
+    | [delta](#check_process_delta)                 | false         | Report CPU usage as a percentage of total CPU instead of cumulative seconds.                                                                                                    |
+    | scan-unreadable                               | N/A           | If unreadable processes should be included (will not have information)                                                                                                          |
+    | [total](#check_process_total)                 | false         | Include the total of all matching files                                                                                                                                         |
+    | [resolve-owner](#check_process_resolve-owner) | false         | Populate the username/uid keywords with the process owner. Off by default: resolving the owner name can block for seconds on domain / Azure-AD accounts.                        |
+    | [w](#check_process_w)                         |               | Short form of warning: -w N is the same as warning="state not in ('started')" and "count > N": the default warning with its bound moved, the other conditions stay.             |
+    | [c](#check_process_c)                         |               | Short form of critical: -c N is the same as critical="state = 'stopped'" and "count = 0" and "count > N": the default critical with its bound moved, the other conditions stay. |
 
 
 
@@ -6117,6 +7869,18 @@ bash rss=8.594MB ws=8.594MB, bash rss=9.219MB ws=9.219MB, bash rss=4.688MB ws=4.
 
     *Default Value:* `false`
 
+    <h5 id="check_process_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="state not in ('started')" and "count > N": the default warning with its bound moved, the other conditions stay.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+
+    <h5 id="check_process_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="state = 'stopped'" and "count = 0" and "count > N": the default critical with its bound moved, the other conditions stay.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+
 
     **Common options:**
 
@@ -6142,6 +7906,7 @@ bash rss=8.594MB ws=8.594MB, bash rss=9.219MB ws=9.219MB, bash rss=4.688MB ws=4.
     | <a id="check_process_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | UNKNOWN: No processes found      |
     | <a id="check_process_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${exe}=${state}                  |
     | <a id="check_process_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${exe}                           |
+    | <a id="check_process_show-query"></a>[show-query](../common-options.md#show-query)                            | false                            |
     | <a id="check_process_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                  |
     | <a id="check_process_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                  |
     | <a id="check_process_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                               |
@@ -6158,12 +7923,16 @@ bash rss=8.594MB ws=8.594MB, bash rss=9.219MB ws=9.219MB, bash rss=4.688MB ws=4.
 
 
 
+
+
     | Option                                        | Default Value | Description                                                                                                                                                                                                                                                 |
     |-----------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | process                                       |               | The process to check, set this to * to check all processes                                                                                                                                                                                                  |
     | [delta](#check_process_delta)                 | N/A           | Measure CPU usage as a delta over a one second interval.                                                                                                                                                                                                    |
     | [total](#check_process_total)                 | false         | Include the total of all matching processes                                                                                                                                                                                                                 |
     | [resolve-owner](#check_process_resolve-owner) | false         | Populate the username keyword with the process owner's user name. Off by default: the lookup goes through NSS and can block for seconds when it is backed by a remote directory (LDAP/SSSD). The numeric uid keyword is always populated and needs no flag. |
+    | [w](#check_process_w)                         |               | Short form of warning: -w N is the same as warning="state not in ('started')" and "count > N": the default warning with its bound moved, the other conditions stay.                                                                                         |
+    | [c](#check_process_c)                         |               | Short form of critical: -c N is the same as critical="state = 'stopped'" and "count = 0" and "count > N": the default critical with its bound moved, the other conditions stay.                                                                             |
 
 
 
@@ -6185,6 +7954,18 @@ bash rss=8.594MB ws=8.594MB, bash rss=9.219MB ws=9.219MB, bash rss=4.688MB ws=4.
 
     *Default Value:* `false`
 
+    <h5 id="check_process_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="state not in ('started')" and "count > N": the default warning with its bound moved, the other conditions stay.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+
+    <h5 id="check_process_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="state = 'stopped'" and "count = 0" and "count > N": the default critical with its bound moved, the other conditions stay.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+
 
     **Common options:**
 
@@ -6210,6 +7991,7 @@ bash rss=8.594MB ws=8.594MB, bash rss=9.219MB ws=9.219MB, bash rss=4.688MB ws=4.
     | <a id="check_process_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | UNKNOWN: No processes found      |
     | <a id="check_process_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${exe}=${state}                  |
     | <a id="check_process_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${exe}                           |
+    | <a id="check_process_show-query"></a>[show-query](../common-options.md#show-query)                            | false                            |
     | <a id="check_process_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                  |
     | <a id="check_process_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                  |
     | <a id="check_process_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                               |
@@ -6422,6 +8204,7 @@ bash rss=8.594MB ws=8.594MB, bash rss=9.219MB ws=9.219MB, bash rss=4.688MB ws=4.
 **Jump to section:**
 
 * [Sample Commands](#check_process_history_samples)
+* [Data sources and privileges](#check_process_history_sources)
 * [Command-line Arguments](#check_process_history_options)
 * [Filter keywords](#check_process_history_filter_keys)
 
@@ -6526,6 +8309,22 @@ OK: 1 processes in history.
 
 
 
+<a id="check_process_history_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                                 | Provides                                        | Privilege   | Requires                                                  | Notes  |
+|----------|----------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|-------------|-----------------------------------------------------------|--------|
+| Windows  | `EnumProcesses` + `OpenProcess` (executable name only), sampled by the CheckSystem collector                                           | exe, running, first_seen, last_seen, times_seen | conditional | `process history = true` under `/settings/system/windows` | note 1 |
+| Linux    | `/proc/<pid>/exe` link, else `/proc/<pid>/comm` extended from `/proc/<pid>/cmdline`, sampled once a second by the background collector | exe, running, first_seen, last_seen, times_seen | conditional | `process history = true` under `/settings/system/unix`    | note 2 |
+| macOS    | `proc_listpids` + `proc_pidpath`, sampled once a second by the background collector                                                    | exe, running, first_seen, last_seen, times_seen | none        | `process history = true` under `/settings/system/unix`    | note 3 |
+
+1. The history is kept in memory from the agent's start and fed by the collector, from the realtime process filters when any are configured. The scan enables `SeDebugPrivilege` when the agent holds it (LocalSystem or an administrator); without it a process that cannot be opened even with `PROCESS_QUERY_LIMITED_INFORMATION` is left out of the history. *Without it:* With the setting off nothing is recorded and the check reports from an empty history (no "not enabled" message on Windows): every process= name shows times_seen = 0
+2. Reading another user's `/proc/<pid>/exe` needs root; without it the name comes from `comm` (15 characters), extended from argv[0] when that continues the truncated name. *Without it:* Setting off: UNKNOWN "Process history is not enabled (set 'process history = true' under /settings/system/unix)"
+3. The executable path is readable for every process, whoever owns it. *Without it:* Setting off: UNKNOWN "Process history is not enabled (set 'process history = true' under /settings/system/unix)"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_process_history_options"></a>
 #### Command-line Arguments
 
@@ -6563,10 +8362,13 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_process_history_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                           |
 | <a id="check_process_history_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${exe} (${running})                       |
 | <a id="check_process_history_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${exe}                                    |
+| <a id="check_process_history_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                     |
 | <a id="check_process_history_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                           |
+| <a id="check_process_history_c"></a>[c](../common-options.md#c)                                                       |                                           |
 | <a id="check_process_history_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                           |
 | <a id="check_process_history_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                        |
 | <a id="check_process_history_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                           |
+| <a id="check_process_history_w"></a>[w](../common-options.md#w)                                                       |                                           |
 
 
 This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -6663,6 +8465,7 @@ This command also supports the [common filter keywords](../common-options.md#com
 **Jump to section:**
 
 * [Sample Commands](#check_process_history_new_samples)
+* [Data sources and privileges](#check_process_history_new_sources)
 * [Command-line Arguments](#check_process_history_new_options)
 * [Filter keywords](#check_process_history_new_filter_keys)
 
@@ -6710,6 +8513,22 @@ OK: No new processes found.
 
 
 
+<a id="check_process_history_new_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                | Provides                                                            | Privilege   | Requires                                                  | Notes  |
+|----------|-------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------|-------------|-----------------------------------------------------------|--------|
+| Windows  | The CheckSystem collector's process history (`EnumProcesses` + `OpenProcess`, executable name only)   | exe, first_seen and the rest of each record first seen inside time= | conditional | `process history = true` under `/settings/system/windows` | note 1 |
+| Linux    | The background collector's process history (`/proc/<pid>/exe`, else `/proc/<pid>/comm` and `cmdline`) | exe, first_seen and the rest of each record first seen inside time= | conditional | `process history = true` under `/settings/system/unix`    | note 2 |
+| macOS    | The background collector's process history (`proc_listpids` + `proc_pidpath`)                         | exe, first_seen and the rest of each record first seen inside time= | none        | `process history = true` under `/settings/system/unix`    | note 3 |
+
+1. The scan enables `SeDebugPrivilege` when the agent holds it (LocalSystem or an administrator); without it a process that cannot be opened even with `PROCESS_QUERY_LIMITED_INFORMATION` is never recorded, so it never counts as new. *Without it:* With the setting off nothing is recorded and the check answers "OK: No new processes found." (no "not enabled" message on Windows)
+2. Reading another user's `/proc/<pid>/exe` needs root; without it the name comes from `comm` (15 characters), extended from argv[0] when that continues the truncated name. *Without it:* Setting off: UNKNOWN "Process history is not enabled (set 'process history = true' under /settings/system/unix)"
+3. *Without it:* Setting off: UNKNOWN "Process history is not enabled (set 'process history = true' under /settings/system/unix)"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_process_history_new_options"></a>
 #### Command-line Arguments
 
@@ -6751,10 +8570,13 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_process_history_new_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                    |
 | <a id="check_process_history_new_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${exe} (first seen: ${first_seen}) |
 | <a id="check_process_history_new_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${exe}                             |
+| <a id="check_process_history_new_show-query"></a>[show-query](../common-options.md#show-query)                            | false                              |
 | <a id="check_process_history_new_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                    |
+| <a id="check_process_history_new_c"></a>[c](../common-options.md#c)                                                       |                                    |
 | <a id="check_process_history_new_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                    |
 | <a id="check_process_history_new_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                 |
 | <a id="check_process_history_new_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                    |
+| <a id="check_process_history_new_w"></a>[w](../common-options.md#w)                                                       |                                    |
 
 
 This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -6840,6 +8662,7 @@ locally on the monitored host is both faster and easier to secure.
 **Jump to section:**
 
 * [Sample Commands](#check_registry_key_samples)
+* [Data sources and privileges](#check_registry_key_sources)
 * [Command-line Arguments](#check_registry_key_options)
 * [Filter keywords](#check_registry_key_filter_keys)
 
@@ -6922,6 +8745,20 @@ OK: All 1 registry key(s) are ok.
 
 
 
+<a id="check_registry_key_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                   | Provides                                                                       | Privilege        | Requires                                                                                                      | Notes  |
+|----------|--------------------------------------------------------------------------|--------------------------------------------------------------------------------|------------------|---------------------------------------------------------------------------------------------------------------|--------|
+| Windows  | `RegOpenKeyExW` + `RegQueryInfoKeyW` / `RegEnumKeyExW` on the named keys | exists, written, age, value_count, subkey_count, class, and the recursive walk | conditional      |                                                                                                               | note 1 |
+| Windows  | `RegConnectRegistryW` (computer=)                                        | the same keywords for a remote machine                                         | *not determined* | Remote Registry service running on the target<br>read rights on the target's registry for the agent's account | note 2 |
+
+1. Only for keys whose ACL does not grant the agent's account read access, e.g. `HKLM\SECURITY` and `HKLM\SAM\SAM`, which only SYSTEM may read. `HKCU` is the hive of the account the agent runs as, not of a logged-on user. Keys a caller may name can be restricted by the module's registry access settings. *Without it:* A key the agent cannot open reads as exists = 0, the same as a missing key (CRITICAL by default)
+2. *Without it:* The connection error is returned as UNKNOWN
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_registry_key_options"></a>
 #### Command-line Arguments
 
@@ -6989,10 +8826,13 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_registry_key_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | ${status}: No registry keys found                                         |
 | <a id="check_registry_key_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${path}: exists=${exists}, subkeys=${subkey_count}, values=${value_count} |
 | <a id="check_registry_key_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${path}                                                                   |
+| <a id="check_registry_key_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                     |
 | <a id="check_registry_key_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                           |
+| <a id="check_registry_key_c"></a>[c](../common-options.md#c)                                                       |                                                                           |
 | <a id="check_registry_key_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                           |
 | <a id="check_registry_key_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                        |
 | <a id="check_registry_key_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                                           |
+| <a id="check_registry_key_w"></a>[w](../common-options.md#w)                                                       |                                                                           |
 
 
 This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -7001,20 +8841,20 @@ This command also accepts the standard [help options](../common-options.md#stand
 <a id="check_registry_key_filter_keys"></a>
 #### Filter keywords
 
-| Option       | Description                                                      |
-|--------------|------------------------------------------------------------------|
-| age          | Seconds since the key was last written                           |
-| class        | Key class string (rarely set)                                    |
-| depth        | Depth below the starting key (0 = the key itself)                |
-| exists       | Whether the key exists (true/false)                              |
-| hive         | Hive abbreviation (HKLM, HKCU, HKCR, HKU, HKCC)                  |
-| name         | Leaf key name                                                    |
-| parent       | Parent key path (full, including hive)                           |
-| path         | Full registry key path including hive (e.g. HKLM\Software\MyApp) |
-| subkey_count | Number of immediate sub-keys                                     |
-| value_count  | Number of values in this key                                     |
-| written      | Last-write time (epoch seconds; supports date comparisons)       |
-| written_s    | Last-write time as a human-readable string                       |
+| Option       | Description                                                            |
+|--------------|------------------------------------------------------------------------|
+| age          | Seconds since the key was last written; takes durations, e.g. age > 7d |
+| class        | Key class string (rarely set)                                          |
+| depth        | Depth below the starting key (0 = the key itself)                      |
+| exists       | Whether the key exists (true/false)                                    |
+| hive         | Hive abbreviation (HKLM, HKCU, HKCR, HKU, HKCC)                        |
+| name         | Leaf key name                                                          |
+| parent       | Parent key path (full, including hive)                                 |
+| path         | Full registry key path including hive (e.g. HKLM\Software\MyApp)       |
+| subkey_count | Number of immediate sub-keys                                           |
+| value_count  | Number of values in this key                                           |
+| written      | Last-write time (epoch seconds; supports date comparisons)             |
+| written_s    | Last-write time as a human-readable string                             |
 
 This command also supports the [common filter keywords](../common-options.md#common-filter-keywords): count, total, ok_count, warn_count, crit_count, problem_count, list, ok_list, warn_list, crit_list, problem_list, detail_list, sep, status.
 
@@ -7073,6 +8913,7 @@ UNKNOWN rather than OK.
 **Jump to section:**
 
 * [Sample Commands](#check_registry_value_samples)
+* [Data sources and privileges](#check_registry_value_sources)
 * [Command-line Arguments](#check_registry_value_options)
 * [Filter keywords](#check_registry_value_filter_keys)
 
@@ -7173,6 +9014,20 @@ OK: HKLM\Software\NSClient\InstallVersion: 0.6.0 (type=REG_SZ)
 
 
 
+<a id="check_registry_value_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                   | Provides                                                                | Privilege        | Requires                                                                                                      | Notes  |
+|----------|--------------------------------------------------------------------------|-------------------------------------------------------------------------|------------------|---------------------------------------------------------------------------------------------------------------|--------|
+| Windows  | `RegOpenKeyExW` + `RegQueryValueExW` / `RegEnumValueW` on the named keys | exists, type, string_value, int_value, size, and the key's written time | conditional      |                                                                                                               | note 1 |
+| Windows  | `RegConnectRegistryW` (computer=)                                        | the same keywords for a remote machine                                  | *not determined* | Remote Registry service running on the target<br>read rights on the target's registry for the agent's account | note 2 |
+
+1. Only for keys whose ACL does not grant the agent's account read access, e.g. `HKLM\SECURITY` and `HKLM\SAM\SAM`, which only SYSTEM may read. `HKCU` is the hive of the account the agent runs as, not of a logged-on user. Keys a caller may name can be restricted by the module's registry access settings. *Without it:* A named value in a key the agent cannot open reads as exists = 0, the same as a missing value (CRITICAL by default); enumerating such a key (no value= or value=*) gives no records and the empty state (UNKNOWN)
+2. *Without it:* The connection error is returned as UNKNOWN
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_registry_value_options"></a>
 #### Command-line Arguments
 
@@ -7243,10 +9098,13 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_registry_value_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | ${status}: No registry values found     |
 | <a id="check_registry_value_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${path}: ${string_value} (type=${type}) |
 | <a id="check_registry_value_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${path}                                 |
+| <a id="check_registry_value_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                   |
 | <a id="check_registry_value_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                         |
+| <a id="check_registry_value_c"></a>[c](../common-options.md#c)                                                       |                                         |
 | <a id="check_registry_value_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                         |
 | <a id="check_registry_value_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                      |
 | <a id="check_registry_value_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                         |
+| <a id="check_registry_value_w"></a>[w](../common-options.md#w)                                                       |                                         |
 
 
 This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -7257,7 +9115,7 @@ This command also accepts the standard [help options](../common-options.md#stand
 
 | Option       | Description                                                                                 |
 |--------------|---------------------------------------------------------------------------------------------|
-| age          | Seconds since parent key was last written                                                   |
+| age          | Seconds since parent key was last written; takes durations, e.g. age > 7d                   |
 | exists       | Whether the value exists (true/false)                                                       |
 | hive         | Hive abbreviation (HKLM, HKCU, HKCR, HKU, HKCC)                                             |
 | int_value    | Numeric value (REG_DWORD / REG_QWORD); 0 for non-numeric types                              |
@@ -7394,6 +9252,7 @@ only has for its own processes; for any other job they read 0, and
 **Jump to section:**
 
 * [Sample Commands](#check_service_samples)
+* [Data sources and privileges](#check_service_sources)
 * [Command-line Arguments](#check_service_options)
 * [Filter keywords](#check_service_filter_keys)
 
@@ -7550,6 +9409,27 @@ OK: All 1 service(s) are ok.
 
 
 
+<a id="check_service_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                                                                                        | Provides                                                                                                                    | Privilege        | Requires                                                                                 | Notes  |
+|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|------------------|------------------------------------------------------------------------------------------|--------|
+| Windows  | Service Control Manager: `OpenSCManager(SC_MANAGER_ENUMERATE_SERVICE)`, `EnumServicesStatusEx`, `QueryServiceConfig`, `QueryServiceConfig2` (delayed start, triggers), `QueryServiceStatusEx` | name, desc, state, start_type, delayed, is_trigger, triggers, pid, exit_code, classification, state_is_ok, state_is_perfect | *not determined* | for computer=, network access to the remote SCM and rights there for the agent's account | note 1 |
+| Linux    | `systemctl list-units --type=service --all`, `systemctl show` (and `systemctl is-enabled` for a check by name)                                                                                | name, desc, active, sub_state, start_type, preset, pid, state, tasks (cgroup `TasksCurrent`)                                | none             | systemd and `systemctl` on the PATH                                                      | note 2 |
+| Linux    | `/proc/<pid>/status` and `/proc/<pid>/stat` of the main process, `/proc/stat`, `/proc/uptime`                                                                                                 | rss, vms, cpu, created, age, has_metrics                                                                                    | none             |                                                                                          | note 3 |
+| macOS    | `launchctl print system`, `launchctl print-disabled system`, `launchctl print system/<label>`                                                                                                 | name, active, sub_state, start_type, pid, state                                                                             | *not determined* |                                                                                          | note 4 |
+| macOS    | `sysctl KERN_PROC` (start time)                                                                                                                                                               | created, age                                                                                                                | none             |                                                                                          |        |
+| macOS    | `proc_pidinfo(PROC_PIDTASKINFO)` of the job's process                                                                                                                                         | rss, vms, cpu, tasks, has_metrics                                                                                           | conditional      |                                                                                          | note 5 |
+
+1. Read when the check runs. computer= opens the SCM of a remote machine instead.
+2. Run when the check runs; `service=*` uses one batched `systemctl show`.
+3. Only for running units with a main PID.
+4. Run when the check runs; start_type and the non-zero exit test need a check by name.
+5. macOS answers only for the caller's own processes unless it runs as root; the agent runs unprivileged. *Without it:* For other jobs rss, vms, cpu and tasks read 0 and has_metrics is false
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_service_options"></a>
 #### Command-line Arguments
 
@@ -7667,10 +9547,13 @@ OK: All 1 service(s) are ok.
     | <a id="check_service_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | %(status): No services found                            |
     | <a id="check_service_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name}=${state}, exit=%(exit_code), type=%(start_type) |
     | <a id="check_service_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                                                 |
+    | <a id="check_service_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                   |
     | <a id="check_service_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                         |
+    | <a id="check_service_c"></a>[c](../common-options.md#c)                                                       |                                                         |
     | <a id="check_service_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                         |
     | <a id="check_service_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                      |
     | <a id="check_service_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                         |
+    | <a id="check_service_w"></a>[w](../common-options.md#w)                                                       |                                                         |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -7722,10 +9605,13 @@ OK: All 1 service(s) are ok.
     | <a id="check_service_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      | %(status): No services found                                                                    |
     | <a id="check_service_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name}=${state}                                                                                |
     | <a id="check_service_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                                                                                         |
+    | <a id="check_service_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                                           |
     | <a id="check_service_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                                                 |
+    | <a id="check_service_c"></a>[c](../common-options.md#c)                                                       |                                                                                                 |
     | <a id="check_service_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                                                 |
     | <a id="check_service_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                                              |
     | <a id="check_service_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                                                                 |
+    | <a id="check_service_w"></a>[w](../common-options.md#w)                                                       |                                                                                                 |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -7759,7 +9645,7 @@ OK: All 1 service(s) are ok.
     | Option             | Description                                                                                                                                                                                                   |
     |--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
     | active             | Raw systemd ActiveState (active, inactive, failed); mapped from the launchd job state on macOS                                                                                                                |
-    | age                | Seconds since the main process started                                                                                                                                                                        |
+    | age                | Seconds since the main process started; takes durations, e.g. age < 5m                                                                                                                                        |
     | cpu                | CPU usage of the main process in percent (lifetime average)                                                                                                                                                   |
     | created            | Unix timestamp when the main process started                                                                                                                                                                  |
     | desc               | Unit description                                                                                                                                                                                              |
@@ -7767,7 +9653,7 @@ OK: All 1 service(s) are ok.
     | name               | Unit (service) name; the launchd label on macOS                                                                                                                                                               |
     | pid                | Main process id                                                                                                                                                                                               |
     | preset             | Vendor preset (enabled, disabled); empty on macOS, where launchd has none                                                                                                                                     |
-    | rss                | Resident memory of the main process in bytes                                                                                                                                                                  |
+    | rss                | Resident memory of the main process in bytes (takes units, e.g. rss > 1G)                                                                                                                                     |
     | service            | Alias for name                                                                                                                                                                                                |
     | start_type         | The configured start type (enabled, disabled, static, masked; on macOS enabled, disabled or on-demand)                                                                                                        |
     | started            | Service is started/active                                                                                                                                                                                     |
@@ -7777,7 +9663,7 @@ OK: All 1 service(s) are ok.
     | stopped            | Service is stopped/inactive                                                                                                                                                                                   |
     | sub_state          | Raw systemd SubState (running, dead, exited, ...); running, dead or failed on macOS                                                                                                                           |
     | tasks              | Number of tasks (cgroup) for this service; the main process's thread count on macOS                                                                                                                           |
-    | vms                | Virtual memory of the main process in bytes                                                                                                                                                                   |
+    | vms                | Virtual memory of the main process in bytes (takes units, e.g. vms > 4G)                                                                                                                                      |
 
     This command also supports the [common filter keywords](../common-options.md#common-filter-keywords): count, total, ok_count, warn_count, crit_count, problem_count, list, ok_list, warn_list, crit_list, problem_list, detail_list, sep, status.
 
@@ -7864,6 +9750,7 @@ OK: All 1 service(s) are ok.
 **Jump to section:**
 
 * [Sample Commands](#check_swap_io_samples)
+* [Data sources and privileges](#check_swap_io_sources)
 * [Command-line Arguments](#check_swap_io_options)
 * [Filter keywords](#check_swap_io_filter_keys)
 
@@ -7908,6 +9795,25 @@ OK: in 172032B/s, out 28672B/s|'io_swap_in_bytes'=172032B;;; 'io_swap_out_bytes'
 
 
 
+<a id="check_swap_io_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                       | Provides                                         | Privilege        | Notes  |
+|----------|--------------------------------------------------------------|--------------------------------------------------|------------------|--------|
+| Windows  | PDH `\Memory\Pages Input/sec` and `\Memory\Pages Output/sec` | swap_in, swap_out, swap_in_bytes, swap_out_bytes | *not determined* | note 1 |
+| Windows  | `NtQuerySystemInformation(SystemPageFileInformation)`        | swap_count (number of paging files)              | *not determined* |        |
+| Linux    | `/proc/vmstat` (`pswpin`, `pswpout`)                         | swap_in, swap_out, swap_in_bytes, swap_out_bytes | none             | note 2 |
+| Linux    | `/proc/swaps`                                                | swap_count                                       | none             |        |
+| macOS    | `host_statistics64(HOST_VM_INFO64)` (`swapins`, `swapouts`)  | swap_in, swap_out, swap_in_bytes, swap_out_bytes | *not determined* | note 3 |
+| macOS    | `sysctl vm.swapusage`                                        | swap_count (1 while any swap file exists)        | *not determined* |        |
+
+1. Read when the check runs, two samples one second apart; bytes use the page size from `GetSystemInfo`. These are system-wide paging rates, not per-pagefile I/O. *Without it:* UNKNOWN "Failed to sample paging counters: ..."
+2. Read twice, one second apart, when the check runs. *Without it:* UNKNOWN "Failed to read /proc/vmstat"
+3. Read twice, about one second apart, when the check runs. *Without it:* UNKNOWN "Failed to read VM statistics: ..."
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_swap_io_options"></a>
 #### Command-line Arguments
 
@@ -7937,10 +9843,13 @@ OK: in 172032B/s, out 28672B/s|'io_swap_in_bytes'=172032B;;; 'io_swap_out_bytes'
     | <a id="check_swap_io_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                                            |
     | <a id="check_swap_io_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${swap_count} page file(s), in ${swap_in} pages/s, out ${swap_out} pages/s |
     | <a id="check_swap_io_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | io                                                                         |
+    | <a id="check_swap_io_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                      |
     | <a id="check_swap_io_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                            |
+    | <a id="check_swap_io_c"></a>[c](../common-options.md#c)                                                       |                                                                            |
     | <a id="check_swap_io_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                            |
     | <a id="check_swap_io_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                         |
     | <a id="check_swap_io_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                                            |
+    | <a id="check_swap_io_w"></a>[w](../common-options.md#w)                                                       |                                                                            |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -7971,10 +9880,13 @@ OK: in 172032B/s, out 28672B/s|'io_swap_in_bytes'=172032B;;; 'io_swap_out_bytes'
     | <a id="check_swap_io_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                                                             |
     | <a id="check_swap_io_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${swap_count} swap device(s) in ${swap_in} pages/s, out ${swap_out} pages/s |
     | <a id="check_swap_io_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | io                                                                          |
+    | <a id="check_swap_io_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                                                       |
     | <a id="check_swap_io_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                                                             |
+    | <a id="check_swap_io_c"></a>[c](../common-options.md#c)                                                       |                                                                             |
     | <a id="check_swap_io_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                                                             |
     | <a id="check_swap_io_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                                                          |
     | <a id="check_swap_io_thousands-separator"></a>[thousands-separator](../common-options.md#thousands-separator) |                                                                             |
+    | <a id="check_swap_io_w"></a>[w](../common-options.md#w)                                                       |                                                                             |
 
 
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
@@ -8126,6 +10038,7 @@ OK: in 172032B/s, out 28672B/s|'io_swap_in_bytes'=172032B;;; 'io_swap_out_bytes'
 **Jump to section:**
 
 * [Sample Commands](#check_temperature_samples)
+* [Data sources and privileges](#check_temperature_sources)
 * [Command-line Arguments](#check_temperature_options)
 * [Filter keywords](#check_temperature_filter_keys)
 
@@ -8184,10 +10097,52 @@ OK: thermal_zone0: 42 C, thermal_zone1: 38 C
 
 
 
+<a id="check_temperature_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                     | Provides                                    | Privilege        | Requires                                                                                    | Notes  |
+|----------|----------------------------------------------------------------------------|---------------------------------------------|------------------|---------------------------------------------------------------------------------------------|--------|
+| Windows  | WMI `root\WMI` `MSAcpi_ThermalZoneTemperature`                             | name, temperature, active, throttle_reasons | *not determined* | Windows Management Instrumentation service (`Winmgmt`)<br>an ACPI thermal zone driver       | note 1 |
+| Windows  | WMI `root\CIMV2` `Win32_PerfFormattedData_Counters_ThermalZoneInformation` | name, temperature, throttle_reasons         | *not determined* | Windows 10 / Windows Server 2016 or later                                                   | note 2 |
+| Linux    | `/sys/class/thermal/thermal_zone*/` (`temp`, `type`)                       | thermal zone records                        | none             |                                                                                             | note 3 |
+| Linux    | `/sys/class/hwmon/hwmon*/` (`name`, `temp*_input`, `temp*_label`)          | hwmon sensor records                        | none             | a loaded kernel sensor driver (thermal or hwmon); VMs and cloud instances usually have none | note 4 |
+
+1. The primary source. Sampled by the CheckSystem auxiliary collector about every 12 seconds, not when the check runs. *Without it:* A missing class, no zones, or an access-denied answer switches the collector to the fallback below for the rest of the run
+2. The fallback. *Without it:* With neither source the collector logs "... neither ACPI nor performance counter source available), disabling..." and the check is UNKNOWN "No temperature sensors found"
+3. Read when the check runs.
+4. *Without it:* No readable sensor gives UNKNOWN "No temperature sensors found"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_temperature_options"></a>
 #### Command-line Arguments
 
 === "Windows"
+
+
+
+    | Option                    | Default Value | Description                                                                                               |
+    |---------------------------|---------------|-----------------------------------------------------------------------------------------------------------|
+    | [w](#check_temperature_w) | 70            | Short form of warning: -w N is the same as warning="temperature > N" and replaces the default warning.    |
+    | [c](#check_temperature_c) | 90            | Short form of critical: -c N is the same as critical="temperature > N" and replaces the default critical. |
+
+
+
+    <h5 id="check_temperature_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="temperature > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `70`
+
+    <h5 id="check_temperature_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="temperature > N" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `90`
+
 
     **Common options:**
 
@@ -8213,6 +10168,7 @@ OK: thermal_zone0: 42 C, thermal_zone1: 38 C
     | <a id="check_temperature_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                       |
     | <a id="check_temperature_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name}: ${temperature} C             |
     | <a id="check_temperature_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                               |
+    | <a id="check_temperature_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                 |
     | <a id="check_temperature_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                       |
     | <a id="check_temperature_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                       |
     | <a id="check_temperature_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                    |
@@ -8222,6 +10178,30 @@ OK: thermal_zone0: 42 C, thermal_zone1: 38 C
     This command also accepts the standard [help options](../common-options.md#standard-options): help, help-pb, show-default, help-short.
 
 === "Linux"
+
+
+
+    | Option                    | Default Value | Description                                                                                               |
+    |---------------------------|---------------|-----------------------------------------------------------------------------------------------------------|
+    | [w](#check_temperature_w) | 70            | Short form of warning: -w N is the same as warning="temperature > N" and replaces the default warning.    |
+    | [c](#check_temperature_c) | 90            | Short form of critical: -c N is the same as critical="temperature > N" and replaces the default critical. |
+
+
+
+    <h5 id="check_temperature_w">w:</h5>
+
+    Short form of warning: -w N is the same as warning="temperature > N" and replaces the default warning.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `70`
+
+    <h5 id="check_temperature_c">c:</h5>
+
+    Short form of critical: -c N is the same as critical="temperature > N" and replaces the default critical.
+    Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+
+    *Default Value:* `90`
+
 
     **Common options:**
 
@@ -8247,6 +10227,7 @@ OK: thermal_zone0: 42 C, thermal_zone1: 38 C
     | <a id="check_temperature_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                               |
     | <a id="check_temperature_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${name}: ${temperature}C      |
     | <a id="check_temperature_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | ${name}                       |
+    | <a id="check_temperature_show-query"></a>[show-query](../common-options.md#show-query)                            | false                         |
     | <a id="check_temperature_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                               |
     | <a id="check_temperature_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                               |
     | <a id="check_temperature_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                            |
@@ -8328,6 +10309,7 @@ Boot time is `kern.boottime`.
 **Jump to section:**
 
 * [Sample Commands](#check_uptime_samples)
+* [Data sources and privileges](#check_uptime_sources)
 * [Command-line Arguments](#check_uptime_options)
 * [Filter keywords](#check_uptime_filter_keys)
 
@@ -8378,13 +10360,33 @@ check_uptime max-unit=d "detail-syntax=uptime: ${uptime}, boot: ${boot} (${tz})"
 
 
 
+<a id="check_uptime_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                    | Provides     | Privilege | Notes  |
+|----------|-----------------------------------------------------------|--------------|-----------|--------|
+| Windows  | `GetTickCount64` (`GetTickCount` where it is unavailable) | uptime, boot | none      | note 1 |
+| Linux    | `/proc/uptime`                                            | uptime, boot | none      | note 2 |
+| macOS    | `sysctl kern.boottime`                                    | uptime, boot | none      | note 3 |
+
+1. Read when the check runs; boot is now minus uptime in the configured timezone.
+2. Read when the check runs.
+3. Read when the check runs. *Without it:* UNKNOWN "Failed to read kern.boottime"
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_uptime_options"></a>
 #### Command-line Arguments
 
         
+        
+        
 | Option                             | Default Value | Description                                                                                                                              |
 |------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | [max-unit](#check_uptime_max-unit) | w             | Largest time unit used to render ${uptime}: s|m|h|d|w (default: w). For a 6-week uptime, w=>'6w 0d 00:00', d=>'42d 00:00', h=>'1008:00'. |
+| [w](#check_uptime_w)               | 2d            | Short form of warning: -w N is the same as warning="uptime < N" and replaces the default warning.                                        |
+| [c](#check_uptime_c)               | 1d            | Short form of critical: -c N is the same as critical="uptime < N" and replaces the default critical.                                     |
 
 
 
@@ -8393,6 +10395,22 @@ check_uptime max-unit=d "detail-syntax=uptime: ${uptime}, boot: ${boot} (${tz})"
 Largest time unit used to render ${uptime}: s|m|h|d|w (default: w). For a 6-week uptime, w=>'6w 0d 00:00', d=>'42d 00:00', h=>'1008:00'.
 
 *Default Value:* `w`
+
+<h5 id="check_uptime_w">w:</h5>
+
+Short form of warning: -w N is the same as warning="uptime < N" and replaces the default warning.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+A number without a unit is in seconds; ms, s, m, h, d and w are accepted as units (500ms, 5m).
+
+*Default Value:* `2d`
+
+<h5 id="check_uptime_c">c:</h5>
+
+Short form of critical: -c N is the same as critical="uptime < N" and replaces the default critical.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+A number without a unit is in seconds; ms, s, m, h, d and w are accepted as units (500ms, 5m).
+
+*Default Value:* `1d`
 
 
 **Common options:**
@@ -8419,6 +10437,7 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_uptime_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                           |
 | <a id="check_uptime_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | uptime: ${uptime}h, boot: ${boot} (${tz}) |
 | <a id="check_uptime_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | uptime                                    |
+| <a id="check_uptime_show-query"></a>[show-query](../common-options.md#show-query)                            | false                                     |
 | <a id="check_uptime_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                           |
 | <a id="check_uptime_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                           |
 | <a id="check_uptime_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                        |
@@ -8498,6 +10517,7 @@ defaults apply as they are. **Windows only.**
 **Jump to section:**
 
 * [Sample Commands](#check_w32time_samples)
+* [Data sources and privileges](#check_w32time_sources)
 * [Command-line Arguments](#check_w32time_options)
 * [Filter keywords](#check_w32time_filter_keys)
 
@@ -8602,8 +10622,52 @@ L        cli OK: the Windows Time service is stopped (start type demand)|'w32tim
 
 
 
+<a id="check_w32time_sources"></a>
+#### Data sources and privileges
+
+| Platform | Source                                                                                                                                      | Provides                                                                    | Privilege        | Requires                                                                     | Notes  |
+|----------|---------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|------------------|------------------------------------------------------------------------------|--------|
+| Windows  | Service Control Manager (the `W32Time` service)                                                                                             | installed, running, service_state, start_type                               | *not determined* |                                                                              | note 1 |
+| Windows  | `HKLM\SYSTEM\CurrentControlSet\Services\W32Time\Parameters` values `Type`, `NtpServer`                                                      | sync_type, peers, peer_count                                                | *not determined* |                                                                              |        |
+| Windows  | `HKLM\SYSTEM\CurrentControlSet\Services\W32Time\Config` value `LastKnownGoodTime`                                                           | last_sync, last_sync_age                                                    | *not determined* |                                                                              |        |
+| Windows  | `W32TimeQuerySource` (w32time.dll)                                                                                                          | source, source_from, local_clock, and with them synchronized when available | elevated         | the W32Time service running                                                  | note 2 |
+| Windows  | PDH `\Windows Time Service\Computed Time Offset`, `NTP Roundtrip Delay`, `Clock Frequency Adjustment (PPB)`, `NTP Client Time Source Count` | offset, delay, frequency_adjustment, time_sources                           | *not determined* | the W32Time service running (it only maintains these counters while it runs) | note 3 |
+
+1. *Without it:* A service that does not exist or cannot be opened is reported as not installed
+2. Like `w32tm /query /source` this needs privilege; the agent running as a service has it. *Without it:* An unprivileged caller gets access denied and the check falls back to the configured peers and time_sources
+3. *Without it:* The four keywords render unknown, never satisfy a threshold and emit no perfdata
+
+*Privilege* is what the account the NSClient++ agent runs as needs, not the caller of the check: *elevated* means Administrator or LocalSystem on Windows and root on Linux and macOS. *Not determined* means nobody has worked it out yet - not that none is needed. See also [all checks by privilege](../data-sources.md).
+
+
 <a id="check_w32time_options"></a>
 #### Command-line Arguments
+
+        
+        
+| Option                | Default Value | Description                                                                                                                                                       |
+|-----------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [w](#check_w32time_w) | 1             | Short form of warning: -w N is the same as warning="offset > N*1000" and replaces the default warning.                                                            |
+| [c](#check_w32time_c) | 30            | Short form of critical: -c N is the same as critical="synchronized = 0 or offset > N*1000": the default critical with its bound moved, the other conditions stay. |
+
+
+
+<h5 id="check_w32time_w">w:</h5>
+
+Short form of warning: -w N is the same as warning="offset > N*1000" and replaces the default warning.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+A number without a unit is in seconds, which the keyword counts in milliseconds; ms, s, m, h, d and w are accepted as units (500ms, 5m).
+
+*Default Value:* `1`
+
+<h5 id="check_w32time_c">c:</h5>
+
+Short form of critical: -c N is the same as critical="synchronized = 0 or offset > N*1000": the default critical with its bound moved, the other conditions stay.
+Takes a number or a range in the format of the monitoring plugins (10: is below 10, ~:10 is above 10, 10:20 is outside 10 to 20 and @10:20 is inside it); anything else is used as an expression as it is.
+A number without a unit is in seconds, which the keyword counts in milliseconds; ms, s, m, h, d and w are accepted as units (500ms, 5m).
+
+*Default Value:* `30`
+
 
 **Common options:**
 
@@ -8629,6 +10693,7 @@ These options are shared by all filter based commands and are described on the [
 | <a id="check_w32time_empty-syntax"></a>[empty-syntax](../common-options.md#empty-syntax)                      |                                    |
 | <a id="check_w32time_detail-syntax"></a>[detail-syntax](../common-options.md#detail-syntax)                   | ${state}                           |
 | <a id="check_w32time_perf-syntax"></a>[perf-syntax](../common-options.md#perf-syntax)                         | w32time                            |
+| <a id="check_w32time_show-query"></a>[show-query](../common-options.md#show-query)                            | false                              |
 | <a id="check_w32time_byte-unit"></a>[byte-unit](../common-options.md#byte-unit)                               |                                    |
 | <a id="check_w32time_decimal-separator"></a>[decimal-separator](../common-options.md#decimal-separator)       |                                    |
 | <a id="check_w32time_decimals"></a>[decimals](../common-options.md#decimals)                                  | -1                                 |
