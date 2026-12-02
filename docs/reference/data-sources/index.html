@@ -1,0 +1,7817 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nsclient.org/docs/reference/data-sources/">
+      
+      
+        <link rel="prev" href="../common-options/">
+      
+      
+        <link rel="next" href="../check/CheckDisk/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Data sources and privileges - NSClient++</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#data-sources-and-privileges" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="NSClient++" class="md-header__button md-logo" aria-label="NSClient++" data-md-component="logo">
+      
+  <img src="../../../assets/nsclient-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NSClient++
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Data sources and privileges
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mickem/nscp" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NSClient++
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../news/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  News
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../download/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Download
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/mickem/nscp/discussions" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Forums
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="NSClient++" class="md-nav__button md-logo" aria-label="NSClient++" data-md-component="logo">
+      
+  <img src="../../../assets/nsclient-logo.png" alt="logo">
+
+    </a>
+    NSClient++
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mickem/nscp" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NSClient++
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../nsclient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About NSClient++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../news/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    News
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSClient++ agent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NSClient++ agent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_2" id="__nav_4_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks In Depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/check-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Restricting What A Check May Read
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/test-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host Facts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/file-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/permissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_3" id="__nav_4_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/supported-platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported platforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/installing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/securing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Securing NSClient++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/web-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/fleet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Central management with NSClient Fleet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_4" id="__nav_4_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security notices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../scenarios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_5" id="__nav_4_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring Scenarios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/windows-server-health/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Server Health
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/linux-server-health/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux Server Health
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/disk-space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disk Space Alerting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/service-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service & Process Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/realtime-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Time System Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/event-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Log Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/counters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Counters (PDH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/sql-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Server Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Cluster Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/network-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/security-posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host Security Posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/active-directory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Active Directory & Identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/nrpe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Active Monitoring with NRPE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/rest-api-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Active Checks over the REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/passive-monitoring-nsca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passive Monitoring (NSCA/NRDP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/passive-monitoring-nsca-ng/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passive Monitoring (NSCA-NG)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/icinga-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native Icinga 2 Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/passive-monitoring-icinga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passive Monitoring (Icinga 2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/passive-monitoring-graphite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passive Monitoring (Graphite)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/nagios-result-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polled Passive Checks (Nagios Core)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/mod-gearman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mod-Gearman (Naemon / Nagios Core)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/check-mk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checkmk Agent Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/prometheus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prometheus Scraping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/fleet-llm-enrichment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explaining Alerts with a Local LLM (Fleet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scenarios/external-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_6" id="__nav_4_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../common-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources and privileges
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources and privileges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#checks-that-need-elevation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks that need elevation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#all-documented-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All documented checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_4" id="__nav_4_2_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Check commands
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Check commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckDisk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckDisk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckDocker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckDocker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckHelpers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckHelpers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckKubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckKubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckLogFile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckLogFile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckMySQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckMySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckNet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckNet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckNSCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckNSCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckSecurity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckSecurity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckSystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows/CheckActiveDirectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckActiveDirectory (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows/CheckEventLog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckEventLog (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows/CheckHyperV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckHyperV (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows/CheckMSSQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckMSSQL (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows/CheckTaskSched/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckTaskSched (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows/CheckWindowsApps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckWindowsApps (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows/CheckWMI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckWMI (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_5" id="__nav_4_2_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clients & Servers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Clients & Servers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/CheckMKClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckMKClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/CheckMKServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckMKServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/CollectdClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CollectdClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/ElasticClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ElasticClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/GearmanClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GearmanClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/GraphiteClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GraphiteClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/IcingaAgent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IcingaAgent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/IcingaClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IcingaClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/NCPAServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NCPAServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/NRDPClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NRDPClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/NRPEClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NRPEClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/NRPEServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NRPEServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/NSCAClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSCAClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/NSCANgClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSCANgClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/NSCAServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSCAServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/NSCPClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSCPClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/Op5Client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Op5Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/SMTPClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMTPClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../client/SyslogClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SyslogClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generic/WEBServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WEBServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows/NSClientServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSClientServer (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_6_6" id="__nav_4_2_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helper modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Helper modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check/CheckExternalScripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckExternalScripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generic/CommandClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CommandClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generic/DotnetPlugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DotnetPlugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generic/LUAScript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LUAScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generic/PythonScript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PythonScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generic/Scheduler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generic/SimpleCache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SimpleCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generic/SimpleFileWriter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SimpleFileWriter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../extending/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extending
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_7" id="__nav_4_2_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extending
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/dotnet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    .NET Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/lua/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lua Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/zip-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zip Modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/plugin-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_8" id="__nav_4_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_8_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/rest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_8_1" id="__nav_4_2_8_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Info
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/login/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Login
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/aliases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aliases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/failures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Failed checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/legacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../fleet/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSClient Fleet (server)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NSClient Fleet (server)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2" id="__nav_4_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Install
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/linux-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/windows-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3" id="__nav_4_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operating
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/ca-rotation-playbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CA rotation playbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_4" id="__nav_4_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent protocol
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent protocol
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/agent-implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building the agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/agent-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../check_nsclient/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    check_nsclient (CLI)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    check_nsclient (CLI)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../check_nsclient/nsclient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../check_nsclient/profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/mickem/nscp/discussions" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="data-sources-and-privileges">Data sources and privileges<a class="headerlink" href="#data-sources-and-privileges" title="Permanent link">&para;</a></h1>
+<p>Where each check command reads its data from, what privilege that needs and what it depends on. The privilege is always that of the account the NSClient++ agent (the service) runs as - not the user or monitoring server calling the check: <em>elevated</em> means Administrator or LocalSystem on Windows and root on Linux and macOS. <em>Not determined</em> means nobody has worked it out yet, not that none is needed.</p>
+<p>Commands that are not listed here have not been documented yet; their absence says nothing about the privilege they need. Each command&rsquo;s reference page has the full table, including what each source provides.</p>
+<h2 id="checks-that-need-elevation">Checks that need elevation<a class="headerlink" href="#checks-that-need-elevation" title="Permanent link">&para;</a></h2>
+<p>Sources that need an elevated agent always (<em>elevated</em>) or only in some setups (<em>conditional</em>, with the condition). What a check does without it is on its reference page.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Module</th>
+<th>Platform</th>
+<th>Privilege</th>
+<th>Source</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../windows/CheckActiveDirectory/#check_secure_channel_sources">check_secure_channel</a></td>
+<td>CheckActiveDirectory</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td><code>I_NetLogonControl2</code> (netlogon <code>NETLOGON_CONTROL_TC_VERIFY</code>, or <code>TC_QUERY</code> with verify=false)</td>
+<td>The default verify (TC_VERIFY, which contacts the DC like <code>nltest /sc_verify</code>) needs administrator rights on the machine whose channel is checked; the default LocalSystem account has them locally. With server= the rights are checked on that computer.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_disk_write_sources">check_disk_write</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Test file at <code>file=</code>: exclusive create (<code>_sopen_s</code> with <code>_O_EXCL</code>), write, flush and <code>_commit</code>, read back, delete</td>
+<td>Needs create, write and delete permission in the target folder for the agent&rsquo;s account. Paths are also held against <code>file access</code> in <code>[/settings/disk]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_disk_write_sources">check_disk_write</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>Test file at <code>file=</code>: exclusive create (<code>fopen</code> mode <code>wbx</code>), write, <code>fflush</code> + <code>fsync</code>, read back, <code>remove</code></td>
+<td>Needs create, write and delete permission in the target directory for the agent&rsquo;s account. Paths are also held against <code>file access</code> in <code>[/settings/disk]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_drivesize_sources">check_drivesize</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td><code>GetDiskFreeSpaceEx</code></td>
+<td>Needs read access to the volume root; <code>ERROR_ACCESS_DENIED</code> is handled as its own case.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_files_sources">check_files</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Directory walk with <code>FindFirstFile</code>/<code>FindNextFile</code> (<code>GetFileAttributes</code> on the start path)</td>
+<td>The agent&rsquo;s account must be able to list each scanned folder. Paths are also held against <code>file access</code> in <code>[/settings/disk]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_files_sources">check_files</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>File contents (<code>fopen</code>)</td>
+<td>Needs read access to each matched file; only read when one of these keywords is used.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_files_sources">check_files</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>Directory walk with <code>boost::filesystem::directory_iterator</code> plus <code>stat</code>/<code>lstat</code></td>
+<td>The agent&rsquo;s account must be able to search and list each scanned folder; symbolic links are skipped. Paths are also held against <code>file access</code> in <code>[/settings/disk]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_files_sources">check_files</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>File contents (<code>fopen</code>)</td>
+<td>Needs read access to each matched file; only read when one of these keywords is used. <code>version</code> is always empty on Linux.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_largest_files_sources">check_largest_files</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td>NTFS Master File Table: raw volume handle (<code>CreateFileW</code> on <code>\\?\Volume{...}</code>) and <code>FSCTL_GET_NTFS_VOLUME_DATA</code></td>
+<td>Only for a folder on a local NTFS volume; the legacy XP build has no MFT reader.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_largest_files_sources">check_largest_files</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Directory walk with <code>FindFirstFileEx</code></td>
+<td>Needs list access to the folders walked. Name-surrogate reparse points (links, junctions) are not followed. Paths are also held against <code>file access</code> in <code>[/settings/disk]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_largest_files_sources">check_largest_files</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>Directory walk with <code>fts(3)</code> (<code>FTS_PHYSICAL</code>, <code>FTS_XDEV</code>)</td>
+<td>Needs search and list access to the folders walked; stays on the root&rsquo;s filesystem and does not follow symbolic links. Paths are also held against <code>file access</code> in <code>[/settings/disk]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_single_file_sources">check_single_file</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td><code>FindFirstFile</code> on the named file</td>
+<td>Needs access to the file&rsquo;s folder for the agent&rsquo;s account. Paths are also held against <code>file access</code> in <code>[/settings/disk]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_single_file_sources">check_single_file</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>File contents (<code>fopen</code>)</td>
+<td>Needs read access to the file; only read when one of these keywords is used.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_single_file_sources">check_single_file</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td><code>stat</code> on the named file (follows a symbolic link)</td>
+<td>Needs search access to the file&rsquo;s folders for the agent&rsquo;s account. Paths are also held against <code>file access</code> in <code>[/settings/disk]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_single_file_sources">check_single_file</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>File contents (<code>fopen</code>)</td>
+<td>Needs read access to the file; only read when one of these keywords is used. <code>version</code> is always empty on Linux.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_smart_sources">check_smart</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td><code>SMART_RCV_DRIVE_DATA</code> (IDENTIFY, READ ATTRIBUTES, READ THRESHOLDS, and for an SSD SMART READ LOG of the Device Statistics log 04h) and <code>SMART_SEND_DRIVE_COMMAND</code> (RETURN STATUS) on a read/write handle to <code>\\.\PhysicalDriveN</code></td>
+<td>Opening the read/write handle needs an elevated agent; the service runs as LocalSystem.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_smart_sources">check_smart</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td><code>IOCTL_STORAGE_QUERY_PROPERTY</code> with an NVMe protocol-specific query (<code>StorageDeviceProtocolSpecificProperty</code>, then <code>StorageAdapterProtocolSpecificProperty</code>) for the SMART / Health Information log page, on a read/write handle to <code>\\.\PhysicalDriveN</code></td>
+<td>The same read/write handle as the ATA path. NVMe drives get no WMI fallback.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_smart_sources">check_smart</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td>WMI <code>root\WMI</code> <code>MSStorageDriver_FailurePredictStatus</code>, <code>MSStorageDriver_FailurePredictData</code> and <code>MSStorageDriver_FailurePredictThresholds</code>, matched to drives through <code>root\cimv2</code> <code>Win32_DiskDrive</code> (<code>Index</code>, <code>PNPDeviceID</code>)</td>
+<td>The fallback, queried once per check and only when some non-NVMe drive could not be read through the IOCTLs. The code treats <code>root\WMI</code> as answering only an elevated caller and skips any query that fails.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_smart_sources">check_smart</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td><strong>elevated</strong></td>
+<td><code>SG_IO</code> with an ATA PASS-THROUGH(16) CDB (IDENTIFY DEVICE, SMART READ DATA, READ THRESHOLDS, RETURN STATUS, and for an SSD SMART READ LOG of the Device Statistics log 04h) on <code>/dev/sdX</code> and <code>/dev/hdX</code> whose sysfs vendor is <code>ATA</code>, opened <code>O_RDONLY | O_NONBLOCK</code></td>
+<td>Needs <code>CAP_SYS_RAWIO</code> for the ATA pass-through and read access to the device node, which in practice means running the agent as root.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_smart_sources">check_smart</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td><strong>elevated</strong></td>
+<td><code>NVME_IOCTL_ADMIN_CMD</code>, Get Log Page 02h (SMART / Health Information), on <code>/dev/nvmeN</code> (or the namespace device <code>/dev/nvmeNnM</code> when the controller node is missing)</td>
+<td>Needs <code>CAP_SYS_ADMIN</code> for the NVMe admin command, which in practice means running the agent as root.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_uncpath_sources">check_uncpath</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td><code>GetDiskFreeSpaceEx</code> on the UNC path</td>
+<td>Without <code>user=</code> the share is opened as the agent&rsquo;s account (LocalSystem reaches the network as the computer account), which needs access to the share.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_sources">check_docker</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /containers/json</code> (<code>?all=true</code> with <code>all</code> or <code>container</code>)</td>
+<td>Talks to the local named pipe <code>\\.\pipe\docker_engine</code> (or the <code>endpoint</code> setting). The agent needs access to that pipe, which a default Docker Engine install grants to Administrators/SYSTEM; an agent running as a less privileged account needs to be granted access (e.g. Docker Desktop&rsquo;s <code>docker-users</code> group).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_sources">check_docker</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /containers/json</code> (<code>?all=true</code> with <code>all</code> or <code>container</code>)</td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or membership in the group that owns it (<code>docker</code> on a standard install; a rootless or podman socket belongs to its user).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_sources">check_docker</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /containers/json</code> (<code>?all=true</code> with <code>all</code> or <code>container</code>)</td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or the socket owner&rsquo;s account.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_df_sources">check_docker_df</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /system/df</code></td>
+<td>Talks to the local named pipe <code>\\.\pipe\docker_engine</code> (or the <code>endpoint</code> setting). The agent needs access to that pipe, which a default Docker Engine install grants to Administrators/SYSTEM; an agent running as a less privileged account needs to be granted access (e.g. Docker Desktop&rsquo;s <code>docker-users</code> group).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_df_sources">check_docker_df</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /system/df</code></td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or membership in the group that owns it (<code>docker</code> on a standard install; a rootless or podman socket belongs to its user).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_df_sources">check_docker_df</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /system/df</code></td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or the socket owner&rsquo;s account.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_info_sources">check_docker_info</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /info</code></td>
+<td>Talks to the local named pipe <code>\\.\pipe\docker_engine</code> (or the <code>endpoint</code> setting). The agent needs access to that pipe, which a default Docker Engine install grants to Administrators/SYSTEM; an agent running as a less privileged account needs to be granted access (e.g. Docker Desktop&rsquo;s <code>docker-users</code> group).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_info_sources">check_docker_info</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /info</code></td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or membership in the group that owns it (<code>docker</code> on a standard install; a rootless or podman socket belongs to its user).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_info_sources">check_docker_info</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /info</code></td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or the socket owner&rsquo;s account.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_restarts_sources">check_docker_restarts</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /containers/json?all=true</code>, then <code>GET /containers/{id}/json</code> (inspect) per container</td>
+<td>Talks to the local named pipe <code>\\.\pipe\docker_engine</code> (or the <code>endpoint</code> setting). The agent needs access to that pipe, which a default Docker Engine install grants to Administrators/SYSTEM; an agent running as a less privileged account needs to be granted access (e.g. Docker Desktop&rsquo;s <code>docker-users</code> group).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_restarts_sources">check_docker_restarts</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /containers/json?all=true</code>, then <code>GET /containers/{id}/json</code> (inspect) per container</td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or membership in the group that owns it (<code>docker</code> on a standard install; a rootless or podman socket belongs to its user).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_restarts_sources">check_docker_restarts</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /containers/json?all=true</code>, then <code>GET /containers/{id}/json</code> (inspect) per container</td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or the socket owner&rsquo;s account.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_stats_sources">check_docker_stats</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /containers/json</code>, then <code>GET /containers/{id}/stats?stream=false</code> per running container</td>
+<td>Talks to the local named pipe <code>\\.\pipe\docker_engine</code> (or the <code>endpoint</code> setting). The agent needs access to that pipe, which a default Docker Engine install grants to Administrators/SYSTEM; an agent running as a less privileged account needs to be granted access (e.g. Docker Desktop&rsquo;s <code>docker-users</code> group).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_stats_sources">check_docker_stats</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /containers/json</code>, then <code>GET /containers/{id}/stats?stream=false</code> per running container</td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or membership in the group that owns it (<code>docker</code> on a standard install; a rootless or podman socket belongs to its user).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_stats_sources">check_docker_stats</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td><strong>conditional</strong></td>
+<td>Docker Engine API <code>GET /containers/json</code>, then <code>GET /containers/{id}/stats?stream=false</code> per running container</td>
+<td>Talks to the local unix socket <code>/var/run/docker.sock</code> (or the <code>endpoint</code> setting). The agent account needs read/write access to the socket: root, or the socket owner&rsquo;s account.</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckEventLog/#check_eventlog_sources">check_eventlog</a></td>
+<td>CheckEventLog</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Windows Event Log API (<code>EvtQuery</code>/<code>EvtNext</code>/<code>EvtRender</code>, <code>EvtFormatMessage</code>)</td>
+<td>Depends on the channel: Application and System are readable without elevation, the Security channel needs Administrator/LocalSystem (<code>SeSecurityPrivilege</code>). Channels are also held against <code>log access</code> in <code>[/settings/eventlog]</code>.</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckHyperV/#check_hyperv_host_sources">check_hyperv_host</a></td>
+<td>CheckHyperV</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td>WMI <code>root\virtualization\v2</code> (<code>Msvm_ComputerSystem</code>, <code>Msvm_MemorySettingData</code>, <code>Msvm_Memory</code>, <code>Msvm_ProcessorSettingData</code>, <code>Msvm_Processor</code> and related classes)</td>
+<td>Local Administrators (elevated) or Hyper-V Administrators; LocalSystem qualifies. Only walked when the health counters count at least one VM, bounded by vm-timeout (default 5 s).</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckHyperV/#check_hyperv_switches_sources">check_hyperv_switches</a></td>
+<td>CheckHyperV</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td>WMI <code>root\virtualization\v2</code>: <code>Msvm_VirtualEthernetSwitch</code>, <code>Msvm_EthernetPortAllocationSettingData</code>, <code>Msvm_EthernetSwitchPort</code></td>
+<td>The virtualization namespace is meant for local Administrators or Hyper-V Administrators; LocalSystem qualifies.</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckHyperV/#check_hyperv_vms_sources">check_hyperv_vms</a></td>
+<td>CheckHyperV</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td>WMI <code>root\virtualization\v2</code>: <code>Msvm_ComputerSystem</code>, <code>Msvm_HeartbeatComponent</code>, <code>Msvm_MemorySettingData</code>, <code>Msvm_Memory</code>, <code>Msvm_ProcessorSettingData</code>, <code>Msvm_Processor</code>, <code>Msvm_VirtualSystemSettingData</code></td>
+<td>Local Administrators with an elevated token, or Hyper-V Administrators; LocalSystem qualifies. Hyper-V does not refuse other callers: it silently returns only the VMs the caller is authorised for.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckLogFile/#check_csv_sources">check_csv</a></td>
+<td>CheckLogFile</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td><code>CreateFileW</code> + <code>ReadFile</code> on a local or UNC path</td>
+<td>The agent&rsquo;s account must be able to read the file (for a UNC path, the share). Paths are also held against <code>file access</code> in <code>[/settings/logfile]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckLogFile/#check_csv_sources">check_csv</a></td>
+<td>CheckLogFile</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td><code>open</code> + <code>read</code> on a local path</td>
+<td>The agent&rsquo;s account must be able to read the file. Paths are also held against <code>file access</code> in <code>[/settings/logfile]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckLogFile/#check_logfile_sources">check_logfile</a></td>
+<td>CheckLogFile</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>The named text file(s), read with <code>std::ifstream</code></td>
+<td>The agent&rsquo;s account must be able to read each file. Paths are also held against <code>file access</code> in <code>[/settings/logfile]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckLogFile/#check_logfile_sources">check_logfile</a></td>
+<td>CheckLogFile</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>The named text file(s), read with <code>std::ifstream</code></td>
+<td>The agent&rsquo;s account must be able to read each file. Paths are also held against <code>file access</code> in <code>[/settings/logfile]</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_ping_sources">check_ping</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td><strong>elevated</strong></td>
+<td>ICMP / ICMPv6 echo over a raw socket (<code>boost::asio::ip::icmp</code>)</td>
+<td>Administrator or LocalSystem on Windows; root or <code>CAP_NET_RAW</code> on Linux (the socket is <code>SOCK_RAW</code>, so <code>net.ipv4.ping_group_range</code> does not help); root on macOS.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_radius_sources">check_radius</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td><strong>conditional</strong></td>
+<td><code>secret-file</code> and <code>password-file</code> on local disk</td>
+<td>The agent&rsquo;s account must be able to read both files.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_bitlocker_sources">check_bitlocker</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td>WMI <code>root\CIMV2\Security\MicrosoftVolumeEncryption</code> <code>Win32_EncryptableVolume</code></td>
+<td>Administrator rights are required to read this class; the default LocalSystem service account has them.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_certificate_sources">check_certificate</a></td>
+<td>CheckSecurity</td>
+<td>All (Windows, Linux)</td>
+<td><strong>conditional</strong></td>
+<td>Certificate files parsed with OpenSSL (PEM bundles, DER, PKCS#12)</td>
+<td>The agent account needs read access to each file (and to list a scanned directory); a PKCS#12 file also needs <code>password=</code>.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_file_security_sources">check_file_security</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td><code>GetNamedSecurityInfoW</code> (owner and DACL), walked entry by entry with <code>GetAce</code></td>
+<td>The agent account must be allowed to read each path&rsquo;s security descriptor (and reach the path); LocalSystem can on local system paths, but a DACL or share that excludes the agent account makes the path unreadable.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_local_accounts_sources">check_local_accounts</a></td>
+<td>CheckSecurity</td>
+<td>Linux</td>
+<td><strong>elevated</strong></td>
+<td>/etc/shadow</td>
+<td>Readable by root only (mode 0000 on RHEL); on Debian membership of the shadow group (root:shadow 0640) also suffices. The packaged agent runs as the unprivileged nsclient user. Hashes are classified, never kept or printed.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_cpu_frequency_sources">check_cpu_frequency</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td><code>/sys/devices/system/cpu/cpuN/cpufreq/</code> (<code>scaling_cur_freq</code>, else <code>cpuinfo_cur_freq</code>; <code>cpuinfo_max_freq</code>, <code>cpuinfo_min_freq</code>)</td>
+<td>None where <code>scaling_cur_freq</code> exists, which is world-readable. Root only where the kernel exposes just the fallback <code>cpuinfo_cur_freq</code>, which is root-only on some kernels. A core with no readable current frequency is skipped.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_hardware_sources">check_hardware</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><strong>elevated</strong></td>
+<td><code>/sys/class/dmi/id/</code>: <code>product_uuid</code>, <code>product_serial</code>, <code>chassis_serial</code></td>
+<td>The kernel makes these attributes readable by root only (mode 0400).</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_hardware_sources">check_hardware</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><strong>elevated</strong></td>
+<td><code>/sys/firmware/dmi/tables/DMI</code> and <code>/sys/firmware/dmi/tables/smbios_entry_point</code></td>
+<td>The raw SMBIOS table (types 1, 3, 16 and 17), root-only (mode 0400), parsed in-process; <code>dmidecode</code> is not run.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_pdh_sources">check_pdh</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>PDH (Performance Data Helper) counters named by <code>counter=</code></td>
+<td>The module and the check_pdh reference state that reading performance counters needs membership of the Performance Log Users group (or equivalent rights). A path is read with a one-off query when the check runs (two samples one second apart with averages=true); a name configured under <code>/settings/system/windows/counters</code> is answered from the collector&rsquo;s buffer. Which counters a caller may name is limited by the <code>counter access</code> / <code>allowed counters</code> settings.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_pending_reboot_sources">check_pending_reboot</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td><code>uname(2)</code> release vs <code>/lib/modules/*</code>, <code>/usr/lib/modules/*</code> and their kernel images (<code>/lib/modules/&lt;release&gt;/vmlinuz</code> or <code>/boot/vmlinuz-&lt;release&gt;</code>)</td>
+<td>Only where a modules directory or <code>/boot</code> is not readable by the agent&rsquo;s account. The images are in the world-readable modules directories on the RHEL family, Fedora and Arch, and <code>/boot</code> is world-readable by default on Debian and Ubuntu.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_sources">check_process</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td><code>EnumProcesses</code> + <code>OpenProcess</code> per process</td>
+<td>The scan enables <code>SeDebugPrivilege</code>, which the agent holds when it runs as LocalSystem or an administrator. Without it, processes of other users and protected processes are opened with <code>PROCESS_QUERY_LIMITED_INFORMATION</code> only: the name is still read (<code>QueryFullProcessImageName</code>), but not the counters or the command line.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_sources">check_process</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>The process environment block, read with <code>ReadProcessMemory</code></td>
+<td>Needs <code>PROCESS_VM_READ</code> on the target, so the same condition as above applies.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_sources">check_process</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td><code>readlink /proc/&lt;pid&gt;/exe</code></td>
+<td>Reading another user&rsquo;s <code>/proc/&lt;pid&gt;/exe</code> link needs root (ptrace-level access); the agent&rsquo;s own processes need nothing.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_sources">check_process</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><strong>conditional</strong></td>
+<td><code>proc_pidinfo(PROC_PIDTASKINFO)</code></td>
+<td>macOS answers only for the caller&rsquo;s own processes unless it runs as root; the agent runs as the unprivileged <code>_nsclient</code> account.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_sources">check_process</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><strong>conditional</strong></td>
+<td><code>sysctl KERN_PROCARGS2</code></td>
+<td>Same restriction as the task info.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_sources">check_process_history</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td><code>EnumProcesses</code> + <code>OpenProcess</code> (executable name only), sampled by the CheckSystem collector</td>
+<td>The history is kept in memory from the agent&rsquo;s start and fed by the collector, from the realtime process filters when any are configured. The scan enables <code>SeDebugPrivilege</code> when the agent holds it (LocalSystem or an administrator); without it a process that cannot be opened even with <code>PROCESS_QUERY_LIMITED_INFORMATION</code> is left out of the history.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_sources">check_process_history</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td><code>/proc/&lt;pid&gt;/exe</code> link, else <code>/proc/&lt;pid&gt;/comm</code> extended from <code>/proc/&lt;pid&gt;/cmdline</code>, sampled once a second by the background collector</td>
+<td>Reading another user&rsquo;s <code>/proc/&lt;pid&gt;/exe</code> needs root; without it the name comes from <code>comm</code> (15 characters), extended from argv[0] when that continues the truncated name.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_new_sources">check_process_history_new</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>The CheckSystem collector&rsquo;s process history (<code>EnumProcesses</code> + <code>OpenProcess</code>, executable name only)</td>
+<td>The scan enables <code>SeDebugPrivilege</code> when the agent holds it (LocalSystem or an administrator); without it a process that cannot be opened even with <code>PROCESS_QUERY_LIMITED_INFORMATION</code> is never recorded, so it never counts as new.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_new_sources">check_process_history_new</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><strong>conditional</strong></td>
+<td>The background collector&rsquo;s process history (<code>/proc/&lt;pid&gt;/exe</code>, else <code>/proc/&lt;pid&gt;/comm</code> and <code>cmdline</code>)</td>
+<td>Reading another user&rsquo;s <code>/proc/&lt;pid&gt;/exe</code> needs root; without it the name comes from <code>comm</code> (15 characters), extended from argv[0] when that continues the truncated name.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_registry_key_sources">check_registry_key</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td><code>RegOpenKeyExW</code> + <code>RegQueryInfoKeyW</code> / <code>RegEnumKeyExW</code> on the named keys</td>
+<td>Only for keys whose ACL does not grant the agent&rsquo;s account read access, e.g. <code>HKLM\SECURITY</code> and <code>HKLM\SAM\SAM</code>, which only SYSTEM may read. <code>HKCU</code> is the hive of the account the agent runs as, not of a logged-on user. Keys a caller may name can be restricted by the module&rsquo;s registry access settings.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_registry_value_sources">check_registry_value</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td><code>RegOpenKeyExW</code> + <code>RegQueryValueExW</code> / <code>RegEnumValueW</code> on the named keys</td>
+<td>Only for keys whose ACL does not grant the agent&rsquo;s account read access, e.g. <code>HKLM\SECURITY</code> and <code>HKLM\SAM\SAM</code>, which only SYSTEM may read. <code>HKCU</code> is the hive of the account the agent runs as, not of a logged-on user. Keys a caller may name can be restricted by the module&rsquo;s registry access settings.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_service_sources">check_service</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><strong>conditional</strong></td>
+<td><code>proc_pidinfo(PROC_PIDTASKINFO)</code> of the job&rsquo;s process</td>
+<td>macOS answers only for the caller&rsquo;s own processes unless it runs as root; the agent runs unprivileged.</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_w32time_sources">check_w32time</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td><code>W32TimeQuerySource</code> (w32time.dll)</td>
+<td>Like <code>w32tm /query /source</code> this needs privilege; the agent running as a service has it.</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckTaskSched/#check_tasksched_sources">check_tasksched</a></td>
+<td>CheckTaskSched</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>Task Scheduler 2.0 COM API (<code>ITaskService::Connect</code>, <code>ITaskFolder::GetTasks</code>)</td>
+<td>Only tasks and folders the agent&rsquo;s account may read are returned; LocalSystem sees them all. <code>computer=</code> connects to a remote Task Scheduler.</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWMI/#check_wmi_sources">check_wmi</a></td>
+<td>CheckWMI</td>
+<td>Windows</td>
+<td><strong>conditional</strong></td>
+<td>WMI query supplied by the caller (<code>namespace=</code>, default <code>root\cimv2</code>)</td>
+<td>Depends on the namespace&rsquo;s WMI security and the class queried; a remote <code>target=</code> needs an account with remote-WMI rights there. Queries, classes and namespaces are also held against <code>query access</code> in <code>[/settings/wmi]</code>.</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_nps_accounting_sources">check_nps_accounting</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td><code>AuditQuerySystemPolicy</code> for the Network Policy Server audit subcategory</td>
+<td>Querying system audit policy needs SeSecurityPrivilege (Administrators, LocalSystem) or AUDIT_QUERY_SYSTEM_POLICY access.</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_nps_accounting_sources">check_nps_accounting</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td>Security event log via <code>EvtQuery</code> (Microsoft-Windows-Security-Auditing event 6275)</td>
+<td>Reading the Security log is limited by default to Administrators, LocalSystem and members of Event Log Readers. Shares the max-events limit and 15-second deadline of check_nps_auth.</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_nps_auth_sources">check_nps_auth</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td><code>AuditQuerySystemPolicy</code> for the Network Policy Server audit subcategory</td>
+<td>Querying system audit policy needs SeSecurityPrivilege (Administrators, LocalSystem) or AUDIT_QUERY_SYSTEM_POLICY access.</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_nps_auth_sources">check_nps_auth</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><strong>elevated</strong></td>
+<td>Security event log via <code>EvtQuery</code> / <code>EvtRender</code> (Microsoft-Windows-Security-Auditing events 6272, 6273, 6274)</td>
+<td>Reading the Security log is limited by default to Administrators, LocalSystem and members of Event Log Readers. Fields are read from the event XML, not the localized message. The scan is bounded by max-events and a 15-second deadline.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="all-documented-checks">All documented checks<a class="headerlink" href="#all-documented-checks" title="Permanent link">&para;</a></h2>
+<p>One row per command and platform; the privilege is that of the most demanding source.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Module</th>
+<th>Platform</th>
+<th>Privilege</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../windows/CheckActiveDirectory/#check_ad_replication_sources">check_ad_replication</a></td>
+<td>CheckActiveDirectory</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Active Directory Domain Services (the target must be a domain controller)<br>for server=, TCP 135 (RPC endpoint mapper) and the dynamic RPC range to that DC</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckActiveDirectory/#check_kdc_sources">check_kdc</a></td>
+<td>CheckActiveDirectory</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>domain membership, unless server=, realm= and principal= are all given<br>TCP reachability of the KDC on port 88 (or port=)<br>DNS resolution of the KDC host names</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckActiveDirectory/#check_secure_channel_sources">check_secure_channel</a></td>
+<td>CheckActiveDirectory</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>Netlogon service running on the checked machine<br>domain membership of the checked machine (or domain= naming a trusted domain)<br>for server=, RPC connectivity to that computer</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_disk_health_sources">check_disk_health</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation (<code>Winmgmt</code>) service<br>Storage Management WMI provider (<code>root\Microsoft\Windows\Storage</code> namespace)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_disk_health_sources">check_disk_health</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_disk_io_sources">check_disk_io</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation (<code>Winmgmt</code>) service</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_disk_io_sources">check_disk_io</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_disk_write_sources">check_disk_write</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_disk_write_sources">check_disk_write</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_drivesize_sources">check_drivesize</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_drivesize_sources">check_drivesize</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_files_sources">check_files</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>OpenSSL in the build for the checksum keywords (they are empty otherwise)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_files_sources">check_files</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>OpenSSL in the build for the checksum keywords (they are empty otherwise)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_largest_files_sources">check_largest_files</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_largest_files_sources">check_largest_files</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_mount_sources">check_mount</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_shadowcopy_sources">check_shadowcopy</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation (<code>Winmgmt</code>) service</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_share_sources">check_share</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation (<code>Winmgmt</code>) service</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_single_file_sources">check_single_file</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>OpenSSL in the build for the checksum keywords (they are empty otherwise)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_single_file_sources">check_single_file</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>OpenSSL in the build for the checksum keywords (they are empty otherwise)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_smart_sources">check_smart</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>a storage driver that passes SMART commands through (the inbox ATA/AHCI miniports do; many RAID and vendor drivers do not)<br>Windows 10 / Windows Server 2016 or later (the inbox <code>stornvme.sys</code> answers the query)<br>Windows Management Instrumentation (<code>Winmgmt</code>) service<br>a storage driver that publishes the FailurePredict classes</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_smart_sources">check_smart</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td>elevated</td>
+<td>a SATA/ATA drive on a libata port (USB, SAS and other SCSI devices are not probed)<br>the Device Statistics log, for <code>wear</code> on an SSD<br>a build with <code>&lt;linux/nvme_ioctl.h&gt;</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_smb_client_sources">check_smb_client</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows 8 / Windows Server 2012 or later</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_storagepool_sources">check_storagepool</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation (<code>Winmgmt</code>) service<br>Storage Management WMI provider (<code>root\Microsoft\Windows\Storage</code> namespace)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_uncpath_sources">check_uncpath</a></td>
+<td>CheckDisk</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>Network reachability of the file server over SMB</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDisk/#check_uncpath_sources">check_uncpath</a></td>
+<td>CheckDisk</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_sources">check_docker</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_sources">check_docker</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_sources">check_docker</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_df_sources">check_docker_df</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_df_sources">check_docker_df</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_df_sources">check_docker_df</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_info_sources">check_docker_info</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_info_sources">check_docker_info</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_info_sources">check_docker_info</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_restarts_sources">check_docker_restarts</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_restarts_sources">check_docker_restarts</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_restarts_sources">check_docker_restarts</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_stats_sources">check_docker_stats</a></td>
+<td>CheckDocker</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_stats_sources">check_docker_stats</a></td>
+<td>CheckDocker</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckDocker/#check_docker_stats_sources">check_docker_stats</a></td>
+<td>CheckDocker</td>
+<td>macOS</td>
+<td>conditional</td>
+<td>A running Docker Engine (or another daemon speaking the Docker API, e.g. podman&rsquo;s compatibility socket) on this host</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckEventLog/#check_eventlog_sources">check_eventlog</a></td>
+<td>CheckEventLog</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>Windows Event Log (<code>EventLog</code>) service</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_always_critical_sources">check_always_critical</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_always_ok_sources">check_always_ok</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_always_warning_sources">check_always_warning</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_and_forward_sources">check_and_forward</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A loaded client module for the channel (NSCA, NRDP, Graphite, &hellip;)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_critical_sources">check_critical</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_multi_sources">check_multi</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_negate_sources">check_negate</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_ok_sources">check_ok</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_timeout_sources">check_timeout</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_version_sources">check_version</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#check_warning_sources">check_warning</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#filter_perf_sources">filter_perf</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#render_perf_sources">render_perf</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckHelpers/#xform_perf_sources">xform_perf</a></td>
+<td>CheckHelpers</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckHyperV/#check_hyperv_cpu_sources">check_hyperv_cpu</a></td>
+<td>CheckHyperV</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Hyper-V role installed and the hypervisor running</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckHyperV/#check_hyperv_host_sources">check_hyperv_host</a></td>
+<td>CheckHyperV</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>Hyper-V role installed and the hypervisor running<br>Hyper-V Virtual Machine Management service (vmms) running</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckHyperV/#check_hyperv_switches_sources">check_hyperv_switches</a></td>
+<td>CheckHyperV</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>Hyper-V role (provides the namespace)<br>Hyper-V Virtual Machine Management service (vmms) running</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckHyperV/#check_hyperv_vms_sources">check_hyperv_vms</a></td>
+<td>CheckHyperV</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>Hyper-V role (provides the namespace)<br>Hyper-V Virtual Machine Management service (vmms) running</td>
+</tr>
+<tr>
+<td><a href="../check/CheckKubernetes/#check_kubernetes_sources">check_kubernetes</a></td>
+<td>CheckKubernetes</td>
+<td>All (Windows, Linux)</td>
+<td><em>not determined</em></td>
+<td>Network reachability of the API server over HTTPS (built with OpenSSL)<br>Cluster configuration under <code>/settings/kubernetes</code>, resolved in this order: <code>api server</code> plus <code>token</code>/<code>token file</code>; a kubeconfig in JSON form (<code>kubectl config view --raw --minify -o json</code>) with a token, tokenFile or client certificate (exec/auth-provider users are not supported); or, in a pod, <code>KUBERNETES_SERVICE_HOST</code> plus the mounted service account token <code>/var/run/secrets/kubernetes.io/serviceaccount/token</code><br>Read access, for the agent account, to any token file, kubeconfig or certificate file it is configured with<br>RBAC: <code>get</code> on the non-resource URLs <code>/version</code> and <code>/readyz</code>, and <code>list</code> on <code>nodes</code> (cluster-scoped)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckKubernetes/#check_nodes_sources">check_nodes</a></td>
+<td>CheckKubernetes</td>
+<td>All (Windows, Linux)</td>
+<td><em>not determined</em></td>
+<td>Network reachability of the API server over HTTPS (built with OpenSSL)<br>Cluster configuration under <code>/settings/kubernetes</code>, resolved in this order: <code>api server</code> plus <code>token</code>/<code>token file</code>; a kubeconfig in JSON form (<code>kubectl config view --raw --minify -o json</code>) with a token, tokenFile or client certificate (exec/auth-provider users are not supported); or, in a pod, <code>KUBERNETES_SERVICE_HOST</code> plus the mounted service account token <code>/var/run/secrets/kubernetes.io/serviceaccount/token</code><br>Read access, for the agent account, to any token file, kubeconfig or certificate file it is configured with<br>RBAC: <code>list</code> on <code>nodes</code> (cluster-scoped)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckKubernetes/#check_pods_sources">check_pods</a></td>
+<td>CheckKubernetes</td>
+<td>All (Windows, Linux)</td>
+<td><em>not determined</em></td>
+<td>Network reachability of the API server over HTTPS (built with OpenSSL)<br>Cluster configuration under <code>/settings/kubernetes</code>, resolved in this order: <code>api server</code> plus <code>token</code>/<code>token file</code>; a kubeconfig in JSON form (<code>kubectl config view --raw --minify -o json</code>) with a token, tokenFile or client certificate (exec/auth-provider users are not supported); or, in a pod, <code>KUBERNETES_SERVICE_HOST</code> plus the mounted service account token <code>/var/run/secrets/kubernetes.io/serviceaccount/token</code><br>Read access, for the agent account, to any token file, kubeconfig or certificate file it is configured with<br>RBAC: <code>list</code> on <code>pods</code> cluster-wide, or in each namespace named with <code>namespace</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckKubernetes/#check_workloads_sources">check_workloads</a></td>
+<td>CheckKubernetes</td>
+<td>All (Windows, Linux)</td>
+<td><em>not determined</em></td>
+<td>Network reachability of the API server over HTTPS (built with OpenSSL)<br>Cluster configuration under <code>/settings/kubernetes</code>, resolved in this order: <code>api server</code> plus <code>token</code>/<code>token file</code>; a kubeconfig in JSON form (<code>kubectl config view --raw --minify -o json</code>) with a token, tokenFile or client certificate (exec/auth-provider users are not supported); or, in a pod, <code>KUBERNETES_SERVICE_HOST</code> plus the mounted service account token <code>/var/run/secrets/kubernetes.io/serviceaccount/token</code><br>Read access, for the agent account, to any token file, kubeconfig or certificate file it is configured with<br>RBAC: <code>list</code> on <code>deployments</code>, <code>statefulsets</code> and <code>daemonsets</code> in the <code>apps</code> group, cluster-wide or in each namespace named</td>
+</tr>
+<tr>
+<td><a href="../check/CheckLogFile/#check_csv_sources">check_csv</a></td>
+<td>CheckLogFile</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckLogFile/#check_csv_sources">check_csv</a></td>
+<td>CheckLogFile</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckLogFile/#check_logfile_sources">check_logfile</a></td>
+<td>CheckLogFile</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckLogFile/#check_logfile_sources">check_logfile</a></td>
+<td>CheckLogFile</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../client/CheckMKClient/#check_mk_query_sources">check_mk_query</a></td>
+<td>CheckMKClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A Checkmk agent reachable on <code>host</code>/<code>port</code> (the connection falls back to 6556 when the address has no port; configured targets default to 5667)<br>Lua (the module is only built when Lua is found)<br>With <code>ssl</code>: OpenSSL support and, by default, a CA (<code>ca</code>) that verifies the agent&rsquo;s certificate (<code>verify mode</code> defaults to <code>peer</code>)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_sources">check_mssql</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>VIEW SERVER STATE</code> (<code>sys.dm_os_sys_info</code>)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_availability_groups_sources">check_mssql_availability_groups</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>VIEW SERVER STATE</code><br>Always On availability groups configured on the instance</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_backup_sources">check_mssql_backup</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>SELECT</code> on <code>msdb.dbo.backupset</code> (or <code>sysadmin</code>)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_blocking_sources">check_mssql_blocking</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>VIEW SERVER STATE</code></td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_counters_sources">check_mssql_counters</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>VIEW SERVER STATE</code></td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_databases_sources">check_mssql_databases</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>VIEW SERVER STATE</code></td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_integrity_sources">check_mssql_integrity</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>SELECT</code> on <code>msdb.dbo.suspect_pages</code><br><code>sysadmin</code> server role (for <code>DBCC DBINFO</code>)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_jobs_sources">check_mssql_jobs</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br>Membership in the msdb role <code>SQLAgentReaderRole</code> (or <code>sysadmin</code>)<br>SQL Server Agent for any jobs to exist</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_query_sources">check_mssql_query</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br>Whatever database permissions the query itself needs</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_sessions_sources">check_mssql_sessions</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>VIEW SERVER STATE</code> to see sessions other than its own</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_tempdb_sources">check_mssql_tempdb</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>VIEW SERVER STATE</code></td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_transactions_sources">check_mssql_transactions</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>VIEW SERVER STATE</code></td>
+</tr>
+<tr>
+<td><a href="../windows/CheckMSSQL/#check_mssql_waits_sources">check_mssql_waits</a></td>
+<td>CheckMSSQL</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>SQL Server ODBC driver (auto-detected, newest first - ODBC Driver 18/17/13/11, Native Client 11.0, then the legacy <code>SQL Server</code> driver shipped with Windows; override with <code>driver</code>)<br>Network reachability of the instance named by <code>server</code> (default <code>localhost</code>)<br>Credentials: a SQL login (<code>user</code>/<code>password</code>), or - with both empty - Windows integrated authentication as the agent service account, which then needs a login on the instance<br><code>VIEW SERVER STATE</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckMySQL/#check_mysql_sources">check_mysql</a></td>
+<td>CheckMySQL</td>
+<td>All (Windows, Linux)</td>
+<td><em>not determined</em></td>
+<td>MariaDB Connector/C (libmariadb), linked at build time<br>Network reachability of <code>host</code>:<code>port</code> (default <code>localhost:3306</code>), or the <code>socket</code> setting<br>Credentials: <code>user</code>/<code>password</code> options, or a <code>defaults file</code> (<code>[client]</code> group) configured under <code>/settings/mysql</code><br>A server account; <code>@@</code> variables and <code>SHOW GLOBAL STATUS</code> need no extra grants (<code>USAGE</code> suffices)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckMySQL/#check_mysql_query_sources">check_mysql_query</a></td>
+<td>CheckMySQL</td>
+<td>All (Windows, Linux)</td>
+<td><em>not determined</em></td>
+<td>MariaDB Connector/C (libmariadb), linked at build time<br>Network reachability of <code>host</code>:<code>port</code> (default <code>localhost:3306</code>), or the <code>socket</code> setting<br>Credentials: <code>user</code>/<code>password</code> options, or a <code>defaults file</code> (<code>[client]</code> group) configured under <code>/settings/mysql</code><br>Whatever privileges the query itself needs on the server</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNSCP/#check_nscp_sources">check_nscp</a></td>
+<td>CheckNSCP</td>
+<td>All (Windows, Linux)</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNSCP/#check_nscp_update_sources">check_nscp_update</a></td>
+<td>CheckNSCP</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>HTTPS access to <code>api.github.com</code> or the configured mirror<br>OpenSSL in the build for TLS; certificates verified against <code>${ca-path}</code> by default (<code>ca</code> in the module settings overrides)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNSCP/#check_nscp_version_sources">check_nscp_version</a></td>
+<td>CheckNSCP</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_apache_status_sources">check_apache_status</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>Apache <code>mod_status</code> enabled and reachable from the agent<br><code>ExtendedStatus On</code> for the request/byte counters</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_connections_sources">check_connections</a></td>
+<td>CheckNet</td>
+<td>Windows</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_connections_sources">check_connections</a></td>
+<td>CheckNet</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_dns_sources">check_dns</a></td>
+<td>CheckNet</td>
+<td>Windows</td>
+<td>none</td>
+<td>Network reachability of the DNS server (UDP 53 by default)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_dns_sources">check_dns</a></td>
+<td>CheckNet</td>
+<td>Linux</td>
+<td>none</td>
+<td>Network reachability of the DNS server (UDP 53 by default)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_dns_sources">check_dns</a></td>
+<td>CheckNet</td>
+<td>macOS</td>
+<td>none</td>
+<td>Network reachability of the DNS server (UDP 53 by default)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_domain_sources">check_domain</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>HTTPS access to the RDAP service<br>OpenSSL in the build for TLS; certificates verified against <code>${ca-path}</code> by default (<code>ca=</code> overrides)<br>Network reachability of the WHOIS server</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_http_sources">check_http</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>Network reachability of the target<br>OpenSSL in the build for TLS; certificates verified against <code>${ca-path}</code> by default (<code>ca=</code> overrides)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_jvm_sources">check_jvm</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A Jolokia agent (JVM agent or WAR) attached to the application and reachable from the agent<br>Credentials for HTTP Basic authentication (<code>username=</code> / <code>password=</code>) when the endpoint requires them<br>OpenSSL in the build for an <code>https://</code> URL; certificates verified against <code>${ca-path}</code> by default (<code>ca=</code> overrides)<br>The MBean registered in the JVM and readable through the Jolokia agent&rsquo;s access policy</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_nginx_status_sources">check_nginx_status</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>NGINX <code>stub_status</code> location configured and reachable from the agent</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_nsclient_web_online_sources">check_nsclient_web_online</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>Remote NSClient++ with the web server enabled and reachable<br>The remote agent&rsquo;s API password or user credentials<br>OpenSSL in the build for TLS; certificates verified against <code>${ca-path}</code> by default (<code>ca=</code> overrides)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_ntp_offset_sources">check_ntp_offset</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>Network reachability of the NTP server (UDP 123 by default)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_phpfpm_status_sources">check_phpfpm_status</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td><code>pm.status_path</code> enabled in the pool and routed by the web server</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_ping_sources">check_ping</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>elevated</td>
+<td>Name resolution of the host<br>ICMP echo allowed between agent and host</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_radius_sources">check_radius</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>conditional</td>
+<td>Network reachability of the RADIUS server<br>The agent registered as a RADIUS client with the shared secret</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_ssh_sources">check_ssh</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>Network reachability of the target</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_tcp_sources">check_tcp</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>Network reachability of the target<br>OpenSSL in the build for TLS; certificates verified against <code>${ca-path}</code> by default (<code>ca=</code> overrides)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckNet/#check_tomcat_status_sources">check_tomcat_status</a></td>
+<td>CheckNet</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>Tomcat manager application deployed<br>An account with the <code>manager-status</code> (or <code>manager-gui</code>) role</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_activation_sources">check_activation</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_antivirus_sources">check_antivirus</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows client edition (the Security Center namespace is absent on Windows Server)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_bitlocker_sources">check_bitlocker</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>BitLocker Drive Encryption feature (provides the WMI namespace)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_certificate_sources">check_certificate</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_certificate_sources">check_certificate</a></td>
+<td>CheckSecurity</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_defender_sources">check_defender</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Microsoft Defender Antivirus installed and the active antivirus</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_file_security_sources">check_file_security</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_firewall_sources">check_firewall</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_firewall_rules_sources">check_firewall_rules</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_group_members_sources">check_group_members</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_group_members_sources">check_group_members</a></td>
+<td>CheckSecurity</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_local_accounts_sources">check_local_accounts</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_local_accounts_sources">check_local_accounts</a></td>
+<td>CheckSecurity</td>
+<td>Linux</td>
+<td>elevated</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_nla_sources">check_nla</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_secureboot_sources">check_secureboot</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_secureboot_sources">check_secureboot</a></td>
+<td>CheckSecurity</td>
+<td>Linux</td>
+<td>none</td>
+<td>efivarfs mounted on /sys/firmware/efi/efivars (or the legacy sysfs interface) on a UEFI boot</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_users_sources">check_users</a></td>
+<td>CheckSecurity</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_users_sources">check_users</a></td>
+<td>CheckSecurity</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSecurity/#check_users_sources">check_users</a></td>
+<td>CheckSecurity</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_battery_sources">check_battery</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation service (<code>Winmgmt</code>)<br>a battery driver that publishes the <code>root\WMI</code> battery classes</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_battery_sources">check_battery</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>a kernel ACPI or platform power-supply driver that populates sysfs</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_battery_sources">check_battery</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_cpu_sources">check_cpu</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_cpu_sources">check_cpu</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_cpu_sources">check_cpu</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_cpu_frequency_sources">check_cpu_frequency</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation service (<code>Winmgmt</code>)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_cpu_frequency_sources">check_cpu_frequency</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>kernel cpufreq support (often absent in VMs)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_cpu_utilization_sources">check_cpu_utilization</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_cpu_utilization_sources">check_cpu_utilization</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_gpu_sources">check_gpu</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows 10 1709 / Windows Server 2019 or later<br>a WDDM display driver</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_hardware_sources">check_hardware</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation service (<code>Winmgmt</code>)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_hardware_sources">check_hardware</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>elevated</td>
+<td>firmware that publishes SMBIOS/DMI data (containers and microVMs usually expose none)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_hostname_sources">check_hostname</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_hostname_sources">check_hostname</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>a resolver that knows this host (DNS or <code>/etc/hosts</code>) for a real FQDN</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_hostname_sources">check_hostname</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_installed_software_sources">check_installed_software</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_installed_software_sources">check_installed_software</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><em>not determined</em></td>
+<td><code>dpkg-query</code>, <code>rpm</code> or <code>pacman</code> in <code>/usr/bin</code> or <code>/usr/local/bin</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_installed_software_sources">check_installed_software</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_kernel_memory_sources">check_kernel_memory</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_kernel_memory_sources">check_kernel_memory</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_kernel_memory_sources">check_kernel_memory</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_kernel_stats_sources">check_kernel_stats</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_kernel_stats_sources">check_kernel_stats</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_kernel_stats_sources">check_kernel_stats</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_load_sources">check_load</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_load_sources">check_load</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_load_sources">check_load</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_memory_sources">check_memory</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_memory_sources">check_memory</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_memory_sources">check_memory</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_network_sources">check_network</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation service (<code>Winmgmt</code>)<br>WMI Performance Adapter service (<code>wmiApSrv</code>), which maintains the <code>Win32_PerfRawData</code> classes</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_network_sources">check_network</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_network_sources">check_network</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_os_updates_sources">check_os_updates</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Update service (<code>wuauserv</code>)<br>reachability of Windows Update or the configured WSUS server</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_os_updates_sources">check_os_updates</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td><em>not determined</em></td>
+<td>one of apt-get, dnf, yum, zypper or pacman</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_os_updates_sources">check_os_updates</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>network access to Apple&rsquo;s software update server</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_os_version_sources">check_os_version</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation service (<code>Winmgmt</code>)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_os_version_sources">check_os_version</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_os_version_sources">check_os_version</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_pagefile_sources">check_pagefile</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_pagefile_sources">check_pagefile</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_pagefile_sources">check_pagefile</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_patch_age_sources">check_patch_age</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation service (<code>Winmgmt</code>)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_pdh_sources">check_pdh</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_pending_reboot_sources">check_pending_reboot</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_pending_reboot_sources">check_pending_reboot</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_printjobs_sources">check_printjobs</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation service (<code>Winmgmt</code>)<br>Print Spooler service (<code>Spooler</code>)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_printqueue_sources">check_printqueue</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation service (<code>Winmgmt</code>)<br>Print Spooler service (<code>Spooler</code>)</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_sources">check_process</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>conditional</td>
+<td><code>process cpu = true</code> under <code>/settings/system/windows</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_sources">check_process</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_sources">check_process</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_sources">check_process_history</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>conditional</td>
+<td><code>process history = true</code> under <code>/settings/system/windows</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_sources">check_process_history</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>conditional</td>
+<td><code>process history = true</code> under <code>/settings/system/unix</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_sources">check_process_history</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td>none</td>
+<td><code>process history = true</code> under <code>/settings/system/unix</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_new_sources">check_process_history_new</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>conditional</td>
+<td><code>process history = true</code> under <code>/settings/system/windows</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_new_sources">check_process_history_new</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>conditional</td>
+<td><code>process history = true</code> under <code>/settings/system/unix</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_process_history_new_sources">check_process_history_new</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td>none</td>
+<td><code>process history = true</code> under <code>/settings/system/unix</code></td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_registry_key_sources">check_registry_key</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>Remote Registry service running on the target<br>read rights on the target&rsquo;s registry for the agent&rsquo;s account</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_registry_value_sources">check_registry_value</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>Remote Registry service running on the target<br>read rights on the target&rsquo;s registry for the agent&rsquo;s account</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_service_sources">check_service</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>for computer=, network access to the remote SCM and rights there for the agent&rsquo;s account</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_service_sources">check_service</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>systemd and <code>systemctl</code> on the PATH</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_service_sources">check_service</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td>conditional</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_swap_io_sources">check_swap_io</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_swap_io_sources">check_swap_io</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_swap_io_sources">check_swap_io</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_temperature_sources">check_temperature</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Windows Management Instrumentation service (<code>Winmgmt</code>)<br>an ACPI thermal zone driver<br>Windows 10 / Windows Server 2016 or later</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_temperature_sources">check_temperature</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>a loaded kernel sensor driver (thermal or hwmon); VMs and cloud instances usually have none</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_uptime_sources">check_uptime</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_uptime_sources">check_uptime</a></td>
+<td>CheckSystem</td>
+<td>Linux</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_uptime_sources">check_uptime</a></td>
+<td>CheckSystem</td>
+<td>macOS</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../check/CheckSystem/#check_w32time_sources">check_w32time</a></td>
+<td>CheckSystem</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>the W32Time service running<br>the W32Time service running (it only maintains these counters while it runs)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckTaskSched/#check_tasksched_sources">check_tasksched</a></td>
+<td>CheckTaskSched</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>Task Scheduler (<code>Schedule</code>) service<br>RPC reachability of the remote host when <code>computer=</code> is used</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWMI/#check_wmi_sources">check_wmi</a></td>
+<td>CheckWMI</td>
+<td>Windows</td>
+<td>conditional</td>
+<td>Windows Management Instrumentation (<code>Winmgmt</code>) service<br>DCOM/RPC reachability of the target when <code>target=</code> is used</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_cluster_groups_sources">check_cluster_groups</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Failover Clustering feature; the agent runs on a cluster member<br>Windows Server 2008 R2 or later<br>Cluster service running on this node<br>read access to the cluster for the agent account (cluster security descriptor)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_cluster_networks_sources">check_cluster_networks</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Failover Clustering feature; the agent runs on a cluster member<br>Windows Server 2008 R2 or later<br>Cluster service running on this node<br>read access to the cluster for the agent account (cluster security descriptor)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_cluster_nodes_sources">check_cluster_nodes</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Failover Clustering feature; the agent runs on a cluster member<br>Windows Server 2008 R2 or later<br>Cluster service running on this node<br>read access to the cluster for the agent account (cluster security descriptor)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_cluster_resources_sources">check_cluster_resources</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Failover Clustering feature; the agent runs on a cluster member<br>Windows Server 2008 R2 or later<br>Cluster service running on this node<br>read access to the cluster for the agent account (cluster security descriptor)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_iis_app_pools_sources">check_iis_app_pools</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Web Server (IIS) role<br>IIS Management Scripts and Tools (the IIS WMI provider)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_iis_request_queues_sources">check_iis_request_queues</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_iis_sites_sources">check_iis_sites</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Web Server (IIS) role<br>IIS Management Scripts and Tools (the IIS WMI provider)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_iis_worker_processes_sources">check_iis_worker_processes</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Web Server (IIS) role</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_nps_accounting_sources">check_nps_accounting</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>Network Policy Server role (IAS service installed)<br>Network Policy Server failure auditing enabled (local or group policy)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_nps_auth_sources">check_nps_auth</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td>elevated</td>
+<td>Network Policy Server role (IAS service installed)<br>Network Policy Server success and failure auditing enabled (local or group policy)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_nps_counters_sources">check_nps_counters</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Network Policy Server role (IAS service installed)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_rds_broker_sources">check_rds_broker</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>RD Connection Broker role</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_rds_licenses_sources">check_rds_licenses</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>Remote Desktop Licensing role (the class only exists on an RD licensing server)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_rds_session_load_sources">check_rds_session_load</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>RD Session Host role, for the protocol counter (total_bytes)</td>
+</tr>
+<tr>
+<td><a href="../windows/CheckWindowsApps/#check_rds_sessions_sources">check_rds_sessions</a></td>
+<td>CheckWindowsApps</td>
+<td>Windows</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../client/GearmanClient/#submit_gearman_sources">submit_gearman</a></td>
+<td>GearmanClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>OpenSSL (the module is not built without it)<br>A gearmand job server reachable from the agent<br>The shared <code>key</code> from the core&rsquo;s Mod-Gearman <code>module.conf</code><br>A host name the core knows this machine by (<code>hostname</code> setting or <code>source-host</code>)</td>
+</tr>
+<tr>
+<td><a href="../client/GraphiteClient/#submit_graphite_sources">submit_graphite</a></td>
+<td>GraphiteClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A Carbon line receiver reachable on <code>host</code>/<code>port</code><br>With <code>ssl</code>: a CA (<code>ca</code>) that verifies the receiver&rsquo;s certificate</td>
+</tr>
+<tr>
+<td><a href="../client/IcingaClient/#submit_icinga_sources">submit_icinga</a></td>
+<td>IcingaClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>OpenSSL (the module is not built without it)<br>An Icinga 2 API endpoint reachable from the agent<br>An Icinga 2 <code>ApiUser</code> (<code>username</code>/<code>password</code>, sent as HTTP Basic auth) permitted <code>actions/process-check-result</code>, plus object query/create permissions when <code>ensure_objects</code> is on</td>
+</tr>
+<tr>
+<td><a href="../client/NRDPClient/#submit_nrdp_sources">submit_nrdp</a></td>
+<td>NRDPClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>TinyXML2 (the module is not built without it)<br>An NRDP server reachable from the agent<br>The NRDP security <code>token</code> configured on the server</td>
+</tr>
+<tr>
+<td><a href="../client/NRPEClient/#check_nrpe_sources">check_nrpe</a></td>
+<td>NRPEClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A remote NRPE server (NSClient++ or Nagios <code>nrpe</code>) reachable on <code>host</code>/<code>port</code> (default 5666)<br>Matching protocol <code>version</code> (2, the default, or 4) and, for version 2, the server&rsquo;s <code>payload length</code> (default 1024)<br>TLS settings matching the server (TLS is on by default with <code>verify mode = none</code>; <code>insecure</code> enables the legacy anonymous-DH ciphers)</td>
+</tr>
+<tr>
+<td><a href="../client/NRPEClient/#exec_nrpe_sources">exec_nrpe</a></td>
+<td>NRPEClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A remote NRPE server (NSClient++ or Nagios <code>nrpe</code>) reachable on <code>host</code>/<code>port</code> (default 5666)<br>Matching protocol <code>version</code> (2, the default, or 4) and, for version 2, the server&rsquo;s <code>payload length</code> (default 1024)<br>TLS settings matching the server (TLS is on by default with <code>verify mode = none</code>; <code>insecure</code> enables the legacy anonymous-DH ciphers)</td>
+</tr>
+<tr>
+<td><a href="../client/NRPEClient/#nrpe_forward_sources">nrpe_forward</a></td>
+<td>NRPEClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A remote NRPE server (NSClient++ or Nagios <code>nrpe</code>) reachable on <code>host</code>/<code>port</code> (default 5666)<br>Matching protocol <code>version</code> (2, the default, or 4) and, for version 2, the server&rsquo;s <code>payload length</code> (default 1024)<br>TLS settings matching the server (TLS is on by default with <code>verify mode = none</code>; <code>insecure</code> enables the legacy anonymous-DH ciphers)</td>
+</tr>
+<tr>
+<td><a href="../client/NRPEClient/#nrpe_query_sources">nrpe_query</a></td>
+<td>NRPEClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A remote NRPE server (NSClient++ or Nagios <code>nrpe</code>) reachable on <code>host</code>/<code>port</code> (default 5666)<br>Matching protocol <code>version</code> (2, the default, or 4) and, for version 2, the server&rsquo;s <code>payload length</code> (default 1024)<br>TLS settings matching the server (TLS is on by default with <code>verify mode = none</code>; <code>insecure</code> enables the legacy anonymous-DH ciphers)</td>
+</tr>
+<tr>
+<td><a href="../client/NRPEClient/#submit_nrpe_sources">submit_nrpe</a></td>
+<td>NRPEClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A remote NRPE server (NSClient++ or Nagios <code>nrpe</code>) reachable on <code>host</code>/<code>port</code> (default 5666)<br>Matching protocol <code>version</code> (2, the default, or 4) and, for version 2, the server&rsquo;s <code>payload length</code> (default 1024)<br>TLS settings matching the server (TLS is on by default with <code>verify mode = none</code>; <code>insecure</code> enables the legacy anonymous-DH ciphers)</td>
+</tr>
+<tr>
+<td><a href="../client/NSCAClient/#submit_nsca_sources">submit_nsca</a></td>
+<td>NSCAClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>An NSCA daemon reachable on <code>host</code>/<code>port</code><br>The <code>password</code> and <code>encryption</code> method configured on the NSCA daemon</td>
+</tr>
+<tr>
+<td><a href="../client/NSCANgClient/#submit_nsca_ng_sources">submit_nsca_ng</a></td>
+<td>NSCANgClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>OpenSSL with TLS 1.2 PSK cipher suites (the module is not built without OpenSSL)<br>An NSCA-ng server reachable on <code>host</code>/<code>port</code><br>A PSK <code>identity</code> and <code>password</code> authorised on the server</td>
+</tr>
+<tr>
+<td><a href="../client/NSCPClient/#check_remote_nscp_sources">check_remote_nscp</a></td>
+<td>NSCPClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A remote NSClient++ with its web server reachable on <code>host</code>/<code>port</code> (default 8443, TLS with <code>verify mode = peer</code>)<br>A remote credential (<code>password</code>, sent in the <code>password</code> header) whose role grants executing queries</td>
+</tr>
+<tr>
+<td><a href="../client/NSCPClient/#remote_nscp_query_sources">remote_nscp_query</a></td>
+<td>NSCPClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A remote NSClient++ with its web server reachable on <code>host</code>/<code>port</code> (default 8443, TLS with <code>verify mode = peer</code>)<br>A remote credential (<code>password</code>, sent in the <code>password</code> header) whose role grants executing queries</td>
+</tr>
+<tr>
+<td><a href="../client/NSCPClient/#remote_nscpforward_sources">remote_nscpforward</a></td>
+<td>NSCPClient</td>
+<td>All (Windows, Linux)</td>
+<td><em>not determined</em></td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../client/SMTPClient/#submit_smtp_sources">submit_smtp</a></td>
+<td>SMTPClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>OpenSSL (the module is not built without it)<br>An SMTP relay or submission server reachable on <code>host</code>/<code>port</code><br>A mailbox <code>username</code>/<code>password</code> when the server requires authentication<br>A CA that verifies the server certificate (unless <code>insecure-skip-verify</code>)</td>
+</tr>
+<tr>
+<td><a href="../generic/Scheduler/#run_schedules_sources">run_schedules</a></td>
+<td>Scheduler</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A loaded client module for each schedule&rsquo;s channel</td>
+</tr>
+<tr>
+<td><a href="../generic/SimpleCache/#check_cache_sources">check_cache</a></td>
+<td>SimpleCache</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../generic/SimpleCache/#list_cache_sources">list_cache</a></td>
+<td>SimpleCache</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="../client/SyslogClient/#submit_syslog_sources">submit_syslog</a></td>
+<td>SyslogClient</td>
+<td>All (Windows, Linux)</td>
+<td>none</td>
+<td>A syslog receiver listening on UDP at <code>host</code>/<code>port</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+  
+
+
+<h4>Cookie consent</h4>
+<p>We use cookies to recognize your repeated visits and preferences, as well as to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked>
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.follow", "toc.integrate", "navigation.indexes", "search.suggest", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../js/notes.js"></script>
+      
+        <script src="../../../assets/js/latest-release.js"></script>
+      
+    
+  </body>
+</html>
