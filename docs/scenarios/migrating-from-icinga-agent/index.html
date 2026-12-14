@@ -1,0 +1,6731 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nsclient.org/docs/scenarios/migrating-from-icinga-agent/">
+      
+      
+        <link rel="prev" href="../icinga-agent/">
+      
+      
+        <link rel="next" href="../passive-monitoring-icinga/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Migrating from the Icinga 2 Windows Agent - NSClient++</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#migrating-from-the-icinga-2-windows-agent" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="NSClient++" class="md-header__button md-logo" aria-label="NSClient++" data-md-component="logo">
+      
+  <img src="../../../assets/nsclient-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NSClient++
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Migrating from the Icinga 2 Windows Agent
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mickem/nscp" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NSClient++
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Home
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../news/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  News
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../download/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Download
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/mickem/nscp/discussions" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Forums
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="NSClient++" class="md-nav__button md-logo" aria-label="NSClient++" data-md-component="logo">
+      
+  <img src="../../../assets/nsclient-logo.png" alt="logo">
+
+    </a>
+    NSClient++
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mickem/nscp" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NSClient++
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Home
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../nsclient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About NSClient++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../news/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    News
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSClient++ agent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NSClient++ agent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../comparisons/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comparisons
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_2" id="__nav_4_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Comparisons
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comparisons/icinga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Icinga 2 agent and Icinga for Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_3" id="__nav_4_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks In Depth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/check-access/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Restricting What A Check May Read
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/test-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host Facts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/file-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File Layout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/permissions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Permissions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_4" id="__nav_4_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/supported-platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported platforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/installing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/securing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Securing NSClient++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/web-interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/fleet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Central management with NSClient Fleet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_5" id="__nav_4_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security notices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring Scenarios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_6" id="__nav_4_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitoring Scenarios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../windows-server-health/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows Server Health
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../linux-server-health/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux Server Health
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../disk-space/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disk Space Alerting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../service-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service & Process Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../realtime-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Real-Time System Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../event-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Log Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../counters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance Counters (PDH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sql-server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL Server Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kubernetes Cluster Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxmox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxmox VE Monitoring
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-posture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host Security Posture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../active-directory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Active Directory & Identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nrpe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Active Monitoring with NRPE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rest-api-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Active Checks over the REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passive-monitoring-nsca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passive Monitoring (NSCA/NRDP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passive-monitoring-nsca-ng/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passive Monitoring (NSCA-NG)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../icinga-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native Icinga 2 Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating from the Icinga 2 Windows Agent
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating from the Icinga 2 Windows Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-stays-and-what-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What stays and what changes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start-does-the-host-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start: does the host fit?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-take-stock-of-what-the-host-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Take stock of what the host runs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 1 — Take stock of what the host runs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#commands-nsclient-answers-as-they-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands NSClient++ answers as they are
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#commands-that-need-a-new-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands that need a new definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-install-nsclient-next-to-the-icinga-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Install NSClient++ next to the Icinga agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-cut-over-keeping-the-hosts-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Cut over, keeping the host&rsquo;s identity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-verify" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Verify
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4 — Verify">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-differs-from-the-icinga-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What differs from the Icinga plugins
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-restrict-the-master-and-remove-the-old-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Restrict the master and remove the old agent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-move-to-native-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Move to native commands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 6 — Move to native commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#your-own-icinga-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own Icinga commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rolling-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rolling back
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rolling-out-to-more-hosts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rolling out to more hosts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passive-monitoring-icinga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passive Monitoring (Icinga 2)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../passive-monitoring-graphite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passive Monitoring (Graphite)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nagios-result-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polled Passive Checks (Nagios Core)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mod-gearman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mod-Gearman (Naemon / Nagios Core)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../check-mk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checkmk Agent Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prometheus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prometheus Scraping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fleet-llm-enrichment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explaining Alerts with a Local LLM (Fleet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../explained-checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Failure Context and LLM Explanations (check_nsclient)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../external-scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fleet-config-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management (Fleet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_7" id="__nav_4_2_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/common-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Common options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sources and privileges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7_4" id="__nav_4_2_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Check commands
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Check commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckDisk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckDisk
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckDocker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckDocker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckHelpers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckHelpers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckKubernetes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckKubernetes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckLogFile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckLogFile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/windows/CheckMSSQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckMSSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckMySQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckMySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckNet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckNet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckNSCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckNSCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckProxmox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckProxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckSecurity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckSecurity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckSystem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckSystem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckTaskSched/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckTaskSched
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/windows/CheckActiveDirectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckActiveDirectory (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/windows/CheckEventLog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckEventLog (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/windows/CheckHyperV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckHyperV (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/windows/CheckWindowsApps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckWindowsApps (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/windows/CheckWMI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckWMI (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7_5" id="__nav_4_2_7_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clients & Servers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_7_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Clients & Servers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/CheckMKClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckMKClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/CheckMKServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckMKServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/CollectdClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CollectdClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/ElasticClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ElasticClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/GearmanClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GearmanClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/GraphiteClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GraphiteClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/IcingaAgent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IcingaAgent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/IcingaClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IcingaClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/NCPAServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NCPAServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/NRDPClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NRDPClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/NRPEClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NRPEClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/NRPEServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NRPEServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/NSCAClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSCAClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/NSCANgClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSCANgClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/NSCAServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSCAServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/NSCPClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSCPClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/Op5Client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Op5Client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/SMTPClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SMTPClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/client/SyslogClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SyslogClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generic/WEBServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WEBServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/windows/NSClientServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSClientServer (Windows)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_7_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_7_6" id="__nav_4_2_7_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Helper modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_7_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_7_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Helper modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/check/CheckExternalScripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CheckExternalScripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generic/CommandClient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CommandClient
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generic/DotnetPlugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DotnetPlugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generic/LUAScript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LUAScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generic/PythonScript/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PythonScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generic/Scheduler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generic/SimpleCache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SimpleCache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generic/SimpleFileWriter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SimpleFileWriter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../extending/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extending
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_8" id="__nav_4_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Extending
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/dotnet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    .NET Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/lua/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lua Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/zip-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zip Modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../extending/plugin-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_9" id="__nav_4_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_9_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../api/rest/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2_9_1" id="__nav_4_2_9_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_4_2_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    REST
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/info/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Info
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/login/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Login
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Queries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/aliases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aliases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/results/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/failures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Failed checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rest/legacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Legacy API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../fleet/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSClient Fleet (server)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    NSClient Fleet (server)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_2" id="__nav_4_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Install
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/linux-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/windows-install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_3" id="__nav_4_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operating
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/ca-rotation-playbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CA rotation playbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_4" id="__nav_4_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent protocol
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent protocol
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/agent-implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Building the agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fleet/agent-integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../check_nsclient/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    check_nsclient (CLI)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    check_nsclient (CLI)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../check_nsclient/nsclient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../check_nsclient/profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profiles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/mickem/nscp/discussions" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="migrating-from-the-icinga-2-windows-agent">Migrating from the Icinga 2 Windows Agent<a class="headerlink" href="#migrating-from-the-icinga-2-windows-agent" title="Permanent link">&para;</a></h1>
+<p><strong>Goal:</strong> Replace the Icinga agent on a Windows host with NSClient++ - one host at a time, keeping the master, the
+host and service objects, their check commands, their history and the host&rsquo;s certificate - by letting NSClient++
+take the agent&rsquo;s place on the Icinga cluster protocol.</p>
+<p>This page is the migration path. The <a href="../icinga-agent/">Native Icinga 2 Agent</a> scenario describes the same module for
+a host that never had an Icinga agent, and explains each setting in more depth. For what each agent can and cannot
+do, see <a href="../../comparisons/icinga/">NSClient++ compared with the Icinga agents</a>.</p>
+<!-- @formatter:off -->
+<div class="admonition warning">
+<p class="admonition-title">Experimental</p>
+<p>The <code>IcingaAgent</code> module is new and marked experimental: its settings and behaviour may still change. Migrate a
+pilot host first and keep the rollback at the end of this page at hand.</p>
+</div>
+<!-- @formatter:on -->
+
+<p>How much there is to do depends on what the host&rsquo;s services run today:</p>
+<table>
+<thead>
+<tr>
+<th>The services use</th>
+<th>What it takes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The ITL&rsquo;s Windows plugins: <code>disk-windows</code>, <code>load-windows</code>, <code>service-windows</code>&hellip;</td>
+<td><strong>Swap the agent.</strong> NSClient++ answers these commands under their Icinga names.</td>
+</tr>
+<tr>
+<td>The ITL&rsquo;s <code>nscp-local</code> commands</td>
+<td><strong>Swap the agent.</strong> The queries are the same ones, now answered by a running agent.</td>
+</tr>
+<tr>
+<td><strong>Icinga for Windows</strong> plugins: CPU, memory, partition space, uptime, services, process count</td>
+<td><strong>Swap the agent.</strong> NSClient++ answers these plugins from their own parameters.</td>
+</tr>
+<tr>
+<td>Other <strong>Icinga for Windows</strong> plugins (<code>Invoke-IcingaCheck*</code>)</td>
+<td>Swap the agent <strong>and</strong> move the services to NSClient++ commands (<a href="#step-6-move-to-native-commands">step 6</a>).</td>
+</tr>
+<tr>
+<td>Your own plugins and scripts</td>
+<td>Swap the agent and register them as <a href="../external-scripts/">external scripts</a>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="what-stays-and-what-changes">What stays and what changes<a class="headerlink" href="#what-stays-and-what-changes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Stays</th>
+<th>Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The master, its zones, the host&rsquo;s <code>Endpoint</code> and <code>Zone</code></td>
+<td>The software on the host: NSClient++ instead of <code>icinga2</code></td>
+</tr>
+<tr>
+<td><code>Host</code> and <code>Service</code> objects, their names, history and downtimes</td>
+<td>The check output text and the performance data labels, so graphs start new series</td>
+</tr>
+<tr>
+<td><code>check_command</code>, thresholds and variables of services on ITL commands</td>
+<td>What a few options mean in detail: see <a href="#what-differs-from-the-icinga-plugins">what differs</a></td>
+</tr>
+<tr>
+<td><code>command_endpoint</code>: the master still schedules, the host still runs</td>
+<td>The master can no longer connect <em>to</em> the agent; the agent always connects out</td>
+</tr>
+<tr>
+<td>The host&rsquo;s certificate and the Icinga CA (copied over, see step 3)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="before-you-start-does-the-host-fit">Before you start: does the host fit?<a class="headerlink" href="#before-you-start-does-the-host-fit" title="Permanent link">&para;</a></h2>
+<p>NSClient++ implements the part of the cluster protocol an agent needs to run checks for its parent. Check these
+before you plan a host&rsquo;s migration:</p>
+<table>
+<thead>
+<tr>
+<th>The Icinga agent on this host&hellip;</th>
+<th>With NSClient++</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is connected <strong>to</strong> by the master (<code>host</code> set on its <code>Endpoint</code> on the master)</td>
+<td>Not supported: the agent connects out. The host needs outbound TCP <code>5665</code> to its parent.</td>
+</tr>
+<tr>
+<td>Has <strong>two parents</strong> (a zone with two masters or two satellites)</td>
+<td>Not supported yet: the agent keeps one connection, to <code>parent host</code>. Leave these hosts for later.</td>
+</tr>
+<tr>
+<td>Runs event commands or notifications, or the master&rsquo;s <code>execute-command</code></td>
+<td>Refused: the module only runs check queries.</td>
+</tr>
+<tr>
+<td>Keeps checking on its own schedule while the master is unreachable</td>
+<td>No: checks run while the parent is connected, and nothing is replayed afterwards.</td>
+</tr>
+<tr>
+<td>Receives configuration from the master (<code>accept_config</code>)</td>
+<td>Not needed: there is no Icinga configuration on the host. Check definitions live on the master.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="step-1-take-stock-of-what-the-host-runs">Step 1 — Take stock of what the host runs<a class="headerlink" href="#step-1-take-stock-of-what-the-host-runs" title="Permanent link">&para;</a></h2>
+<p>List the services the master runs on the agent and the commands behind them:</p>
+<div class="highlight"><pre><span></span><code>icinga2 object list --type Service --name 'win-host-01!*' | grep -E '^Object|check_command|command_endpoint'
+</code></pre></div>
+<h3 id="commands-nsclient-answers-as-they-are">Commands NSClient++ answers as they are<a class="headerlink" href="#commands-nsclient-answers-as-they-are" title="Permanent link">&para;</a></h3>
+<p>The master sends such a check as the command&rsquo;s name and the variables the service set. NSClient++ turns both into
+the matching query, thresholds included. Enable the module that provides the query:</p>
+<table>
+<thead>
+<tr>
+<th>Icinga command</th>
+<th>NSClient++ query</th>
+<th>Module</th>
+<th>Variables that carry over</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>disk-windows</code></td>
+<td><code>check_drivesize</code></td>
+<td>CheckDisk</td>
+<td><code>disk_win_warn</code>, <code>_crit</code>, <code>_path</code>, <code>_unit</code>, <code>_exclude</code>, <code>_show_used</code></td>
+</tr>
+<tr>
+<td><code>memory-windows</code></td>
+<td><code>check_memory type=physical</code></td>
+<td>CheckSystem</td>
+<td><code>memory_win_warn</code>, <code>_crit</code>, <code>_unit</code>, <code>_show_used</code></td>
+</tr>
+<tr>
+<td><code>swap-windows</code></td>
+<td><code>check_pagefile</code> (the total)</td>
+<td>CheckSystem</td>
+<td><code>swap_win_warn</code>, <code>_crit</code>, <code>_unit</code>, <code>_show_used</code></td>
+</tr>
+<tr>
+<td><code>load-windows</code></td>
+<td><code>check_cpu</code></td>
+<td>CheckSystem</td>
+<td><code>load_win_warn</code>, <code>_crit</code></td>
+</tr>
+<tr>
+<td><code>service-windows</code></td>
+<td><code>check_service</code></td>
+<td>CheckSystem</td>
+<td><code>service_win_service</code>, <code>_warn</code></td>
+</tr>
+<tr>
+<td><code>procs-windows</code></td>
+<td><code>check_process process=*</code></td>
+<td>CheckSystem</td>
+<td><code>procs_win_warn</code>, <code>_crit</code>, <code>_user</code></td>
+</tr>
+<tr>
+<td><code>uptime-windows</code></td>
+<td><code>check_uptime</code></td>
+<td>CheckSystem</td>
+<td><code>uptime_win_warn</code>, <code>_crit</code>, <code>_unit</code></td>
+</tr>
+<tr>
+<td><code>network-windows</code></td>
+<td><code>check_network total=only</code></td>
+<td>CheckSystem</td>
+<td><code>network_win_warn</code>, <code>_crit</code></td>
+</tr>
+<tr>
+<td><code>perfmon-windows</code></td>
+<td><code>check_pdh</code></td>
+<td>CheckSystem</td>
+<td><code>perfmon_win_counter</code>, <code>_warn</code>, <code>_crit</code>, <code>_type</code></td>
+</tr>
+<tr>
+<td><code>update-windows</code></td>
+<td><code>check_os_updates</code></td>
+<td>CheckSystem</td>
+<td><code>update_win_warn</code>, <code>_crit</code>, <code>ignore_reboot</code></td>
+</tr>
+<tr>
+<td><code>users-windows</code></td>
+<td><code>check_users</code></td>
+<td>CheckSecurity</td>
+<td><code>users_win_warn</code>, <code>_crit</code></td>
+</tr>
+<tr>
+<td><code>ping-windows</code>, <code>ping4-</code>, <code>ping6-windows</code></td>
+<td><code>check_ping</code></td>
+<td>CheckNet</td>
+<td><code>ping_win_address</code>, <code>_wrta</code>, <code>_wpl</code>, <code>_crta</code>, <code>_cpl</code>, <code>_packets</code>, <code>_timeout</code></td>
+</tr>
+<tr>
+<td><code>nscp-local</code></td>
+<td>the query in <code>nscp_query</code></td>
+<td>as before</td>
+<td><code>nscp_query</code>, <code>nscp_arguments</code>, <code>nscp_showall</code></td>
+</tr>
+<tr>
+<td><code>nscp-local-cpu</code>, <code>-memory</code>, <code>-disk</code>, <code>-service</code>, <code>-counter</code>, <code>-tasksched</code>, <code>-pagefile</code>, <code>-process</code>, <code>-uptime</code>, <code>-os-version</code>, <code>-version</code></td>
+<td>the same query as before</td>
+<td>as before</td>
+<td>the command&rsquo;s own <code>nscp_*</code> variables</td>
+</tr>
+</tbody>
+</table>
+<p>The plugins&rsquo; threshold forms all carry over, each meaning what it meant:</p>
+<table>
+<thead>
+<tr>
+<th>Threshold</th>
+<th>Alerts when the value is</th>
+<th>On free space (disk, memory, swap)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>20</code>, <code>20%</code></td>
+<td>above 20</td>
+<td>20 or less</td>
+</tr>
+<tr>
+<td><code>!20</code></td>
+<td>20 or less</td>
+<td>above 20</td>
+</tr>
+<tr>
+<td><code>[10-20]</code></td>
+<td>inside 10 to 20</td>
+<td>outside</td>
+</tr>
+<tr>
+<td><code>![10-20]</code></td>
+<td>outside 10 to 20</td>
+<td>inside</td>
+</tr>
+</tbody>
+</table>
+<p>A side without a threshold stays without one. With the ITL&rsquo;s defaults, a <code>disk-windows</code> service runs as:</p>
+<div class="highlight"><pre><span></span><code>check_drivesize "filter=mounted = 1 and type in ('fixed', 'remote')" w=@~:20% c=@~:10%
+</code></pre></div>
+<p>which is <em>warning at 20% free or less, critical at 10% or less, on every fixed and remote volume</em> - what
+<code>check_disk.exe -w 20% -c 10% -u mb</code> did. The <a href="../../reference/client/IcingaAgent/">IcingaAgent reference</a> lists what
+each command becomes.</p>
+<h3 id="commands-that-need-a-new-definition">Commands that need a new definition<a class="headerlink" href="#commands-that-need-a-new-definition" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Icinga for Windows plugins without a translation.</strong> NSClient++ answers <code>Invoke-IcingaCheckCPU</code>, <code>-Memory</code>,
+  <code>-PartitionSpace</code>, <code>-UsedPartitionSpace</code>, <code>-Uptime</code>, <code>-Service</code> and <code>-ProcessCount</code> from the parameters the service
+  already sets, units included (<code>-Warning 80%</code>, <code>-Critical 5GB</code>, <code>-Warning 20d</code>); the
+  <a href="../../reference/client/IcingaAgent/">IcingaAgent reference</a> lists which parameters. Any other
+  <code>Invoke-IcingaCheck*</code> command, and a service that uses a parameter without a counterpart, goes <code>UNKNOWN</code> and says
+  why. Move those to NSClient++ commands as in <a href="#step-6-move-to-native-commands">step 6</a>, before or together with
+  the swap, or map the command to a query under <code>[/settings/Icinga/agent/commands]</code>.</li>
+<li>
+<p><strong>Your own plugins and scripts.</strong> A plugin or PowerShell script the Icinga agent runs today keeps working as an
+  external script. Register it under the name of its Icinga command and the service needs no change either, as long
+  as it takes no arguments from the master:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[/modules]</span>
+<span class="na">CheckExternalScripts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">enabled</span>
+
+<span class="k">[/settings/external scripts/scripts]</span>
+<span class="na">check_backup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">scripts\check_backup.ps1</span>
+</code></pre></div>
+<p>To hand it the service&rsquo;s variables, give the Icinga command an alias instead - see
+<a href="#your-own-icinga-commands">Your own Icinga commands</a>. <a href="../external-scripts/">External Scripts</a> covers arguments
+and wrappings.</p>
+</li>
+</ul>
+<hr />
+<h2 id="step-2-install-nsclient-next-to-the-icinga-agent">Step 2 — Install NSClient++ next to the Icinga agent<a class="headerlink" href="#step-2-install-nsclient-next-to-the-icinga-agent" title="Permanent link">&para;</a></h2>
+<p>Install NSClient++ on the host while the Icinga agent keeps running. The <em>Icinga 2 agent</em> feature of the installer is
+the <code>IcingaAgent</code> module; it stays idle until it has a <code>parent host</code>.</p>
+<div class="highlight"><pre><span></span><code>msiexec /qn /i NSCP-<span class="p">&lt;</span>version<span class="p">&gt;</span>-x64.msi LAYOUT=modern
+</code></pre></div>
+<p><code>LAYOUT=modern</code> keeps the configuration and the certificates in <code>C:\ProgramData\NSClient++</code>, which only <code>SYSTEM</code> and
+<code>Administrators</code> can read, instead of in the install folder, which every logged-in user can. The host&rsquo;s Icinga key
+is about to be copied there, so use it for this migration; on a host that already has NSClient++, the same command
+moves the existing configuration and certificates. See <a href="../../concepts/file-layout/">file layout</a>.</p>
+<p>Enable the modules behind the queries from step 1, in <code>C:\ProgramData\NSClient++\nsclient.ini</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[/modules]</span>
+<span class="na">IcingaAgent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">enabled</span>
+<span class="na">CheckSystem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">enabled</span>
+<span class="na">CheckDisk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">enabled</span>
+</code></pre></div>
+<p>Now run the queries on the host itself, the way the agent will, before anything depends on them (from an elevated
+prompt: the configuration is not readable otherwise):</p>
+<div class="highlight"><pre><span></span><code>nscp client --module CheckDisk --boot --query check_drivesize "filter=mounted = 1 and type in ('fixed', 'remote')" "w=@~:20%" "c=@~:10%"
+nscp client --module CheckSystem --boot --query check_service service=Spooler warning=none "critical=state != 'running'"
+</code></pre></div>
+<p>Compare the states with what the services show in Icinga today. The host is still monitored by the old agent, so
+this is the moment to find a service whose result differs.</p>
+<hr />
+<h2 id="step-3-cut-over-keeping-the-hosts-identity">Step 3 — Cut over, keeping the host&rsquo;s identity<a class="headerlink" href="#step-3-cut-over-keeping-the-hosts-identity" title="Permanent link">&para;</a></h2>
+<p>The Icinga agent already holds what NSClient++ would otherwise have to request: a key, a certificate the Icinga CA
+signed for this endpoint, and the CA itself. NSClient++ uses the same three files under the same names, so copying
+them lets it connect as the endpoint the master already knows - no ticket, no <code>icinga2 ca sign</code>, and the master is
+verified from the first connection.</p>
+<p><code>nscp icinga-agent import</code> does the copying. It reads the Icinga agent&rsquo;s own files - the endpoint name from
+<code>constants.conf</code>, the parent from <code>zones.conf</code>, the three certificate files - checks that they belong together, and
+writes them and the matching settings. Look at what it found first, from an elevated prompt:</p>
+<div class="highlight"><pre><span></span><code>nscp icinga-agent import --dry-run
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Would import the Icinga 2 agent 'win-host-01.example.com' from C:\ProgramData\icinga2\var\lib\icinga2\certs
+  key:         C:\ProgramData\NSClient++\security\icinga\win-host-01.example.com.key
+  certificate: C:\ProgramData\NSClient++\security\icinga\win-host-01.example.com.crt
+  CA:          C:\ProgramData\NSClient++\security\icinga\ca.crt
+Parent: icinga-master.example.com at icinga-master.example.com:5665
+Nothing was changed (--dry-run).
+</code></pre></div>
+<p>Then schedule a downtime for the host in Icinga and swap the agents:</p>
+<div class="highlight"><pre><span></span><code><span class="n">nscp</span> <span class="n">icinga-agent</span> <span class="n">import</span> <span class="p">-</span><span class="n">-stop-icinga</span>
+<span class="nb">Restart-Service</span> <span class="n">nscp</span>
+</code></pre></div>
+<p><code>--stop-icinga</code> stops the <code>icinga2</code> service and disables it, as the last thing and only once everything else has
+worked: a refused import leaves the Icinga agent running and the host monitored. Without the option the import
+leaves the Icinga agent untouched, so it can be run ahead of time and the service stopped later
+(<code>Stop-Service icinga2; Set-Service icinga2 -StartupType Disabled</code>). It writes this to <code>nsclient.ini</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[/modules]</span>
+<span class="na">IcingaAgent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">enabled</span>
+
+<span class="k">[/settings/Icinga/agent]</span>
+<span class="na">endpoint name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">win-host-01.example.com</span><span class="w">    </span><span class="c1">; as the Icinga agent spelled it, capitals included</span>
+<span class="na">parent endpoint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">icinga-master.example.com</span>
+<span class="na">parent host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">icinga-master.example.com</span>
+<span class="na">parent port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">5665</span>
+<span class="na">trust on first use</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">false</span><span class="w">                 </span><span class="c1">; the CA is in place, so never connect unverified</span>
+</code></pre></div>
+<p>The key is stored readable by <code>SYSTEM</code> and <code>Administrators</code> only, on either file layout.</p>
+<table>
+<thead>
+<tr>
+<th>The import says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cannot tell this agent's name</code></td>
+<td>The Icinga agent is not in <code>C:\ProgramData\icinga2</code>: point at it with <code>--from</code>, or give <code>--endpoint-name</code>.</td>
+</tr>
+<tr>
+<td><code>The Icinga agent has 2 parents</code></td>
+<td>NSClient++ connects to one: choose it with <code>--parent-endpoint</code>. See <a href="#before-you-start-does-the-host-fit">does the host fit</a>.</td>
+</tr>
+<tr>
+<td><code>has no host in zones.conf</code></td>
+<td>The master connected to the Icinga agent. Give <code>--parent-host</code>, and open outbound <code>5665</code>.</td>
+</tr>
+<tr>
+<td><code>The certificate is self-signed</code></td>
+<td>The Icinga agent was never signed. There is nothing to take over: use a ticket (see the tip below).</td>
+</tr>
+<tr>
+<td><code>There is already a different key</code></td>
+<td>NSClient++ already has an identity under that name. <code>--force</code> replaces it.</td>
+</tr>
+<tr>
+<td><code>The import is complete, but the Icinga 2 agent was not stopped</code></td>
+<td>The service could not be stopped or disabled (the reason follows). Stop it yourself, then restart NSClient++.</td>
+</tr>
+</tbody>
+</table>
+<p>The NSClient++ log shows a verified connection straight away, without the bootstrap lines of a new agent:</p>
+<div class="highlight"><pre><span></span><code>Icinga agent: Connected to Icinga endpoint 'icinga-master.example.com' at icinga-master.example.com:5665
+</code></pre></div>
+<p>Nothing has to change on the master: the services keep their commands, and the master&rsquo;s next check goes to
+NSClient++. One exception: if the host&rsquo;s <code>Endpoint</code> on the master has a <code>host</code> (and <code>port</code>) attribute, remove it. The
+master would otherwise keep trying to connect to an agent that no longer listens, and log each failure.</p>
+<!-- @formatter:off -->
+<div class="admonition tip">
+<p class="admonition-title">Starting with a fresh certificate instead</p>
+<p>If you would rather not copy a private key, skip the copy: set <code>ticket</code> (from <code>icinga2 pki ticket --cn &lt;endpoint
+name&gt;</code> on the master), copy only <code>ca.crt</code>, and NSClient++ generates its own key and has it signed, as in
+<a href="../icinga-agent/#step-4-configure-and-start-the-agent">step 4 of the agent scenario</a>. The endpoint name stays
+the same, so nothing changes on the master.</p>
+</div>
+<!-- @formatter:on -->
+
+<hr />
+<h2 id="step-4-verify">Step 4 — Verify<a class="headerlink" href="#step-4-verify" title="Permanent link">&para;</a></h2>
+<p>In Icinga Web 2, or through the API, each service now shows the NSClient++ output, with <code>check_source</code> still the
+host&rsquo;s endpoint name. The executed command is the query that ran, which is how to see what a service was turned
+into:</p>
+<div class="highlight"><pre><span></span><code>curl -k -s -u &lt;api user&gt; 'https://localhost:5665/v1/objects/services?filter=host.name==%22win-host-01.example.com%22&amp;attrs=last_check_result'
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>disk      OK   OK All 2 drive(s) are ok      check_drivesize filter=mounted = 1 and type in ('fixed', 'remote') w=@~:20% c=@~:10%
+load      OK   OK: CPU load is ok.           check_cpu w=~:80 c=~:95
+memory    OK   OK: physical = 6.2GB          check_memory type=physical w=@~:10% c=@~:5%
+</code></pre></div>
+<p>Check three things before you end the downtime:</p>
+<ul>
+<li><strong>Every service has a fresh result.</strong> A service on a command NSClient++ does not know, or on a query whose module
+  is not enabled, reports <code>UNKNOWN</code> and names it. So does a use the agent will not translate:
+  <code>Cannot translate the Icinga command 'service-windows': ...</code>.</li>
+<li><strong>The states match what the old agent reported</strong>, in particular for services that were not <code>OK</code> before.</li>
+<li><strong>The host is UP</strong>: its <code>cluster-zone</code> check reports the zone as connected.</li>
+</ul>
+<h3 id="what-differs-from-the-icinga-plugins">What differs from the Icinga plugins<a class="headerlink" href="#what-differs-from-the-icinga-plugins" title="Permanent link">&para;</a></h3>
+<p>The thresholds are the same comparisons, boundaries included. These are the places where the query behind a command
+measures or reports something else than the plugin did:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All</td>
+<td>The output text and the performance data labels are NSClient++&rsquo;s. A graphing backend starts new series; the old ones remain.</td>
+</tr>
+<tr>
+<td>All</td>
+<td>A threshold range whose ends are reversed (<code>[20-10]</code>) is refused. The plugins took it and never alerted on it (or always, with <code>!</code>); swap the ends, or remove the threshold.</td>
+</tr>
+<tr>
+<td><code>load-windows</code></td>
+<td><code>check_load.exe</code> sampled the CPU for one second. <code>check_cpu</code> reads the collector&rsquo;s averages over 5 seconds, 1 minute and 5 minutes and alerts when any of them is over: steadier, and slower to clear.</td>
+</tr>
+<tr>
+<td><code>disk-windows</code></td>
+<td>Without <code>disk_win_path</code> the plugin walked fixed and remote volumes; so does the query, through a filter on the drive type that also keeps the query&rsquo;s own <code>mounted = 1</code>, so a locked or disconnected volume is left out rather than reported. Volumes without a drive letter are listed by their mount point.</td>
+</tr>
+<tr>
+<td><code>procs-windows</code></td>
+<td>With <code>procs_win_user</code> the query resolves each process&rsquo;s owner, which needs the agent to run as an account that may (LocalSystem does).</td>
+</tr>
+<tr>
+<td><code>uptime-windows</code></td>
+<td>With <code>uptime_win_unit</code> of <code>m</code> or <code>h</code> the plugin compared whole units, rounded down: <code>uptime_win_warn = 24</code> in hours alerted once 25 full hours had passed. <code>check_uptime</code> compares the exact uptime, so the same threshold alerts just after 24 hours (and a <code>!</code> threshold clears that much earlier). Add one to a threshold that has to keep its old boundary.</td>
+</tr>
+<tr>
+<td><code>network-windows</code></td>
+<td>One sum is compared, as the plugin did, and the service now lists that one total and not each interface. It is not the sum of the same interfaces: the plugin added up every instance of the <code>Network Interface</code> performance object, and <code>check_network</code> adds up the adapters Windows reports as physical (<code>Win32_NetworkAdapter</code> with <code>PhysicalAdapter</code> set and a MAC address). Traffic over a tunnel (ISATAP, Teredo) or another software interface is no longer counted, so a threshold that such traffic used to cross needs lowering. A host with no such adapter is critical, thresholds or not: the plugin compared a sum of zero and said OK, while <code>check_network</code> has nothing to add up and answers with its empty state. <code>network_no_isatap</code> only kept ISATAP interfaces out of the plugin&rsquo;s performance data and is ignored.</td>
+</tr>
+<tr>
+<td><code>ping4-windows</code>, <code>ping6-windows</code></td>
+<td>The plugin&rsquo;s <code>-4</code> / <code>-6</code> has no counterpart: <code>check_ping</code> pings the address it is given and resolves a host name itself. Give these services a literal address (the ITL&rsquo;s <code>$address$</code> / <code>$address6$</code> normally are) where the family matters.</td>
+</tr>
+<tr>
+<td><code>perfmon-windows</code></td>
+<td>The query takes two samples a second apart, as the plugin did by default; <code>perfmon_win_wait</code> and <code>perfmon_win_syntax</code> have no counterpart and are ignored.</td>
+</tr>
+<tr>
+<td><code>update-windows</code></td>
+<td><code>update_win_reboot</code> (&ldquo;may need a reboot&rdquo; counts as &ldquo;needs one&rdquo;) has no counterpart and is ignored.</td>
+</tr>
+<tr>
+<td><code>service-windows</code></td>
+<td><code>service_win_description</code> (match by display name) is refused: name the service.</td>
+</tr>
+<tr>
+<td><code>uptime-windows</code></td>
+<td><code>uptime_win_unit = "ms"</code> is refused; <code>s</code>, <code>m</code> and <code>h</code> work.</td>
+</tr>
+<tr>
+<td><code>perfmon-windows</code></td>
+<td><code>perfmon_win_wait</code> and <code>perfmon_win_syntax</code> are ignored: the collector samples the counter, and the label is the counter&rsquo;s name.</td>
+</tr>
+<tr>
+<td><code>nscp-local-*</code></td>
+<td>The arguments reach the current NSClient++, not the old one the Icinga installer bundled. An expression written for a very old release may need its syntax brought up to date.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="step-5-restrict-the-master-and-remove-the-old-agent">Step 5 — Restrict the master and remove the old agent<a class="headerlink" href="#step-5-restrict-the-master-and-remove-the-old-agent" title="Permanent link">&para;</a></h2>
+<p>Once the host has run on NSClient++ for a while:</p>
+<ol>
+<li>
+<p><strong>Grant the master only what it monitors.</strong> Every check runs as <code>IcingaAgent:&lt;parent endpoint&gt;</code>. The Icinga agent
+   ran any command the master named; NSClient++ can be told which queries that is. The policy sees the query, not
+   the Icinga command, so grant <code>check_drivesize</code> for <code>disk-windows</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[/settings/permissions]</span>
+<span class="na">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">true</span>
+
+<span class="k">[/settings/permissions/policies]</span>
+<span class="na">IcingaAgent</span><span class="o">:</span><span class="s">icinga-master.example.com = CheckDisk.check_drivesize, CheckSystem.check_cpu, CheckSystem.check_memory, CheckSystem.check_service</span>
+</code></pre></div>
+<p>See <a href="../../concepts/permissions/">Permissions</a> for the observe-then-enforce rollout.</p>
+</li>
+<li>
+<p><strong>Uninstall the Icinga agent</strong> from <em>Apps &amp; features</em> (Icinga for Windows has its own
+   <code>Uninstall-IcingaForWindows</code>), and close the inbound firewall rule for port <code>5665</code> if the host had one.</p>
+</li>
+<li>
+<p><strong>Delete the old copy of the key.</strong> Uninstalling leaves <code>C:\ProgramData\icinga2</code> behind, including
+   <code>var\lib\icinga2\certs\&lt;name&gt;.key</code> - the same key NSClient++ now uses. Remove the folder.</p>
+</li>
+</ol>
+<p>Certificate renewal needs nothing from you: the master renews the certificate as it did for the Icinga agent, see
+<a href="../icinga-agent/#certificate-renewal">Certificate renewal</a>.</p>
+<hr />
+<h2 id="step-6-move-to-native-commands">Step 6 — Move to native commands<a class="headerlink" href="#step-6-move-to-native-commands" title="Permanent link">&para;</a></h2>
+<p>The translated commands do what the Icinga plugins did, which is a small part of what the queries behind them can
+do. Services on Icinga for Windows plugins that have no translation have to move; for the others it is worth doing
+where you want more than a number per side: several conditions in one threshold, filters, your own output.</p>
+<p>A native command imports <code>ifw-api</code> (Icinga 2.14 or later on the master) and names the query and its arguments
+itself:</p>
+<div class="highlight"><pre><span></span><code>// /etc/icinga2/zones.d/global-templates/nscp-commands.conf
+object CheckCommand "nscp-disk" {
+  import "ifw-api"
+  vars.ifw_api_command = "check_drivesize"
+  vars.ifw_api_arguments = {
+    "drive"    = { value = "$nscp_disk_drive$" }
+    "warning"  = { value = "$nscp_disk_warning$" }
+    "critical" = { value = "$nscp_disk_critical$" }
+  }
+}
+
+// Any query, with its arguments written the NSClient++ way.
+object CheckCommand "nscp-query" {
+  import "ifw-api"
+  vars.ifw_api_command = "$nscp_query$"
+  vars.ifw_api_arguments = {
+    "(arguments)" = { value = "$nscp_arguments$", skip_key = true }
+  }
+}
+</code></pre></div>
+<p>Both generations work on a migrated host at the same time, so services move one by one. A service that is to work
+on hosts still running the Icinga agent as well needs a rule per agent, switched by a host variable, under the
+<strong>same service name</strong> so it keeps its history:</p>
+<div class="highlight"><pre><span></span><code>apply Service "cpu" {
+  check_command = "Invoke-IcingaCheckCPU"
+  command_endpoint = host.name
+  // ... the plugin's own variables
+  assign where host.vars.os == "Windows" &amp;&amp; host.vars.agent != "nscp"
+}
+
+apply Service "cpu" {
+  check_command = "nscp-query"
+  command_endpoint = host.name
+  vars.nscp_query = "check_cpu"
+  vars.nscp_arguments = [ "time=5m", "warning=load &gt; 80", "critical=load &gt; 95" ]
+  assign where host.vars.os == "Windows" &amp;&amp; host.vars.agent == "nscp"
+}
+</code></pre></div>
+<p>Set <code>vars.agent = "nscp"</code> on the host in the same change that swaps its agent.</p>
+<p>The first rows are answered as they are; the table says where each plugin&rsquo;s check lives when you write the native
+command yourself.</p>
+<table>
+<thead>
+<tr>
+<th>Icinga for Windows plugin</th>
+<th>NSClient++ query</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Invoke-IcingaCheckCPU</code></td>
+<td><code>check_cpu</code></td>
+<td>CheckSystem</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckMemory</code></td>
+<td><code>check_memory</code></td>
+<td>CheckSystem</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckUsedPartitionSpace</code></td>
+<td><code>check_drivesize</code></td>
+<td>CheckDisk</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckDiskHealth</code></td>
+<td><code>check_disk_health</code></td>
+<td>CheckDisk</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckService</code></td>
+<td><code>check_service</code></td>
+<td>CheckSystem</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckProcess</code></td>
+<td><code>check_process</code></td>
+<td>CheckSystem</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckUptime</code></td>
+<td><code>check_uptime</code></td>
+<td>CheckSystem</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckNetworkInterface</code></td>
+<td><code>check_network</code></td>
+<td>CheckSystem</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckPerfCounter</code></td>
+<td><code>check_pdh</code></td>
+<td>CheckSystem</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckUpdates</code></td>
+<td><code>check_os_updates</code></td>
+<td>CheckSystem</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckTimeSync</code></td>
+<td><code>check_w32time</code>, <code>check_ntp_offset</code></td>
+<td>CheckSystem</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckEventlog</code></td>
+<td><code>check_eventlog</code></td>
+<td>CheckEventLog</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckScheduledTask</code></td>
+<td><code>check_tasksched</code></td>
+<td>CheckTaskSched</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckDirectory</code></td>
+<td><code>check_files</code></td>
+<td>CheckDisk</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckCertificate</code></td>
+<td><code>check_certificate</code></td>
+<td>CheckSecurity</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckFirewall</code></td>
+<td><code>check_firewall</code></td>
+<td>CheckSecurity</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckNLA</code></td>
+<td><code>check_nla</code></td>
+<td>CheckSecurity</td>
+</tr>
+<tr>
+<td><code>Invoke-IcingaCheckUsers</code></td>
+<td><code>check_users</code></td>
+<td>CheckSecurity</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="../icinga-agent/#step-2-define-the-check-commands">agent scenario</a> has more command definitions, and
+<a href="../../concepts/checks/">Checks In Depth</a> describes the threshold expressions.</p>
+<h3 id="your-own-icinga-commands">Your own Icinga commands<a class="headerlink" href="#your-own-icinga-commands" title="Permanent link">&para;</a></h3>
+<p>An Icinga command of your own - a plugin the Icinga agent ran, with arguments - can be answered on the agent
+instead of being redefined on the master. Give it an alias: the query to run, with the variables the master sends:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[/settings/Icinga/agent/commands]</span>
+<span class="na">check-app-queue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">check_pdh "counter=\\MSMQ Queue($queue_name$)\\Messages in Queue" w=$queue_warn$ c=$queue_crit$</span>
+</code></pre></div>
+<p>An alias with the name of an ITL command replaces the built-in translation of it, and <code>translate commands = false</code>
+turns the built-in ones off altogether.</p>
+<hr />
+<h2 id="rolling-back">Rolling back<a class="headerlink" href="#rolling-back" title="Permanent link">&para;</a></h2>
+<p>Until the old agent is uninstalled, a host goes back in a minute:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Stop-Service</span> <span class="n">nscp</span>
+<span class="nb">Set-Service</span> <span class="n">icinga2</span> <span class="n">-StartupType</span> <span class="n">Automatic</span>   <span class="c"># --stop-icinga disabled it</span>
+<span class="nb">Start-Service</span> <span class="n">icinga2</span>
+</code></pre></div>
+<p>Both agents use the same certificate and answer the same commands, so the master needs no change either way; just
+never run both against it at once. Clear <code>parent host</code> in <code>nsclient.ini</code> if NSClient++ is to keep running on the
+host for anything else.</p>
+<hr />
+<h2 id="rolling-out-to-more-hosts">Rolling out to more hosts<a class="headerlink" href="#rolling-out-to-more-hosts" title="Permanent link">&para;</a></h2>
+<p>For each further host it is step 2 (install, with the check modules enabled by your deployment tool) and the swap
+in step 3, which is the same two lines everywhere: the import reads each host&rsquo;s own name and parent. It exits
+non-zero when it refuses, so a deployment script can stop before it touches the Icinga agent. To hand out the same
+configuration to many hosts, see <a href="../../setup/installing/#automated-installation-windows-msi">Automated installation</a>.</p>
+<hr />
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNKNOWN: Cannot translate the Icinga command '...'</code></td>
+<td>The service uses the command in a way that has no counterpart; the message says which variable. Change the variable, or give the command an <a href="#your-own-icinga-commands">alias</a>.</td>
+</tr>
+<tr>
+<td>Services <code>UNKNOWN</code>, naming <code>Invoke-IcingaCheckCPU</code> or a command of your own</td>
+<td>NSClient++ has no query of that name. Move the service to a native command (step 6) or add an alias.</td>
+</tr>
+<tr>
+<td>Services <code>UNKNOWN: Permission denied: IcingaAgent:...</code> naming a query</td>
+<td>The permission policy is on and does not grant the query the command became. Grant the query (<code>CheckDisk.check_drivesize</code>), not the Icinga name.</td>
+</tr>
+<tr>
+<td>Services <code>UNKNOWN: arguments are not allowed on this agent</code></td>
+<td><code>allow arguments = false</code>: translated thresholds are arguments from the master. Set it to <code>true</code>, or use aliases whose arguments are all written on the agent.</td>
+</tr>
+<tr>
+<td>A service is <code>OK</code> where it used to alert, or the other way round</td>
+<td>Compare the executed command in Icinga with the old plugin&rsquo;s arguments, and see <a href="#what-differs-from-the-icinga-plugins">what differs</a>.</td>
+</tr>
+<tr>
+<td><code>connecting with a self-signed certificate ... to request a signed one</code></td>
+<td>NSClient++ found no certificate for its <code>endpoint name</code> and made its own: the name was changed after the import, or the files were copied by hand under another name. Run <code>nscp icinga-agent import</code> again.</td>
+</tr>
+<tr>
+<td><code>Parent presented the certificate of 'x', expected 'y'</code></td>
+<td><code>parent endpoint</code> is not the parent&rsquo;s endpoint name. Take it from the Icinga agent&rsquo;s <code>zones.conf</code>.</td>
+</tr>
+<tr>
+<td><code>`trust on first use` is off: not connecting</code></td>
+<td><code>ca.crt</code> is not in the certificate directory. Copy it; it is picked up within seconds.</td>
+</tr>
+<tr>
+<td>Host DOWN, master logs connection attempts to the host</td>
+<td>The <code>Endpoint</code> on the master still has <code>host</code> set and the agent is not connecting out: check outbound <code>5665</code> and the NSClient++ log.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="../icinga-agent/#troubleshooting">agent scenario&rsquo;s troubleshooting table</a> covers the connection and certificate
+messages in full.</p>
+<hr />
+<h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../icinga-agent/">Native Icinga 2 Agent</a> - every part of the setup in depth, including how the master is trusted.</li>
+<li><a href="../../reference/client/IcingaAgent/">IcingaAgent reference</a> - every setting of the module, and what each Icinga
+  command becomes.</li>
+<li><a href="../windows-server-health/">Windows Server Health</a> - a baseline of checks, if the migration is also a clean-up.</li>
+<li><a href="../../concepts/permissions/">Permissions</a> - grant the master only what it monitors.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+  
+
+
+<h4>Cookie consent</h4>
+<p>We use cookies to recognize your repeated visits and preferences, as well as to measure the effectiveness of our documentation and whether users find what they're searching for. With your consent, you're helping us to make our documentation better.</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked>
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">Accept</button>
+    
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">Manage settings</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "toc.follow", "toc.integrate", "navigation.indexes", "search.suggest", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../js/notes.js"></script>
+      
+        <script src="../../../assets/js/latest-release.js"></script>
+      
+    
+  </body>
+</html>
