@@ -21,6 +21,13 @@ role](../../setup/web-interface.md#built-in-roles) holds both and nothing
 else, which is what a scraper wants; `monitoring` holds them alongside
 `queries.execute`.
 
+Both endpoints answer with an `ETag`, a hash of the body, and
+`Cache-Control: private, no-cache`. A client that sends the tag back in
+`If-None-Match` gets `304 Not Modified` with no body while the store has not
+changed — useful for a dashboard that polls faster than the collectors
+refresh (about once a second). `/api/v2/openmetrics` also sends
+`Vary: Accept`, since the body depends on the negotiated format.
+
 ## List metrics
 
 Returns a flat dictionary mapping a dotted path (e.g.
@@ -290,6 +297,10 @@ particular host has. The same metric is still `system.cpu.core_0.idle` on
 | `system.metrics`           | `pdh_instance` | the PDH instance, for a counter configured with instances  |
 | `disk.io`                  | `disk`         | the device (`sda`, `_Total`)                               |
 | `disk.free`                | `drive`        | the drive or mount point (`C:`, `/`)                       |
+| `proxmox.cluster`          | `type`         | the guest type of the per-type counts: `qemu`, `lxc`       |
+| `proxmox.node`             | `node`         | the Proxmox VE node name                                   |
+| `proxmox.guest`            | `vmid`, `name`, `node`, `type` | the guest's VMID (also its key), name, node and `qemu`/`lxc` |
+| `proxmox.storage`          | `storage`, `node` | the storage name; `node` only on a node-local storage   |
 
 The Windows `nic` value is the adapter description because that is what the
 metric key has always been, and a key may not move. The friendly connection
