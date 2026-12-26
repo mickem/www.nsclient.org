@@ -360,12 +360,13 @@ sudo /usr/local/sbin/uninstall-nsclient --purge    # remove them, and the accoun
 
 ### What is not in the macOS build yet
 
-Two modules are not built for macOS, because their data sources are Linux
-kernel interfaces rather than portable code:
+One module is not built for macOS, because its data source is a Linux kernel
+interface rather than portable code, and one is built without one of its
+readers:
 
 | Module            | Why                                                                     | Checks affected                                     |
 |-------------------|-------------------------------------------------------------------------|-----------------------------------------------------|
-| `CheckDisk`       | Enumerates mounts through `<mntent.h>` and reads `/proc/diskstats`       | `check_drivesize`, `check_mount`, `check_disk_io`, `check_disk_health`, and the storage facts. `check_files`, `check_single_file` and `check_disk_write` are portable code, but they ship inside the same module |
+| `CheckDisk`       | Built, but SMART is behind IOKit plug-ins and has no reader yet           | `check_smart` answers UNKNOWN saying so. Every other check of the module that is not Windows-only works |
 | `CheckLogFile`    | Its real-time mode watches files with `inotify`                          | `check_logfile` (itself portable, but in the same module) and the real-time log filters |
 
 `CheckSystem` is built and carries all 23 of its Linux commands, the host,
@@ -386,7 +387,7 @@ rather than a zero that was never measured:
 | `check_kernel_memory`         | No slab allocator, so the `slab*` keywords are `unknown`; `wired` and `compressed` report the Darwin memory states instead.                                                                                                              |
 | `check_kernel_stats`          | Only the `threads` row. `type=ctxt` and `type=processes` are UNKNOWN: Darwin keeps no unprivileged count of context switches or forks.                                                                                                   |
 | `check_load`                  | `procs_running` is `unknown`; `procs_total` is the thread count.                                                                                                                                                                         |
-| `check_temperature`, `check_cpu_frequency` | Always UNKNOWN. The sensors and per-core clocks are reachable only through private, version-specific interfaces.                                                                                                               |
+| `check_temperature`, `check_sensors`, `check_cpu_frequency` | Always UNKNOWN. The sensors and per-core clocks are reachable only through private, version-specific interfaces.                                                                                                               |
 | `check_pending_reboot`, `check_hardware` | Always UNKNOWN: there is no macOS reader for them yet.                                                                                                                                                                                   |
 | `check_memory`                | `cached` counts file-backed and purgeable pages as free. Swap is created on demand, so its total can be 0.                                                                                                                                 |
 
@@ -544,6 +545,7 @@ curl -sSfL https://github.com/openssl/openssl/releases/download/openssl-3.5.10/o
 | Boost                                              | The release notes page for the version, e.g. [Boost 1.86.0](https://www.boost.org/users/history/version_1_86_0.html).   |
 | Lua                                                | The checksum column of [lua.org/ftp](https://www.lua.org/ftp/).                                                        |
 | check_nsclient                                     | `SHA256SUMS` on its [release page](https://github.com/mickem/check_nsclient/releases), itself attested (see below).     |
+| SQLite                                             | A SHA3-256, not a SHA-256, on the [download page](https://www.sqlite.org/download.html), for the current release only. |
 | Protocol Buffers, Crypto++, miniz                  | Nowhere. The SBOM digest then only shows that the file has not changed since the project recorded it.                   |
 
 check_nsclient attests its releases the same way this project does, so its
@@ -738,6 +740,19 @@ certificates and fleet identity for you.
 Leaving the property out keeps the layout the host already has. An upgrade
 therefore never moves an installation that did not ask to move, and never moves
 a modern one back to legacy just because the property was not repeated.
+
+An uninstall keeps `nsclient.ini` in `C:\ProgramData\NSClient++\`, as it does
+in the install folder on the legacy layout, and removes the certificates and
+the fleet identity. Installing again with `LAYOUT=modern` picks that
+configuration up, provided the folder and everything in it is still restricted
+to `SYSTEM` and `Administrators` - only an administrator can then have changed
+it. Delete the folder first for a clean configuration.
+
+The install stops instead, and names the folder in the log, when it already
+holds files and either some of them are owned by or open to another account
+(any local user could have put them there), or the install folder has a
+configuration of its own (a legacy host being switched: the installer will not
+choose between the two). Move the one you do not want aside and install again.
 
 `LAYOUT=legacy` against a host that is already on the modern layout is logged
 and ignored. The installer only ever moves files *into* the protected folder, so
