@@ -3,11 +3,11 @@ date:
   created: 2026-12-27
 ---
 
-# 0.30.1 Stand-alone e-mail alerts, a drop-in for the NCPA agent, and stored state in SQLite
+# 0.30.2 Stand-alone e-mail alerts, a drop-in for the NCPA agent, and stored state in SQLite
 
-0.30.1 turns SMTPClient into a stand-alone alerting channel: a readable HTML mail, mail on changes only with reminders and recoveries, a heartbeat, and the machine's diagnostics in the alert. The experimental NCPAServer now answers NCPA's own nodes, so the Nagios XI NCPA wizard and existing `check_ncpa.py` service definitions work against NSClient++. The agent's stored state moves to an SQLite database with a new `nscp storage` command, scripts can keep state there, and every module can publish its metrics in full, as a summary or not at all. There are four new checks, CheckDisk is built on macOS, and the generated TLS certificate is valid for ten years. The Windows installer's wizard shows its settings page again.
+0.30.2 turns SMTPClient into a stand-alone alerting channel: a readable HTML mail, mail on changes only with reminders and recoveries, a heartbeat, and the machine's diagnostics in the alert. The experimental NCPAServer now answers NCPA's own nodes, so the Nagios XI NCPA wizard and existing `check_ncpa.py` service definitions work against NSClient++. The agent's stored state moves to an SQLite database with a new `nscp storage` command, scripts can keep state there, and every module can publish its metrics in full, as a summary or not at all. There are four new checks, CheckDisk is built on macOS, and the generated TLS certificate is valid for ten years. The Windows installer's wizard shows its settings page again.
 
-0.30.0 was only published as a pre-release, because the installer fault was found while it was being cut. 0.30.1 is 0.30.0 with that fixed, so these notes cover both.
+0.30.0 was only published as a pre-release, and 0.30.1 fixed the installer fault found while it was being cut. 0.30.2 fixes two of the new checks, `check_sensors` and `check_rds_experience`, which testing the release showed to be wrong on current systems. These notes cover all three.
 
 ## ✨ Highlights
 
@@ -20,6 +20,7 @@ date:
 - 🔐 **The generated certificate is valid for ten years and can be renewed.** Listeners warn 30 days before it expires, `nscp nrpe make-cert --renew-within` replaces only a certificate NSClient++ generated, and the Linux packages ship an opt-in renewal timer (#1645, #1883).
 - 🔎 **Checks proposed for what is on the host.** `nscp discovery --suggest-checks` names a check for each service of software it recognises, each fixed volume and each scheduled task, and says what it found that the check is for (#1838).
 - 🪟 **The Windows installer shows its settings page again.** The wizard skipped the page with allowed hosts, password and modules, and an upgrade through Custom or Complete wrote the defaults over the settings the host had. Both are fixed (#1956).
+- 🩹 **Two of the new checks work on current systems.** `check_sensors` reads current LibreHardwareMonitor releases, which no longer have the WMI provider, through their web server. `check_rds_experience` reports one record per session on Windows Server 2025, where it reported two (#1965, #1964).
 - 🛡️ **Security.** SMTP target settings such as `password` and `security` were never read and now take effect, clearing the web log needs `logs.delete`, and on Windows the stored state is restricted to SYSTEM and Administrators (#1887, #1932, #1929).
 
 ## 🔍 Detailed changes
@@ -112,7 +113,7 @@ New at `full` and `summary` alike: `system.network.total.*`, `disk.free.total.*`
 
 | Check | Module | What it reports |
 |-------|--------|-----------------|
-| `check_sensors` | CheckSystem | One row per fan (`rpm`), voltage rail (`voltage`) and clock, with the chip's own limits and its `alarm` and `fault` flags. Linux reads hwmon. Windows reads the WMI provider of LibreHardwareMonitor, which has to be running (#1900). |
+| `check_sensors` | CheckSystem | One row per fan (`rpm`), voltage rail (`voltage`) and clock, with the chip's own limits and its `alarm` and `fault` flags. Linux reads hwmon. Windows reads LibreHardwareMonitor, which has to be running, through its WMI provider or its web server (#1900, #1965). |
 | `check_vmware_guest` | CheckSystem | CPU stolen time, ballooned and host-swapped memory, and the limits, reservations and shares the host applies, from the counters VMware Tools installs (#1905). |
 | `check_fsrm_quota` | CheckDisk | Limit, usage and share in use of every FSRM quota on a Windows file server, where a volume has free space but a user's quota is full (#1901). |
 | `check_rds_experience` | CheckWindowsApps | Round-trip time, bandwidth, packet loss, frame quality and skipped frames per connected Remote Desktop session (#1899). |
@@ -157,6 +158,7 @@ The self-signed certificate the listeners generate when none is configured, and 
 | `nscp` commands say when the service's account cannot use what they created, with the `icacls` or `chown` to run. Nothing is granted automatically (#1944). | Services that do not run as LocalSystem. |
 | Reinstalling with `LAYOUT=modern` keeps the folder an uninstall left when only Administrators could write to it (#1889). | The experimental modern layout. |
 | `include context` mails process names, services and log messages off the host (#1926). | Targets that set it. The default is `none`. |
+| `check_sensors` on Windows asks `http://127.0.0.1:8085/data.json` when LibreHardwareMonitor's WMI provider gives nothing, and does not verify what answers (#1965). | Hosts with untrusted local users that run `check_sensors` without the helper: set `web server url` to empty. |
 | Two new discovery probes, `host.volumes` and `host.tasks`, sit behind the `discovery.run` grant (#1838). | Nothing to do. |
 
 ### 🪟 Windows installer — the settings page
@@ -164,11 +166,30 @@ The self-signed certificate the listeners generate when none is configured, and 
 The wizard's page with allowed hosts, password and modules was skipped: Typical and Complete (since 0.8.0) and Custom (since 0.11.21) went straight to *Ready to install*, and only **Back** revealed it. Custom and Complete also skipped reading the existing configuration, so an upgrade through either wrote the defaults over it (#1956).
 
 - **The settings page is shown** on all three routes, and Custom and Complete read the existing configuration first, as Typical always did.
-- **A configuration that cannot be read** shows the installer's error page. It used to show the "cannot change" page instead.
+- **A configuration that cannot be read** shows the installer's error page. It used to show the "cannot change" page instead. The page now says what continuing does: no settings are written, and the source only becomes the primary one in `boot.ini` (#1958).
 - **The default configuration source** (`ini://${shared-path}/nsclient.ini`) is listed in the drop-down. On the modern layout the closest entry was a different, empty file in Program Files.
 - **The *Install sample configuration* checkbox is gone.** It did nothing, and the undocumented `GENERATE_SAMPLE_CONFIG=1` option behind it is removed. `nscp settings --generate --add-defaults --load-all` still fills the configuration with every option.
 
 Silent installs (`/qn`) and upgrades through Typical were not affected.
+
+### 🩹 Fixed in 0.30.2 — `check_sensors` and `check_rds_experience`
+
+**`check_sensors` and current LibreHardwareMonitor releases.** Current releases of the helper no longer have the WMI provider the check reads, so on a host running one the check answered `UNKNOWN: No hardware sensors found` and blamed a helper that "is not running". The check now also reads the helper's remote web server. Switch it on in LibreHardwareMonitor (*Options → Remote Web Server → Run*) and the check finds it, with nothing to configure in the agent. A helper whose WMI provider still answers is read as before (#1965).
+
+```ini
+[/settings/system/windows/sensors]
+; the default; set it to empty to never ask the web server
+web server url = http://127.0.0.1:8085/data.json
+web server user =
+web server password =
+```
+
+- **Names.** Current processors label a core's clock and its voltage alike. The check told them apart with a number (`... P-Core #1` and `... P-Core #1-1`). They are now `... P-Core #1 clock` and `... P-Core #1 voltage`. Only names shared by sensors of different types change.
+- **The reason given with `No hardware sensors found`** says what each interface answered, for example `LibreHardwareMonitor's WMI provider is not registered` followed by what the web server answered.
+- **Credentials stay out of the output.** An address of the form `http://user:password@host/` is refused without being repeated, and messages show only the host, port and path.
+- **The agent trusts what answers at the address.** While the helper is not running, any local user can listen on port 8085 and answer with readings of their own. See the [security notice](https://nsclient.org/docs/security/notices/#hardware-sensors-are-read-from-a-local-web-server-by-default).
+
+**`check_rds_experience` and one record per session.** Windows Server 2025 spells a session's counter instance `RDP-tcp 0` in the network counters and `RDP-Tcp 0` in the graphics counters. The check joined the two on the exact name, so one session came back as two records, one with `frame_quality` 0 and one with `rtt` 0. A threshold such as `frame_quality < 80` matched every session, and one that combined both halves (`rtt > 150 and frames_skipped > 5`) matched none. The join now ignores case, and the record carries the network spelling (#1964).
 
 ### 🐛 Bug fixes
 
@@ -192,6 +213,8 @@ Silent installs (`/qn`) and upgrades through Typical were not affected.
 The full list is on the [upgrading page](https://nsclient.org/docs/setup/upgrading/), and the security fixes are on the [security notices page](https://nsclient.org/docs/security/notices/).
 
 - **Windows hosts upgraded with the wizard through Custom (0.11.21 to 0.30.0) or Complete (0.8.0 to 0.30.0):** check `nsclient.ini`. `allowed hosts` may be back at `127.0.0.1`, the password replaced by a generated one, and the web server enabled. After a first install through the wizard, check that `allowed hosts` names the monitoring server.
+- **`check_sensors` on Windows:** a name shared by sensors of different types now ends in the type (`... P-Core #1 clock`). Update a filter, threshold or perfdata consumer that names one, and anything that matches the old `No hardware sensors found` reasons. A host with no helper takes about two seconds longer to answer its UNKNOWN.
+- **`check_rds_experience`:** a session is one record. Perfdata that carried the graphics spelling (`'RDP-Tcp 0_frame_quality'`) now carries the network one (`'RDP-tcp 0_frame_quality'`), which starts a new series in a graphing backend. Check thresholds and filters on `session`, `has_network` or `has_graphics` written around the split records.
 - **SMTPClient: review your target sections before upgrading.** `password`, `security`, `insecure-skip-verify` and `allow recipient override` were ignored and now change how the mail is sent. A `password` with `security = none` is refused.
 - **SMTPClient: the default mail and subject changed.** A target without `template` or `subject` sends the built-in mail. Set `template = Hello, this is %source% reporting %message%!` and `subject = [NSClient++] %source%` to keep the old ones. Mail rules that match the whole subject need a look.
 - **SMTPClient: EHLO announces this machine's name.** If a mail server checks it against DNS and the name does not resolve, set `ehlo-hostname` on the target.
@@ -208,6 +231,6 @@ The full list is on the [upgrading page](https://nsclient.org/docs/setup/upgradi
 
 ## Download
 
-[You can download the new version from GitHub](https://github.com/mickem/nscp/releases/0.30.1){ .md-button }
+[You can download the new version from GitHub](https://github.com/mickem/nscp/releases/0.30.2){ .md-button }
 
 // Michael Medin
