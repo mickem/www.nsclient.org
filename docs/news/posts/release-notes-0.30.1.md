@@ -1,11 +1,13 @@
 ---
 date:
-  created: 2026-12-26
+  created: 2026-12-27
 ---
 
-# 0.30.0 Stand-alone e-mail alerts, a drop-in for the NCPA agent, and stored state in SQLite
+# 0.30.1 Stand-alone e-mail alerts, a drop-in for the NCPA agent, and stored state in SQLite
 
-0.30.0 turns SMTPClient into a stand-alone alerting channel: a readable HTML mail, mail on changes only with reminders and recoveries, a heartbeat, and the machine's diagnostics in the alert. The experimental NCPAServer now answers NCPA's own nodes, so the Nagios XI NCPA wizard and existing `check_ncpa.py` service definitions work against NSClient++. The agent's stored state moves to an SQLite database with a new `nscp storage` command, scripts can keep state there, and every module can publish its metrics in full, as a summary or not at all. There are four new checks, CheckDisk is built on macOS, and the generated TLS certificate is valid for ten years.
+0.30.1 turns SMTPClient into a stand-alone alerting channel: a readable HTML mail, mail on changes only with reminders and recoveries, a heartbeat, and the machine's diagnostics in the alert. The experimental NCPAServer now answers NCPA's own nodes, so the Nagios XI NCPA wizard and existing `check_ncpa.py` service definitions work against NSClient++. The agent's stored state moves to an SQLite database with a new `nscp storage` command, scripts can keep state there, and every module can publish its metrics in full, as a summary or not at all. There are four new checks, CheckDisk is built on macOS, and the generated TLS certificate is valid for ten years. The Windows installer's wizard shows its settings page again.
+
+0.30.0 was only published as a pre-release, because the installer fault was found while it was being cut. 0.30.1 is 0.30.0 with that fixed, so these notes cover both.
 
 ## ✨ Highlights
 
@@ -17,6 +19,7 @@ date:
 - 🍎 **CheckDisk on macOS.** The macOS package gains `check_drivesize`, `check_mount`, the file checks, `check_disk_io` and `check_disk_health`, with the storage facts (#1939, #1943).
 - 🔐 **The generated certificate is valid for ten years and can be renewed.** Listeners warn 30 days before it expires, `nscp nrpe make-cert --renew-within` replaces only a certificate NSClient++ generated, and the Linux packages ship an opt-in renewal timer (#1645, #1883).
 - 🔎 **Checks proposed for what is on the host.** `nscp discovery --suggest-checks` names a check for each service of software it recognises, each fixed volume and each scheduled task, and says what it found that the check is for (#1838).
+- 🪟 **The Windows installer shows its settings page again.** The wizard skipped the page with allowed hosts, password and modules, and an upgrade through Custom or Complete wrote the defaults over the settings the host had. Both are fixed (#1956).
 - 🛡️ **Security.** SMTP target settings such as `password` and `security` were never read and now take effect, clearing the web log needs `logs.delete`, and on Windows the stored state is restricted to SYSTEM and Administrators (#1887, #1932, #1929).
 
 ## 🔍 Detailed changes
@@ -156,6 +159,17 @@ The self-signed certificate the listeners generate when none is configured, and 
 | `include context` mails process names, services and log messages off the host (#1926). | Targets that set it. The default is `none`. |
 | Two new discovery probes, `host.volumes` and `host.tasks`, sit behind the `discovery.run` grant (#1838). | Nothing to do. |
 
+### 🪟 Windows installer — the settings page
+
+The wizard's page with allowed hosts, password and modules was skipped: Typical and Complete (since 0.8.0) and Custom (since 0.11.21) went straight to *Ready to install*, and only **Back** revealed it. Custom and Complete also skipped reading the existing configuration, so an upgrade through either wrote the defaults over it (#1956).
+
+- **The settings page is shown** on all three routes, and Custom and Complete read the existing configuration first, as Typical always did.
+- **A configuration that cannot be read** shows the installer's error page. It used to show the "cannot change" page instead.
+- **The default configuration source** (`ini://${shared-path}/nsclient.ini`) is listed in the drop-down. On the modern layout the closest entry was a different, empty file in Program Files.
+- **The *Install sample configuration* checkbox is gone.** It did nothing, and the undocumented `GENERATE_SAMPLE_CONFIG=1` option behind it is removed. `nscp settings --generate --add-defaults --load-all` still fills the configuration with every option.
+
+Silent installs (`/qn`) and upgrades through Typical were not affected.
+
 ### 🐛 Bug fixes
 
 - **`check_cpu` on hosts with more than 64 logical CPUs** reads every processor group. It used to report the wrong load, sometimes negative billions of percent (#780, #1879).
@@ -177,6 +191,7 @@ The self-signed certificate the listeners generate when none is configured, and 
 
 The full list is on the [upgrading page](https://nsclient.org/docs/setup/upgrading/), and the security fixes are on the [security notices page](https://nsclient.org/docs/security/notices/).
 
+- **Windows hosts upgraded with the wizard through Custom (0.11.21 to 0.30.0) or Complete (0.8.0 to 0.30.0):** check `nsclient.ini`. `allowed hosts` may be back at `127.0.0.1`, the password replaced by a generated one, and the web server enabled. After a first install through the wizard, check that `allowed hosts` names the monitoring server.
 - **SMTPClient: review your target sections before upgrading.** `password`, `security`, `insecure-skip-verify` and `allow recipient override` were ignored and now change how the mail is sent. A `password` with `security = none` is refused.
 - **SMTPClient: the default mail and subject changed.** A target without `template` or `subject` sends the built-in mail. Set `template = Hello, this is %source% reporting %message%!` and `subject = [NSClient++] %source%` to keep the old ones. Mail rules that match the whole subject need a look.
 - **SMTPClient: EHLO announces this machine's name.** If a mail server checks it against DNS and the name does not resolve, set `ehlo-hostname` on the target.
@@ -193,6 +208,6 @@ The full list is on the [upgrading page](https://nsclient.org/docs/setup/upgradi
 
 ## Download
 
-[You can download the new version from GitHub](https://github.com/mickem/nscp/releases/0.30.0){ .md-button }
+[You can download the new version from GitHub](https://github.com/mickem/nscp/releases/0.30.1){ .md-button }
 
 // Michael Medin
