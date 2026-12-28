@@ -29,6 +29,7 @@ Each scenario follows the same structure:
 | [Windows Server Health](windows-server-health.md)     | Monitor CPU, memory, disk, and uptime together as a baseline health check |
 | [Linux Server Health](linux-server-health.md)         | Load, CPU, memory/swap, kernel activity, disk and systemd services on Linux |
 | [Disk Space Alerting](disk-space.md)                  | Alert when drives are running low on free space (Windows & Linux)         |
+| [Stand-alone E-mail Alerts](standalone-email-alerts.md) | Mail a problem, reminders and the recovery straight from the agent, plus a daily heartbeat, with no monitoring server |
 | [Service & Process Monitoring](service-monitoring.md) | Ensure critical services (Windows services / Linux systemd units) and processes are running |
 | [Real-Time System Monitoring](realtime-monitoring.md) | Push CPU/memory/process alerts the second they happen (Windows & Linux)   |
 | [Event Log Monitoring](event-log.md)                  | Alert on errors and warnings in the Windows Event Log                     |
@@ -63,6 +64,7 @@ direction (active vs. passive) and protocol that matches your setup.
 | Scenario                                                      | Description                                                                      |
 |---------------------------------------------------------------|----------------------------------------------------------------------------------|
 | [Active Monitoring with NRPE](nrpe.md)                        | Let the monitoring server poll NSClient++ over NRPE (Nagios-style active checks) |
+| [Nagios NCPA](ncpa.md)                                        | Let Nagios Core or XI poll NSClient++ as an NCPA agent: stock `check_ncpa.py`, existing service definitions and the XI wizard (experimental) |
 | [Passive Monitoring (NSCA/NRDP)](passive-monitoring-nsca.md)  | Have NSClient++ push results to your monitoring server on a schedule             |
 | [Passive Monitoring (NSCA-NG)](passive-monitoring-nsca-ng.md) | TLS-PSK successor to NSCA — modern crypto, same passive-push pattern             |
 | [Native Icinga 2 Agent](icinga-agent.md)                      | Let an Icinga 2 master schedule checks on NSClient++ over the cluster protocol, with certificates from the Icinga CA (experimental) |

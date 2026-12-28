@@ -45,10 +45,11 @@ The packages are not yet signed with a Developer ID or notarized, so Gatekeeper
 blocks a double-click install. Install from the command line
 (`sudo installer -pkg ... -target /`) or right-click and choose *Open*.
 
-Two modules are not built for macOS, because their data sources are Linux
-kernel interfaces: `CheckDisk` (`mntent` and `/proc/diskstats`) and
-`CheckLogFile` (`inotify`). That means no disk, mount, file or log-file checks
-on macOS yet, and no storage facts. `CheckSystem` is built, with its CPU,
+One module is not built for macOS, because its data source is a Linux kernel
+interface: `CheckLogFile` (`inotify`), so there are no log-file checks on
+macOS yet. `CheckDisk` is built, with its drive, mount, file, write and disk
+I/O checks and the storage facts; it has no SMART reader there yet, so
+`check_smart` answers UNKNOWN saying so. `CheckSystem` is built, with its CPU,
 memory, process, uptime, launchd service, network, package and battery checks
 and the host, network and software facts; a few values Darwin does not have
 are reported as unknown rather than 0. Two network checks are reduced:
@@ -71,3 +72,5 @@ macOS](installing.md#installing-on-macos-pkg) for the full picture.
 If the target machine runs Windows 7 / Server 2008 R2 or newer, use the **standard** edition — that is the only edition that receives new features.
 
 The **legacy** edition only exists so that older estates (typically Windows XP and Server 2003) can still report into a modern monitoring server. New deployments should not start on the legacy edition.
+
+The legacy edition is built without SQLite (current SQLite releases call functions Windows XP does not have), so it keeps what modules store (log and event log bookmarks, disk trends, web sessions) in the older `nsclient.db` file: written when the agent stops, with no expiry of stored entries. See [The file store](../concepts/storage.md#the-file-store).
