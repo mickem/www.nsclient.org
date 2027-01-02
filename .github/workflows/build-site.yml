@@ -17,4 +17,6 @@ jobs:
         with:
           python-version: 3.x
       - run: pip install mkdocs-material mkdocs-git-revision-date-localized-plugin
+      # The upgrade notes feed (upgrades.json) is read by the agent's web UI.
+      - run: python hooks/test_notes.py
       - run: mkdocs gh-deploy --force
